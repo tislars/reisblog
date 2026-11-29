@@ -25,8 +25,8 @@ describe('miniGlobeSvg', () => {
   });
 
   it('draws the route and land', () => {
-    expect(svg).toContain('stroke="#e0442b" stroke-width="1.6"');
-    expect(svg).toContain('fill="#e3dac7"');
+    expect(svg).toContain('stroke="#ffb547" stroke-width="1.6"');
+    expect(svg).toContain('fill="#232c33"');
   });
 
   it('rounds coordinates to keep the file small', () => {

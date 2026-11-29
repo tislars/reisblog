@@ -3,7 +3,6 @@ import 'photoswipe/style.css';
 import Base from '../../../layouts/Base.astro';
 import { GISCUS, TRIP_DAYS } from '../../../config';
 import { embedFlickrPhotos, getPhoto, srcset } from '../../../lib/flickr';
-import { formatLatLng } from '../../../lib/geo';
 import { splitLead } from '../../../lib/html';
 import { formatDate, getPosts, placeName, withBase, type Post } from '../../../lib/posts';
 
@@ -28,102 +27,110 @@ const cover = post.coverId ? await getPhoto(post.coverId) : undefined;
 const giscusEnabled = Object.values(GISCUS).every(Boolean);
 const giscusTheme = new URL(withBase('giscus-paper.css'), Astro.site ?? Astro.url).href;
 const globeLink = withBase(`/?post=${encodeURIComponent(post.url)}`);
-const day = (n: number) => String(n).padStart(2, '0');
-// 1–4 facts on one row; 5–6 over two rows of three.
-const factColumns = facts.length > 4 ? Math.ceil(facts.length / 2) : facts.length;
+const weekday = date.toLocaleDateString('nl-NL', { weekday: 'long', timeZone: 'UTC' });
+const miniGlobe = (p: Post) => withBase(`globe/${p.entry.id}.svg`);
 ---
 
 <Base title={title} description={`Dag ${post.day} in ${place}, ${formatDate(date)}`} image={cover?.thumb.src}>
-  <nav class="crumb mono" aria-label="Kruimelpad">
-    <div class="crumb-inner">
-      <a href={globeLink} class="back"><span aria-hidden="true">← </span>Kaart<span class="sr-only">: terug naar de kaart</span></a>
-      <span>DAG {day(post.day)} / ±{TRIP_DAYS}{draft && ' · CONCEPT'}</span>
-      <span class="crumb-date">
-        <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
-      </span>
-    </div>
-  </nav>
+  <a href={globeLink} class="back pill"><span aria-hidden="true">←</span> Kaart<span class="sr-only">: terug naar de wereldbol</span></a>
 
   <main>
-  <header class="head">
-    <p class="stamp mono">{place} — {formatLatLng(post)}</p>
-    <h1>{title}</h1>
-    {lead && <p class="lead" set:html={lead} />}
     {
-      facts.length > 0 && (
-        <dl class="facts" data-cols={factColumns} style={`--cols: ${factColumns}`}>
-          {facts.map((fact) => (
-            <div>
-              <dt class="mono">{fact.label}</dt>
-              <dd>{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
+      cover && (
+        <figure class="cover">
+          <img
+            src={cover.large.src}
+            srcset={srcset(cover)}
+            sizes="(min-width: 1100px) 1020px, 100vw"
+            width={cover.large.width}
+            height={cover.large.height}
+            alt={cover.alt}
+            fetchpriority="high"
+          />
+          {cover.title && <figcaption>{cover.title}</figcaption>}
+        </figure>
       )
     }
-  </header>
 
-  {
-    cover && (
-      <figure class="cover">
-        <img
-          src={cover.large.src}
-          srcset={srcset(cover)}
-          sizes="(min-width: 1100px) 1020px, 100vw"
-          width={cover.large.width}
-          height={cover.large.height}
-          alt={cover.alt}
-          fetchpriority="high"
-        />
-        <figcaption class="mono">{cover.title}</figcaption>
-      </figure>
-    )
-  }
-
-  <article class="body" style={`counter-reset: fig ${cover ? 1 : 0} section`} set:html={rest} />
-
-  {
-    giscusEnabled && (
-      <section class="comments" aria-labelledby="reacties">
-        <h2 id="reacties">Reacties</h2>
-        <script
-          is:inline
-          src="https://giscus.app/client.js"
-          data-repo={GISCUS.repo}
-          data-repo-id={GISCUS.repoId}
-          data-category={GISCUS.category}
-          data-category-id={GISCUS.categoryId}
-          data-mapping="pathname"
-          data-strict="1"
-          data-reactions-enabled="1"
-          data-emit-metadata="0"
-          data-input-position="top"
-          data-theme={giscusTheme}
-          data-lang="nl"
-          data-loading="lazy"
-          crossorigin="anonymous"
-          async
-        />
-      </section>
-    )
-  }
-
-  <nav class="pager" aria-label="Andere posts">
-    {
-      next && (
-        <a href={next.url} class="next">
-          <span class="next-text">
-            <span class="mono">VOLGENDE · DAG {day(next.day)}</span>
-            <span class="next-title">
-              {placeName(next.entry.data.place)}: {next.entry.data.title}
-            </span>
+    <header class:list={['head', { 'no-cover': !cover }]}>
+      <div class="where">
+        <img src={miniGlobe(post)} width="56" height="56" alt="" />
+        <p>
+          <strong>{place}</strong>
+          <span>
+            Dag {post.day} van ±{TRIP_DAYS} · {weekday} <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
           </span>
-          <img class="mini-globe" src={withBase(`globe/${next.entry.id}.svg`)} width="200" height="200" alt="" loading="lazy" decoding="async" />
-        </a>
-      )
-    }
-    {prev && <a href={prev.url} class="prev mono"><span aria-hidden="true">← </span>Vorige: dag {day(prev.day)}, {placeName(prev.entry.data.place)}</a>}
-  </nav>
+        </p>
+        {draft && <span class="draft">Concept</span>}
+      </div>
+      <h1>{title}</h1>
+      {lead && <p class="lead" set:html={lead} />}
+      {
+        facts.length > 0 && (
+          <dl class="facts">
+            {facts.map((fact) => (
+              <div>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )
+      }
+    </header>
+
+    <div class="paper">
+      <article class="body" set:html={rest} />
+
+      {
+        giscusEnabled && (
+          <section class="comments" aria-labelledby="reacties">
+            <h2 id="reacties">Reacties</h2>
+            <script
+              is:inline
+              src="https://giscus.app/client.js"
+              data-repo={GISCUS.repo}
+              data-repo-id={GISCUS.repoId}
+              data-category={GISCUS.category}
+              data-category-id={GISCUS.categoryId}
+              data-mapping="pathname"
+              data-strict="1"
+              data-reactions-enabled="1"
+              data-emit-metadata="0"
+              data-input-position="top"
+              data-theme={giscusTheme}
+              data-lang="nl"
+              data-loading="lazy"
+              crossorigin="anonymous"
+              async
+            />
+          </section>
+        )
+      }
+
+      <nav class="pager" aria-label="Andere berichten">
+        {
+          next && (
+            <a href={next.url} class="next">
+              <img src={miniGlobe(next)} width="96" height="96" alt="" loading="lazy" decoding="async" />
+              <span>
+                <span class="next-label">Volgende · dag {next.day}</span>
+                <span class="next-place">{placeName(next.entry.data.place)}</span>
+                <span class="next-title">{next.entry.data.title}</span>
+              </span>
+            </a>
+          )
+        }
+        {
+          prev && (
+            <a href={prev.url} class="prev">
+              <span aria-hidden="true">←</span> Vorige: dag {prev.day}, {placeName(prev.entry.data.place)}
+            </a>
+          )
+        }
+        <a href={globeLink} class="prev">Alle dagen op de kaart</a>
+      </nav>
+    </div>
   </main>
 </Base>
 
@@ -174,9 +181,9 @@ const factColumns = facts.length > 4 ? Math.ceil(facts.length / 2) : facts.lengt
 </script>
 
 <style>
-  /* Page width as in the design: 1100px including 40px padding each side (see PAGE_WIDTH in lib/flickr.ts). */
-  .head,
+  /* Page width: 1100px including 40px padding each side (see PAGE_WIDTH in lib/flickr.ts). */
   .cover,
+  .head,
   .body,
   .comments,
   .pager {
@@ -185,83 +192,120 @@ const factColumns = facts.length > 4 ? Math.ceil(facts.length / 2) : facts.lengt
     padding-inline: 2.5rem;
   }
 
-  /* The crumb bar replaces the floating back button (story 02): it stays at the top while reading. */
-  .crumb {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    padding: 1.75rem 2.5rem 0;
-    background: var(--paper);
-  }
-
-  .crumb-inner {
-    display: flex;
-    justify-content: space-between;
-    gap: 0.75rem;
-    max-width: 1020px;
-    margin-inline: auto;
-    padding-bottom: 0.875rem;
-    border-bottom: 1px solid var(--ink);
-  }
-
+  /* Always within reach while reading, instead of a bar that takes up the top of the screen. */
   .back {
-    text-decoration: none;
+    position: fixed;
+    z-index: 10;
+    top: max(1rem, env(safe-area-inset-top));
+    left: max(1rem, env(safe-area-inset-left));
   }
 
-  .back:hover {
-    color: var(--verm-tekst);
+  /* On wide screens the title comes first and the cover follows, so the first screen is not only a photo. */
+  main {
+    display: flex;
+    flex-direction: column;
   }
 
-  .crumb-date {
-    text-transform: uppercase;
-  }
-
-  .head > *,
   .cover {
+    order: 1;
+    width: 100%;
+    margin-top: 2.5rem;
+    margin-bottom: 0;
+    animation: rise 300ms 100ms ease-out both;
+  }
+
+  .paper {
+    order: 2;
+  }
+
+  .cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 72svh;
+    border-radius: 18px;
+    object-fit: cover;
+    background: var(--surface-2);
+  }
+
+  .cover figcaption {
+    margin-top: 0.5rem;
+    color: var(--mute);
+    font-size: 0.8125rem;
+  }
+
+  .head {
+    width: 100%;
+    padding-top: 6rem;
     animation: rise 300ms ease-out both;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .head > *,
-    .cover {
-      animation-delay: 0ms !important;
-    }
+  .where {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
   }
 
-  .stamp {
-    margin: 3rem 0 0;
-    color: var(--verm-tekst);
-    text-transform: uppercase;
+  .where img {
+    flex: none;
+    width: 56px;
+    height: 56px;
+  }
+
+  .where p {
+    display: grid;
+    margin: 0;
+    line-height: 1.35;
+  }
+
+  .where strong {
+    font-weight: 600;
+  }
+
+  .where span {
+    color: var(--mute);
+    font-size: 0.9375rem;
+  }
+
+  .draft {
+    margin-left: auto;
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 0.8125rem;
+    font-weight: 700;
   }
 
   h1 {
-    max-width: 12ch;
-    margin: 0.625rem 0 0;
-    font: 400 clamp(3rem, 8.5vw, 6rem) / 0.92 var(--display);
-    letter-spacing: -0.035em;
+    max-width: 18ch;
+    margin: 1.5rem 0 0;
+    font-size: clamp(2.25rem, 5.5vw, 4rem);
+    font-weight: 800;
+    font-stretch: 85%;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
 
   .lead {
-    max-width: 34ch;
-    margin: 1.75rem 0 0;
-    font-size: 1.625rem;
-    line-height: 1.4;
-    animation-delay: 60ms;
+    max-width: 36rem;
+    margin: 1.25rem 0 0;
+    color: #dde3e6;
+    font: 400 1.3125rem/1.55 var(--serif);
   }
 
   .facts {
     display: grid;
-    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-    margin: 2.5rem 0 0;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    max-width: 48rem;
+    margin: 1.75rem 0 0;
     overflow: hidden;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    animation-delay: 100ms;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
   }
 
-  /* Lines between cells: each cell draws its left and top line; the first column's left line and the first
-     row's top line fall outside the clipped box, where the box's own border takes over. */
+  /* Lines between cells: each cell draws its left and top line, the outer ones fall outside the clipped box. */
   .facts > div {
     margin: -1px 0 0 -1px;
     padding: 0.75rem 1rem;
@@ -271,59 +315,35 @@ const factColumns = facts.length > 4 ? Math.ceil(facts.length / 2) : facts.lengt
 
   .facts dt {
     color: var(--mute);
-    text-transform: uppercase;
+    font-size: 0.8125rem;
   }
 
   .facts dd {
-    margin: 0.25rem 0 0;
-    font: 500 1.25rem / 1.2 var(--display);
+    margin: 0.125rem 0 0;
+    font-size: 1.125rem;
+    font-weight: 600;
   }
 
-  .cover {
-    margin-block: 2.5rem 0;
-    animation-delay: 140ms;
+  /* The story itself on light paper: long text reads easier dark on light. */
+  .paper {
+    margin-top: 3rem;
+    padding-top: 3rem;
+    background: var(--paper);
+    color: var(--paper-ink);
+    border-radius: 28px 28px 0 0;
+    color-scheme: light;
   }
 
-  .cover img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    background: var(--line);
-  }
-
-  /* Captions are numbered FIG. 1, FIG. 2, …: the cover is 1, photos in the text count on from it. */
-  .cover figcaption::before,
-  .body :global(figcaption::before) {
-    content: 'FIG. ' counter(fig);
-    margin-right: 0.75rem;
-    color: var(--verm-tekst);
-  }
-
-  .cover figcaption::before {
-    content: 'FIG. 1';
-  }
-
-  .cover figcaption,
-  .body :global(figcaption) {
-    margin-top: 0.625rem;
-    color: var(--mute);
-  }
-
-  .body :global(figcaption) {
-    font-family: var(--mono);
-    font-size: 0.8125rem;
-    letter-spacing: 0.03em;
+  .paper :focus-visible {
+    outline-color: var(--paper-ink);
   }
 
   .body {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 38rem) minmax(0, 1fr);
     column-gap: 2.5rem;
-    padding-block: 3rem 2rem;
-    font-size: 1.25rem;
-    line-height: 1.72;
+    padding-bottom: 2rem;
+    font: 400 1.1875rem/1.7 var(--serif);
     overflow-wrap: anywhere;
   }
 
@@ -335,59 +355,45 @@ const factColumns = facts.length > 4 ? Math.ceil(facts.length / 2) : facts.lengt
     margin: 0 0 1.1em;
   }
 
-  .body :global(h2) {
-    display: flex;
-    gap: 0.875rem;
-    align-items: baseline;
-    margin: 1.5em 0 0.4em;
-    font: 500 1.875rem / 1.15 var(--display);
-    letter-spacing: -0.015em;
-    text-wrap: balance;
-    counter-increment: section;
+  .body :global(a) {
+    color: var(--paper-link);
   }
 
-  .body :global(h2::before) {
-    content: counter(section, decimal-leading-zero);
-    flex: none;
-    color: var(--verm-tekst);
-    font-family: var(--mono);
-    font-size: 0.8125rem;
-    font-weight: 400;
-    letter-spacing: 0.03em;
+  .body :global(h2) {
+    margin: 1.6em 0 0.4em;
+    font: 700 1.5rem/1.2 var(--sans);
+    font-stretch: 90%;
+    text-wrap: balance;
   }
 
   .body :global(h2:first-child) {
     margin-top: 0;
   }
 
-  .body :global(ul) {
-    margin: 0 0 1.1em;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--line);
+  .body :global(h3) {
+    margin: 1.4em 0 0.3em;
+    font: 700 1.1875rem/1.3 var(--sans);
   }
 
-  .body :global(ul li) {
-    position: relative;
-    padding: 0.625rem 0 0.625rem 1.6rem;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .body :global(ul li::before) {
-    content: '—';
-    position: absolute;
-    left: 0;
-    color: var(--verm);
-  }
-
+  .body :global(ul),
   .body :global(ol) {
-    padding-left: 1.6rem;
+    margin: 0 0 1.1em;
+    padding-left: 1.25em;
+  }
+
+  .body :global(li) {
+    margin: 0.35em 0;
+    padding-left: 0.25em;
+  }
+
+  .body :global(li::marker) {
+    color: var(--paper-mute);
   }
 
   .body :global(blockquote) {
     margin: 0 0 1.1em;
     padding-left: 1.25rem;
-    border-left: 2px solid var(--verm);
+    border-left: 3px solid var(--paper-line);
     font-style: italic;
   }
 
@@ -395,16 +401,14 @@ const factColumns = facts.length > 4 ? Math.ceil(facts.length / 2) : facts.lengt
   .body :global(figure.photo),
   .body :global(.photo-row) {
     grid-column: 1 / -1;
-    margin: 1em 0 1.6em;
-    counter-increment: fig;
+    margin: 1em 0 1.75em;
   }
 
   .body :global(.photo-row) {
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
-    gap: 1rem;
-    counter-increment: none;
+    gap: 0.75rem;
   }
 
   .body :global(.photo-row figure.photo) {
@@ -416,7 +420,8 @@ const factColumns = facts.length > 4 ? Math.ceil(facts.length / 2) : facts.lengt
     display: block;
     width: 100%;
     height: auto;
-    background: var(--line);
+    border-radius: 12px;
+    background: var(--paper-line);
   }
 
   /* A lone photo spans the page, but a portrait one no taller than the screen and centred (--ar is set per photo). */
@@ -428,6 +433,17 @@ const factColumns = facts.length > 4 ? Math.ceil(facts.length / 2) : facts.lengt
   .body :global(.photo-row figure.photo img) {
     aspect-ratio: 4 / 5;
     object-fit: cover;
+  }
+
+  .body :global(figcaption) {
+    margin-top: 0.5rem;
+    color: var(--paper-mute);
+    font: 400 0.875rem/1.4 var(--sans);
+  }
+
+  /* Photos without a Flickr title get an empty caption; show nothing rather than an empty line. */
+  .body :global(figcaption:empty) {
+    display: none;
   }
 
   .body :global(figure.photo.reveal) {
@@ -452,117 +468,129 @@ const factColumns = facts.length > 4 ? Math.ceil(facts.length / 2) : facts.lengt
 
   .comments h2 {
     margin: 0 0 1rem;
-    font: 500 1.875rem / 1.15 var(--display);
+    font: 700 1.5rem/1.2 var(--sans);
   }
 
   .pager {
     display: grid;
-    gap: 1.25rem;
-    padding-bottom: 5rem;
+    grid-template-columns: minmax(0, 38rem);
+    justify-content: center;
+    gap: 0.25rem;
+    padding-block: 1rem 5rem;
   }
 
   .next {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 200px;
-    gap: 1.5rem;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 1.25rem;
     align-items: center;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--ink);
-    color: inherit;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border-radius: 18px;
+    background: var(--bg);
+    color: var(--ink);
     text-decoration: none;
   }
 
+  .next:hover {
+    background: var(--surface);
+  }
+
+  .next img {
+    width: 96px;
+    height: 96px;
+  }
+
+  .next > span {
+    display: grid;
+    gap: 0.125rem;
+  }
+
+  .next-label {
+    color: var(--accent);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .next-place {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
   .next-title {
-    display: block;
-    margin-top: 0.375rem;
-    font: 400 2.75rem / 1 var(--display);
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-    text-decoration: underline transparent;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.15em;
-    transition: text-decoration-color 150ms ease;
-  }
-
-  .next:hover .next-title {
-    text-decoration-color: var(--verm);
-  }
-
-  .mini-globe {
-    width: 200px;
-    height: 200px;
+    color: var(--mute);
+    font-size: 0.9375rem;
   }
 
   .prev {
-    justify-self: start;
-    color: var(--mute);
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: var(--tap);
+    color: var(--paper-mute);
   }
 
-  @media (min-width: 700px) {
-    /* No left line or padding on the first column; which cells start a row depends on the column count. */
-    .facts[data-cols='1'] > :nth-child(1n + 1),
-    .facts[data-cols='2'] > :nth-child(2n + 1),
-    .facts[data-cols='3'] > :nth-child(3n + 1),
-    .facts[data-cols='4'] > :nth-child(4n + 1) {
-      padding-left: 0;
-    }
+  .prev:hover {
+    color: var(--paper-ink);
   }
 
   @media (max-width: 699.98px) {
-    .crumb,
     .head,
     .body,
     .comments,
     .pager {
-      padding-inline: 1.25rem;
+      padding-inline: 1rem;
     }
 
-    .crumb {
-      padding-top: 1rem;
+    /* On phones the cover opens the page, edge to edge under the back button; its caption keeps the text margin. */
+    .cover {
+      order: 0;
+      margin-top: 0;
+      padding-inline: 0;
+      animation-delay: 0ms;
     }
 
-    .crumb-date {
-      display: none;
+    .cover img {
+      aspect-ratio: 4 / 3;
+      max-height: none;
+      border-radius: 0;
     }
 
-    .stamp {
-      margin-top: 1.75rem;
+    .cover figcaption {
+      padding-inline: 1rem;
+    }
+
+    .head {
+      order: 1;
+      padding-top: 1.25rem;
+    }
+
+    .head.no-cover {
+      padding-top: 5rem;
     }
 
     h1 {
-      font-size: 3rem;
+      margin-top: 1.25rem;
     }
 
     .lead {
-      font-size: 1.3125rem;
+      font-size: 1.1875rem;
     }
 
     .facts {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .facts > :nth-child(2n + 1) {
-      padding-left: 0;
-    }
-
-    /* The cover runs to the screen edges on phones; its caption keeps the text margin. */
-    .cover {
-      padding-inline: 0;
-      margin-top: 1.75rem;
-    }
-
-    .cover img {
-      aspect-ratio: 4 / 3;
-    }
-
-    .cover figcaption {
-      padding-inline: 1.25rem;
+    .paper {
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-radius: 22px 22px 0 0;
     }
 
     .body {
       grid-template-columns: minmax(0, 1fr);
-      padding-block: 2rem 1.5rem;
-      font-size: 1.1875rem;
+      font-size: 1.125rem;
     }
 
     .body > :global(*) {
@@ -570,21 +598,40 @@ const factColumns = facts.length > 4 ? Math.ceil(facts.length / 2) : facts.lengt
     }
 
     .body :global(.photo-row) {
-      gap: 0.5rem;
+      gap: 0.375rem;
+    }
+
+    /* Photos run to the screen edges, like the cover. */
+    .body :global(figure.photo),
+    .body :global(.photo-row) {
+      margin-inline: -1rem;
+    }
+
+    .body > :global(figure.photo) {
+      width: auto;
+      justify-self: stretch;
+    }
+
+    .body :global(figure.photo img) {
+      border-radius: 0;
+    }
+
+    .body :global(figcaption) {
+      padding-inline: 1rem;
+    }
+
+    .body :global(.photo-row figcaption) {
+      display: none;
     }
 
     .next {
-      grid-template-columns: minmax(0, 1fr) 110px;
+      grid-template-columns: 72px minmax(0, 1fr);
       gap: 1rem;
     }
 
-    .next-title {
-      font-size: 1.75rem;
-    }
-
-    .mini-globe {
-      width: 110px;
-      height: 110px;
+    .next img {
+      width: 72px;
+      height: 72px;
     }
   }
 

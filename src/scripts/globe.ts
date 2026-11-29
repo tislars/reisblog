@@ -1,8 +1,7 @@
-import { Map as MapLibreMap, Marker, setWorkerUrl, type FillLayerSpecification, type GeoJSONSource, type LngLatLike, type MapLayerMouseEvent } from 'maplibre-gl';
+import { Map as MapLibreMap, Marker, NavigationControl, setWorkerUrl, type FillLayerSpecification, type GeoJSONSource, type LngLatLike, type MapLayerMouseEvent } from 'maplibre-gl';
 // MapLibre looks for its worker next to its own module, which no longer exists once bundled.
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { distanceKm } from '../lib/geo';
-import { escapeHtml } from '../lib/html';
 import { MAP_COLORS, globeOutlineRadius, graticule, minZoomFor, northCap, paintFor, zoomForGlobeRadius } from '../lib/mapstyle';
 
 interface GlobePost {
@@ -10,12 +9,9 @@ interface GlobePost {
   title: string;
   place: string;
   placeName: string;
-  date: string;
   day: number;
   lat: number;
   lng: number;
-  thumb?: string;
-  thumbSrcset?: string;
 }
 
 interface GlobeData {
@@ -35,11 +31,11 @@ const STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
 const MIN_ZOOM = 1;
 // Share of the map's shorter side the globe's radius takes on arrival, as in the design.
 const GLOBE_FIT = 0.43;
-const POST_ZOOM = 5;
+// Close enough that neighbouring posts come apart from their cluster.
+const POST_ZOOM = 6;
 // City level: closer than this the line-drawn style has little left to show.
 const MAX_ZOOM = 12;
 const VIEW_KEY = 'globe-view';
-const MAX_LEAVES = 100;
 // About 70° of arc from the centre of view: beyond this a point sits close to or behind the globe's edge.
 const FAR_SIDE_KM = 7800;
 
@@ -78,7 +74,7 @@ function restyle(map: MapLibreMap) {
   const lastFill = layers.findLastIndex((l) => l.type === 'fill' && l['source-layer'] !== 'building');
   const above = layers[lastFill + 1]?.id;
   map.addSource('graticule', { type: 'geojson', data: graticule() });
-  map.addLayer({ id: 'graticule', type: 'line', source: 'graticule', paint: { 'line-color': MAP_COLORS.line, 'line-width': 0.6 } }, above);
+  map.addLayer({ id: 'graticule', type: 'line', source: 'graticule', paint: { 'line-color': MAP_COLORS.graticule, 'line-width': 0.6 } }, above);
   map.addLayer(
     {
       id: 'coast',
@@ -86,12 +82,12 @@ function restyle(map: MapLibreMap) {
       source: water?.source ?? 'openmaptiles',
       'source-layer': 'water',
       filter: water?.filter,
-      paint: { 'line-color': MAP_COLORS.ink, 'line-width': 0.7 },
+      paint: { 'line-color': MAP_COLORS.coast, 'line-width': 0.7 },
     },
     above,
   );
   map.addSource('north-cap', { type: 'geojson', data: northCap() });
-  map.addLayer({ id: 'north-cap', type: 'fill', source: 'north-cap', paint: { 'fill-color': MAP_COLORS.paper } }, above);
+  map.addLayer({ id: 'north-cap', type: 'fill', source: 'north-cap', paint: { 'fill-color': MAP_COLORS.sea } }, above);
 }
 
 /** The edge of the globe as an ink circle; MapLibre has no layer for it, so it is an element sized to match. */
@@ -120,8 +116,8 @@ function addLayers(map: MapLibreMap, { posts, home, accent }: GlobeData) {
   map.addSource('posts', {
     type: 'geojson',
     cluster: true,
-    clusterRadius: 40,
-    clusterMaxZoom: 12,
+    clusterRadius: 28,
+    clusterMaxZoom: 7,
     data: {
       type: 'FeatureCollection',
       features: posts.map((p, i) => ({ type: 'Feature', properties: { i }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } })),
@@ -134,7 +130,7 @@ function addLayers(map: MapLibreMap, { posts, home, accent }: GlobeData) {
     type: 'circle',
     source: 'posts',
     filter: ['has', 'point_count'],
-    paint: { 'circle-color': MAP_COLORS.paper, 'circle-radius': 13, 'circle-stroke-color': accent, 'circle-stroke-width': 1.6 },
+    paint: { 'circle-color': MAP_COLORS.sea, 'circle-radius': 14, 'circle-stroke-color': accent, 'circle-stroke-width': 1.6 },
   });
   map.addLayer({
     id: 'cluster-count',
@@ -142,22 +138,22 @@ function addLayers(map: MapLibreMap, { posts, home, accent }: GlobeData) {
     source: 'posts',
     filter: ['has', 'point_count'],
     layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['Noto Sans Regular'], 'text-size': 13 },
-    paint: { 'text-color': MAP_COLORS.ink },
+    paint: { 'text-color': MAP_COLORS.label },
   });
   map.addLayer({
     id: 'points',
     type: 'circle',
     source: 'posts',
     filter: ['!', ['has', 'point_count']],
-    paint: { 'circle-color': MAP_COLORS.paper, 'circle-radius': 6, 'circle-stroke-color': accent, 'circle-stroke-width': 1.6 },
+    paint: { 'circle-color': MAP_COLORS.sea, 'circle-radius': 5, 'circle-stroke-color': accent, 'circle-stroke-width': 1.8 },
   });
-  // The post under the pointer or keyboard focus in the index; unclustered so it shows at any zoom.
+  // The post under the pointer or keyboard focus in the list; unclustered so it shows at any zoom.
   map.addSource('focus', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
   map.addLayer({
     id: 'focus',
     type: 'circle',
     source: 'focus',
-    paint: { 'circle-color': accent, 'circle-radius': 8, 'circle-stroke-color': MAP_COLORS.paper, 'circle-stroke-width': 2 },
+    paint: { 'circle-color': accent, 'circle-radius': 7, 'circle-stroke-color': MAP_COLORS.sea, 'circle-stroke-width': 2 },
   });
   // Invisible, finger-sized hit area so small markers are tappable on phones.
   map.addLayer({
@@ -169,38 +165,99 @@ function addLayers(map: MapLibreMap, { posts, home, accent }: GlobeData) {
   });
 }
 
-function createPreview(posts: GlobePost[]) {
-  const card = document.getElementById('preview')!;
-  let returnTo: HTMLElement | undefined;
-  const hide = () => {
-    if (card.hidden) return;
-    card.hidden = true;
-    returnTo?.focus();
-  };
-  const day = (p: GlobePost) => `Dag ${String(p.day).padStart(2, '0')} · ${escapeHtml(p.placeName)}`;
+/**
+ * The list of days: a tap opens a day in place (photo and a "read" button) instead of leaving the page,
+ * and the globe turns to it. Works before the map has loaded; the map subscribes through `onSelect`.
+ */
+function createList(posts: GlobePost[]) {
+  const items = new Map<string, HTMLElement>();
+  document.querySelectorAll<HTMLElement>('.day[data-post]').forEach((li) => items.set(li.dataset.post!, li));
+  const listeners: ((post: GlobePost | undefined) => void)[] = [];
+  let current: string | undefined;
 
-  const show = (items: GlobePost[]) => {
-    const close = '<button class="close" type="button" aria-label="Sluiten">×</button>';
-    if (items.length === 1) {
-      const [p] = items;
-      card.innerHTML = `${p.thumb ? `<img src="${escapeHtml(p.thumb)}"${p.thumbSrcset ? ` srcset="${escapeHtml(p.thumbSrcset)}" sizes="20rem"` : ''} alt="">` : ''}<div class="content">${close}<span class="label">${day(p)}</span><h2>${escapeHtml(p.title)}</h2><span class="date">${escapeHtml(p.date)}</span><a class="read" href="${escapeHtml(p.url)}">Lees verder →</a></div>`;
-    } else {
-      const list = items.map((p) => `<li><a href="${escapeHtml(p.url)}"><span class="label">${day(p)}</span>${escapeHtml(p.title)}</a></li>`).join('');
-      card.innerHTML = `<div class="content">${close}<h2>${items.length} posts</h2><ul>${list}</ul></div>`;
+  const setOpen = (li: HTMLElement, open: boolean) => {
+    li.classList.toggle('is-open', open);
+    li.querySelector('.row')?.setAttribute('aria-expanded', String(open));
+    const panel = li.querySelector<HTMLElement>('.open');
+    if (!panel) return;
+    panel.hidden = !open;
+    // Load the larger photo only once a day is opened.
+    const img = panel.querySelector<HTMLImageElement>('img[data-src]');
+    if (open && img) {
+      img.srcset = img.dataset.srcset ?? '';
+      img.src = img.dataset.src!;
+      img.removeAttribute('data-src');
     }
-    const closeButton = card.querySelector<HTMLButtonElement>('.close')!;
-    closeButton.addEventListener('click', hide);
-    card.hidden = false;
-    returnTo = document.activeElement instanceof HTMLElement ? document.activeElement : undefined;
-    closeButton.focus();
   };
 
-  document.addEventListener('keydown', (e) => e.key === 'Escape' && hide());
-  return { show, hide, byIndex: (i: number) => posts[i] };
+  const select = (url: string | undefined, { reveal = false } = {}) => {
+    if (url === current) url = undefined;
+    if (current) setOpen(items.get(current)!, false);
+    current = url;
+    const li = url ? items.get(url) : undefined;
+    if (li) {
+      setOpen(li, true);
+      // Only as far as needed to show the opened day below the globe; never a jump to the top.
+      const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      requestAnimationFrame(() => li.scrollIntoView({ block: reveal ? 'start' : 'nearest', behavior: smooth ? 'smooth' : 'auto' }));
+    }
+    const post = posts.find((p) => p.url === current);
+    listeners.forEach((fn) => fn(post));
+  };
+
+  document.querySelectorAll<HTMLAnchorElement>('.row[data-post]').forEach((row) => {
+    row.addEventListener('click', (e) => {
+      // Modified clicks keep their new-tab/window behaviour.
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      select(row.dataset.post);
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && current) {
+      const row = items.get(current)?.querySelector<HTMLElement>('.row');
+      select(undefined);
+      row?.focus({ preventScroll: true });
+    }
+  });
+
+  return {
+    select,
+    /** Select from the globe: open the day and scroll the list to it. */
+    reveal: (url: string) => (url === current ? undefined : select(url, { reveal: true })),
+    onSelect: (fn: (post: GlobePost | undefined) => void) => listeners.push(fn),
+    get current() {
+      return posts.find((p) => p.url === current);
+    },
+    byIndex: (i: number) => posts[i],
+  };
 }
 
-/** Hovering or focusing a row in the index marks its post on the globe. */
-function bindIndex(map: MapLibreMap, data: GlobeData, preview: ReturnType<typeof createPreview>) {
+type List = ReturnType<typeof createList>;
+
+/** The selected day as a marker with its name, so the globe shows where the tapped day was. */
+function bindSelection(map: MapLibreMap, list: List) {
+  const el = document.createElement('div');
+  el.className = 'marker-selected';
+  const label = document.createElement('span');
+  el.append(label);
+  const marker = new Marker({ element: el, opacityWhenCovered: 0 });
+
+  const show = (post: GlobePost | undefined) => {
+    if (!post) {
+      marker.remove();
+      return;
+    }
+    label.textContent = post.placeName;
+    marker.setLngLat(lngLat(post)).addTo(map);
+    map.flyTo({ center: lngLat(post), zoom: Math.max(map.getZoom(), POST_ZOOM), duration: 1200 }, { fromList: true });
+  };
+  list.onSelect(show);
+  if (list.current) show(list.current);
+}
+
+/** Hovering a row on a desktop marks its post on the globe, turning towards it if it is out of view. */
+function bindHover(map: MapLibreMap, data: GlobeData, list: List) {
   const source = map.getSource<GeoJSONSource>('focus')!;
   let marked: string | undefined;
 
@@ -215,46 +272,40 @@ function bindIndex(map: MapLibreMap, data: GlobeData, preview: ReturnType<typeof
 
   const mark = (url?: string) => {
     if (url === marked) return;
+    document.querySelector('.day.is-marked')?.classList.remove('is-marked');
     marked = url;
     const post = data.posts.find((p) => p.url === url);
-    // Turning towards it is not a view the reader chose, so it isn't remembered (see moveend).
-    if (post && !inView(post)) map.easeTo({ center: lngLat(post), duration: 600 }, { fromIndex: true });
+    // Not while a day is open: the globe stays on the day the reader chose.
+    if (post && !list.current && !inView(post)) map.easeTo({ center: lngLat(post), duration: 600 }, { fromList: true });
     source.setData({
       type: 'FeatureCollection',
       features: post ? [{ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [post.lng, post.lat] } }] : [],
     });
   };
 
-  const row = (el: EventTarget | Element | null) => (el instanceof Element ? el.closest<HTMLElement>('[data-post]') : null);
-  // When the pointer leaves, fall back to the row that has keyboard focus, if any.
-  const focused = () => row(document.activeElement)?.dataset.post;
-  document.querySelectorAll('.idx').forEach((index) => {
-    index.addEventListener('mouseover', (e) => mark(row(e.target)?.dataset.post));
-    index.addEventListener('mouseleave', () => mark(focused()));
-    index.addEventListener('focusin', (e) => mark(row(e.target)?.dataset.post));
-    index.addEventListener('focusout', (e) => mark(row((e as FocusEvent).relatedTarget)?.dataset.post));
-    index.addEventListener('click', (e) => {
-      const me = e as MouseEvent;
-      const post = data.posts.find((p) => p.url === row(e.target)?.dataset.post);
-      // Modified clicks keep their new-tab/window behaviour.
-      if (!post || me.button !== 0 || me.metaKey || me.ctrlKey || me.shiftKey || me.altKey) return;
-      e.preventDefault();
-      map.flyTo({ center: lngLat(post), zoom: Math.max(map.getZoom(), POST_ZOOM), duration: 1500 });
-      preview.show([post]);
-    });
+  const row = (el: EventTarget | null) => (el instanceof Element ? el.closest<HTMLElement>('.row[data-post]') : null);
+  // Touch screens fire mouseover on tap; marking there would only flash before the selection takes over.
+  const hover = matchMedia('(hover: hover)').matches;
+  document.querySelectorAll('.days nav').forEach((nav) => {
+    if (hover) {
+      nav.addEventListener('mouseover', (e) => mark(row(e.target)?.dataset.post));
+      nav.addEventListener('mouseleave', () => mark(row(document.activeElement)?.dataset.post));
+    }
+    nav.addEventListener('focusin', (e) => mark(row(e.target)?.dataset.post));
+    nav.addEventListener('focusout', (e) => mark(row((e as FocusEvent).relatedTarget)?.dataset.post));
   });
 }
 
-function bindEvents(map: MapLibreMap, preview: ReturnType<typeof createPreview>) {
+function bindEvents(map: MapLibreMap, list: List) {
   map.on('click', 'points-hit', (e: MapLayerMouseEvent) => {
-    const post = preview.byIndex(e.features![0].properties.i);
-    preview.show([post]);
+    list.reveal(list.byIndex(e.features![0].properties.i).url);
   });
 
+  // A cluster zooms in until its posts come apart.
   map.on('click', 'clusters', async (e: MapLayerMouseEvent) => {
-    const source = map.getSource<GeoJSONSource>('posts')!;
-    const leaves = await source.getClusterLeaves(e.features![0].properties.cluster_id, MAX_LEAVES, 0);
-    preview.show(leaves.map((f) => preview.byIndex(f.properties!.i)).reverse());
+    const feature = e.features![0];
+    const zoom = await map.getSource<GeoJSONSource>('posts')!.getClusterExpansionZoom(feature.properties.cluster_id);
+    map.easeTo({ center: (feature.geometry as GeoJSON.Point).coordinates as [number, number], zoom: Math.min(zoom + 0.5, MAX_ZOOM) });
   });
 
   for (const layer of ['points-hit', 'clusters']) {
@@ -263,15 +314,20 @@ function bindEvents(map: MapLibreMap, preview: ReturnType<typeof createPreview>)
   }
 
   map.on('moveend', (e) => {
-    if (!(e as { fromIndex?: boolean }).fromIndex) writeView(map);
+    if (!(e as { fromList?: boolean }).fromList) writeView(map);
   });
 }
 
 export function initGlobe() {
-  setWorkerUrl(workerUrl);
   const data = JSON.parse(document.getElementById('globe-data')!.textContent!) as GlobeData;
-  const requested = new URLSearchParams(location.search).get('post');
-  const focus = data.posts.find((p) => p.url === requested) ?? data.posts.at(-1) ?? data.home;
+  const list = createList(data.posts);
+  // Back from a post (?post=…): open that day in the list again.
+  const requested = data.posts.find((p) => p.url === new URLSearchParams(location.search).get('post'));
+  if (requested) list.reveal(requested.url);
+  if (!document.getElementById('globe')) return;
+
+  setWorkerUrl(workerUrl);
+  const focus = requested ?? data.posts.at(-1) ?? data.home;
   const saved = requested ? readView() : undefined;
 
   const map = new MapLibreMap({
@@ -286,7 +342,7 @@ export function initGlobe() {
   });
   // Tame the spin after a flick; defaults are maxSpeed 1400, deceleration 2500.
   map.dragPan.enable({ maxSpeed: 500, deceleration: 4000 });
-  const preview = createPreview(data.posts);
+  map.addControl(new NavigationControl({ showCompass: false }), 'bottom-right');
 
   map.on('style.load', () => {
     map.setProjection({ type: 'globe' });
@@ -301,24 +357,20 @@ export function initGlobe() {
     addLayers(map, data);
     addRim(map);
     map.getContainer().closest('.map')?.classList.add('ready');
-    bindEvents(map, preview);
-    bindIndex(map, data, preview);
+    bindEvents(map, list);
+    bindHover(map, data, list);
     const latest = data.posts.at(-1);
     if (latest) {
-      const el = document.createElement('button');
-      el.className = 'pulse';
-      el.type = 'button';
-      el.textContent = String(latest.day);
-      el.setAttribute('aria-label', `Nu: dag ${latest.day} in ${latest.place}`);
-      el.addEventListener('click', () => preview.show([latest]));
-      // MapLibre positions the marker with a transform, which the hover scale would multiply; keep them on separate elements.
-      const wrap = document.createElement('div');
-      wrap.append(el);
-      new Marker({ element: wrap, opacityWhenCovered: 0 }).setLngLat(lngLat(latest)).addTo(map);
+      const el = document.createElement('div');
+      el.className = 'marker-latest';
+      el.setAttribute('aria-hidden', 'true');
+      new Marker({ element: el, opacityWhenCovered: 0 }).setLngLat(lngLat(latest)).addTo(map);
     }
+    bindSelection(map, list);
+    // An open day (back from a post) or a remembered view decides where the globe looks; otherwise fly in.
+    if (list.current || saved) return;
     const { clientWidth: width, clientHeight: height } = map.getContainer();
     const arrival = Math.max(MIN_ZOOM, zoomForGlobeRadius(GLOBE_FIT * Math.min(width, height), focus.lat, height));
-    if (!saved) map.flyTo({ center: lngLat(focus), zoom: arrival, duration: 3000 });
-    else if ('url' in focus && focus.url === requested) map.flyTo({ center: lngLat(focus), zoom: Math.max(map.getZoom(), POST_ZOOM), duration: 1500 });
+    map.flyTo({ center: lngLat(focus), zoom: arrival, duration: 3000 }, { fromList: true });
   });
 }

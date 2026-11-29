@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MAP_COLORS, ROAD_MIN_ZOOM, globeOutlineRadius, graticule, minZoomFor, northCap, paintFor, zoomForGlobeRadius } from './mapstyle';
+import { CITY_LABEL_MIN_ZOOM, LABEL_MIN_ZOOM, MAP_COLORS, ROAD_MIN_ZOOM, STATE_LABEL_MIN_ZOOM, globeOutlineRadius, graticule, minZoomFor, northCap, paintFor, zoomForGlobeRadius } from './mapstyle';
 
 describe('minZoomFor', () => {
   it('hides roads and railways until zoomed in to region level', () => {
@@ -12,7 +12,16 @@ describe('minZoomFor', () => {
   });
 
   it('hides labels on the whole-globe view', () => {
-    expect(minZoomFor({ id: 'place_city', type: 'symbol', minzoom: 2 })).toBe(4);
+    expect(minZoomFor({ id: 'label_country_1', type: 'symbol', 'source-layer': 'place' })).toBe(LABEL_MIN_ZOOM);
+    expect(minZoomFor({ id: 'water_name_point_label', type: 'symbol', 'source-layer': 'water_name' })).toBe(LABEL_MIN_ZOOM);
+  });
+
+  it('keeps city and region labels back until zoomed in past a selected post', () => {
+    expect(minZoomFor({ id: 'label_city', type: 'symbol', 'source-layer': 'place', minzoom: 3 })).toBe(CITY_LABEL_MIN_ZOOM);
+    expect(minZoomFor({ id: 'label_city_capital', type: 'symbol', 'source-layer': 'place', minzoom: 3 })).toBe(CITY_LABEL_MIN_ZOOM);
+    expect(minZoomFor({ id: 'label_town', type: 'symbol', 'source-layer': 'place', minzoom: 6 })).toBe(CITY_LABEL_MIN_ZOOM);
+    expect(minZoomFor({ id: 'label_village', type: 'symbol', 'source-layer': 'place', minzoom: 9 })).toBe(9);
+    expect(minZoomFor({ id: 'label_state', type: 'symbol', 'source-layer': 'place', minzoom: 5 })).toBe(STATE_LABEL_MIN_ZOOM);
   });
 
   it('leaves other layers alone', () => {
@@ -22,29 +31,29 @@ describe('minZoomFor', () => {
 });
 
 describe('paintFor', () => {
-  it('draws the sea in paper and the land in the land colour', () => {
-    expect(paintFor({ id: 'water', type: 'fill', 'source-layer': 'water' })).toEqual({ 'fill-color': MAP_COLORS.paper });
+  it('draws the sea and the land in the land colour', () => {
+    expect(paintFor({ id: 'water', type: 'fill', 'source-layer': 'water' })).toEqual({ 'fill-color': MAP_COLORS.sea });
     expect(paintFor({ id: 'background', type: 'background' })).toEqual({ 'background-color': MAP_COLORS.land });
     expect(paintFor({ id: 'park', type: 'fill', 'source-layer': 'park' })).toEqual({ 'fill-color': MAP_COLORS.land });
     expect(paintFor({ id: 'landcover_wood', type: 'fill', 'source-layer': 'landcover' })).toEqual({ 'fill-color': MAP_COLORS.land });
   });
 
   it('draws rivers like the sea', () => {
-    expect(paintFor({ id: 'waterway', type: 'line', 'source-layer': 'waterway' })).toEqual({ 'line-color': MAP_COLORS.paper });
+    expect(paintFor({ id: 'waterway', type: 'line', 'source-layer': 'waterway' })).toEqual({ 'line-color': MAP_COLORS.sea });
   });
 
-  it('draws roads as paper lines with a light casing', () => {
-    expect(paintFor({ id: 'highway_major_inner', type: 'line', 'source-layer': 'transportation' })).toEqual({ 'line-color': MAP_COLORS.paper });
-    expect(paintFor({ id: 'highway_major_casing', type: 'line', 'source-layer': 'transportation' })).toEqual({ 'line-color': MAP_COLORS.line });
+  it('draws roads as faint lines with a darker casing', () => {
+    expect(paintFor({ id: 'highway_major_inner', type: 'line', 'source-layer': 'transportation' })).toEqual({ 'line-color': MAP_COLORS.road });
+    expect(paintFor({ id: 'highway_major_casing', type: 'line', 'source-layer': 'transportation' })).toEqual({ 'line-color': MAP_COLORS.roadCasing });
   });
 
-  it('sets labels in ink on a paper halo, water names muted', () => {
-    expect(paintFor({ id: 'label_city', type: 'symbol', 'source-layer': 'place' })).toEqual({ 'text-color': MAP_COLORS.ink, 'text-halo-color': MAP_COLORS.paper });
-    expect(paintFor({ id: 'water_name_point_label', type: 'symbol', 'source-layer': 'water_name' })).toMatchObject({ 'text-color': MAP_COLORS.mute });
+  it('sets labels light on a dark halo, water names muted', () => {
+    expect(paintFor({ id: 'label_city', type: 'symbol', 'source-layer': 'place' })).toEqual({ 'text-color': MAP_COLORS.label, 'text-halo-color': MAP_COLORS.halo });
+    expect(paintFor({ id: 'water_name_point_label', type: 'symbol', 'source-layer': 'water_name' })).toMatchObject({ 'text-color': MAP_COLORS.labelMute });
   });
 
   it('keeps country borders faint', () => {
-    expect(paintFor({ id: 'boundary_2', type: 'line', 'source-layer': 'boundary' })).toEqual({ 'line-color': MAP_COLORS.mute, 'line-opacity': 0.4 });
+    expect(paintFor({ id: 'boundary_2', type: 'line', 'source-layer': 'boundary' })).toEqual({ 'line-color': MAP_COLORS.boundary, 'line-opacity': 0.6 });
   });
 
   it('leaves unknown layers alone', () => {

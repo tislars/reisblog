@@ -2,15 +2,23 @@
 
 export const ROAD_MIN_ZOOM = 8;
 export const LABEL_MIN_ZOOM = 4;
+// Cities and regions only once zoomed in past the view of a selected post, so its own label stands alone there.
+export const CITY_LABEL_MIN_ZOOM = 7;
+export const STATE_LABEL_MIN_ZOOM = 8;
 export const GRATICULE_STEP = 10;
 
-/** The Veldnotities palette, mirrored from the tokens in global.css (MapLibre cannot read CSS variables). */
+/** The night palette, matched to the tokens in global.css (MapLibre cannot read CSS variables). */
 export const MAP_COLORS = {
-  paper: '#f3eee4',
-  ink: '#1b1f1a',
-  mute: '#6d6a60',
-  line: '#d8d0bf',
-  land: '#e3dac7',
+  sea: '#0f1519',
+  land: '#232c33',
+  coast: '#3d4b56',
+  graticule: '#18222a',
+  boundary: '#5b6a74',
+  road: '#33404a',
+  roadCasing: '#2a353e',
+  label: '#c9d1d6',
+  labelMute: '#7f8c94',
+  halo: '#0f1519',
 } as const;
 
 interface StyleLayer {
@@ -23,26 +31,31 @@ interface StyleLayer {
 /** The minzoom a base-map layer should get, or undefined to leave it as the style has it. */
 export function minZoomFor(layer: StyleLayer): number | undefined {
   const later = (min: number) => Math.max(min, layer.minzoom ?? 0);
-  if (layer.type === 'symbol') return later(LABEL_MIN_ZOOM);
+  if (layer.type === 'symbol') {
+    if (layer.id === 'label_state') return later(STATE_LABEL_MIN_ZOOM);
+    // Towns and villages too: otherwise small places would show where the big cities are still hidden.
+    if (layer['source-layer'] === 'place' && !layer.id.startsWith('label_country')) return later(CITY_LABEL_MIN_ZOOM);
+    return later(LABEL_MIN_ZOOM);
+  }
   if (layer.type === 'line' && layer['source-layer'] === 'transportation') return later(ROAD_MIN_ZOOM);
   return undefined;
 }
 
-/** Paint properties that turn a positron base-map layer into the paper-and-ink drawing, or undefined to leave it. */
+/** Paint properties that turn a positron base-map layer into the night drawing, or undefined to leave it. */
 export function paintFor(layer: StyleLayer): Record<string, string | number> | undefined {
   const { id, type } = layer;
   const source = layer['source-layer'];
   if (type === 'background') return { 'background-color': MAP_COLORS.land };
-  if (id === 'water') return { 'fill-color': MAP_COLORS.paper };
-  if (source === 'waterway') return type === 'line' ? { 'line-color': MAP_COLORS.paper } : undefined;
+  if (id === 'water') return { 'fill-color': MAP_COLORS.sea };
+  if (source === 'waterway') return type === 'line' ? { 'line-color': MAP_COLORS.sea } : undefined;
   if (type === 'fill') return { 'fill-color': MAP_COLORS.land };
-  if (type === 'line' && source === 'boundary') return { 'line-color': MAP_COLORS.mute, 'line-opacity': 0.4 };
+  if (type === 'line' && source === 'boundary') return { 'line-color': MAP_COLORS.boundary, 'line-opacity': 0.6 };
   if (type === 'line' && (source === 'transportation' || source === 'aeroway')) {
-    return { 'line-color': /casing/.test(id) ? MAP_COLORS.line : MAP_COLORS.paper };
+    return { 'line-color': /casing/.test(id) ? MAP_COLORS.roadCasing : MAP_COLORS.road };
   }
   if (type === 'symbol') {
     const water = source === 'water_name' || source === 'waterway';
-    return { 'text-color': water ? MAP_COLORS.mute : MAP_COLORS.ink, 'text-halo-color': MAP_COLORS.paper };
+    return { 'text-color': water ? MAP_COLORS.labelMute : MAP_COLORS.label, 'text-halo-color': MAP_COLORS.halo };
   }
   return undefined;
 }
@@ -64,7 +77,7 @@ export function graticule(step = GRATICULE_STEP) {
 
 /**
  * A band around the North Pole, up to the edge of the Mercator tiles. Outlining the water polygons draws that
- * edge as a ring at 85°N; covering it in paper hides the ring (it is all sea up there).
+ * edge as a ring at 85°N; covering it in sea colour hides the ring (it is all sea up there).
  */
 export function northCap(from = 84) {
   const edge = MAX_LATITUDE + 0.01;
