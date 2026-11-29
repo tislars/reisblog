@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CITY_LABEL_MIN_ZOOM, LABEL_MIN_ZOOM, MAP_COLORS, ROAD_MIN_ZOOM, STATE_LABEL_MIN_ZOOM, globeOutlineRadius, graticule, minZoomFor, northCap, paintFor, zoomForGlobeRadius } from './mapstyle';
+import { CITY_LABEL_MIN_ZOOM, LABEL_MIN_ZOOM, MAP_THEMES, ROAD_MIN_ZOOM, STATE_LABEL_MIN_ZOOM, globeOutlineRadius, graticule, minZoomFor, northCap, paintFor, zoomForGlobeRadius } from './mapstyle';
 
 describe('minZoomFor', () => {
   it('hides roads and railways until zoomed in to region level', () => {
@@ -31,33 +31,34 @@ describe('minZoomFor', () => {
 });
 
 describe('paintFor', () => {
+  const MAP_COLORS = MAP_THEMES.light;
   it('draws the sea and the land in the land colour', () => {
-    expect(paintFor({ id: 'water', type: 'fill', 'source-layer': 'water' })).toEqual({ 'fill-color': MAP_COLORS.sea });
-    expect(paintFor({ id: 'background', type: 'background' })).toEqual({ 'background-color': MAP_COLORS.land });
-    expect(paintFor({ id: 'park', type: 'fill', 'source-layer': 'park' })).toEqual({ 'fill-color': MAP_COLORS.land });
-    expect(paintFor({ id: 'landcover_wood', type: 'fill', 'source-layer': 'landcover' })).toEqual({ 'fill-color': MAP_COLORS.land });
+    expect(paintFor({ id: 'water', type: 'fill', 'source-layer': 'water' }, MAP_COLORS)).toEqual({ 'fill-color': MAP_COLORS.sea });
+    expect(paintFor({ id: 'background', type: 'background' }, MAP_COLORS)).toEqual({ 'background-color': MAP_COLORS.land });
+    expect(paintFor({ id: 'park', type: 'fill', 'source-layer': 'park' }, MAP_COLORS)).toEqual({ 'fill-color': MAP_COLORS.land });
+    expect(paintFor({ id: 'landcover_wood', type: 'fill', 'source-layer': 'landcover' }, MAP_COLORS)).toEqual({ 'fill-color': MAP_COLORS.land });
   });
 
   it('draws rivers like the sea', () => {
-    expect(paintFor({ id: 'waterway', type: 'line', 'source-layer': 'waterway' })).toEqual({ 'line-color': MAP_COLORS.sea });
+    expect(paintFor({ id: 'waterway', type: 'line', 'source-layer': 'waterway' }, MAP_COLORS)).toEqual({ 'line-color': MAP_COLORS.sea });
   });
 
   it('draws roads as faint lines with a darker casing', () => {
-    expect(paintFor({ id: 'highway_major_inner', type: 'line', 'source-layer': 'transportation' })).toEqual({ 'line-color': MAP_COLORS.road });
-    expect(paintFor({ id: 'highway_major_casing', type: 'line', 'source-layer': 'transportation' })).toEqual({ 'line-color': MAP_COLORS.roadCasing });
+    expect(paintFor({ id: 'highway_major_inner', type: 'line', 'source-layer': 'transportation' }, MAP_COLORS)).toEqual({ 'line-color': MAP_COLORS.road });
+    expect(paintFor({ id: 'highway_major_casing', type: 'line', 'source-layer': 'transportation' }, MAP_COLORS)).toEqual({ 'line-color': MAP_COLORS.roadCasing });
   });
 
   it('sets labels light on a dark halo, water names muted', () => {
-    expect(paintFor({ id: 'label_city', type: 'symbol', 'source-layer': 'place' })).toEqual({ 'text-color': MAP_COLORS.label, 'text-halo-color': MAP_COLORS.halo });
-    expect(paintFor({ id: 'water_name_point_label', type: 'symbol', 'source-layer': 'water_name' })).toMatchObject({ 'text-color': MAP_COLORS.labelMute });
+    expect(paintFor({ id: 'label_city', type: 'symbol', 'source-layer': 'place' }, MAP_COLORS)).toEqual({ 'text-color': MAP_COLORS.label, 'text-halo-color': MAP_COLORS.halo });
+    expect(paintFor({ id: 'water_name_point_label', type: 'symbol', 'source-layer': 'water_name' }, MAP_COLORS)).toMatchObject({ 'text-color': MAP_COLORS.labelMute });
   });
 
   it('keeps country borders faint', () => {
-    expect(paintFor({ id: 'boundary_2', type: 'line', 'source-layer': 'boundary' })).toEqual({ 'line-color': MAP_COLORS.boundary, 'line-opacity': 0.6 });
+    expect(paintFor({ id: 'boundary_2', type: 'line', 'source-layer': 'boundary' }, MAP_COLORS)).toEqual({ 'line-color': MAP_COLORS.boundary, 'line-opacity': 0.6 });
   });
 
   it('leaves unknown layers alone', () => {
-    expect(paintFor({ id: 'hillshade', type: 'hillshade' })).toBeUndefined();
+    expect(paintFor({ id: 'hillshade', type: 'hillshade' }, MAP_COLORS)).toBeUndefined();
   });
 });
 

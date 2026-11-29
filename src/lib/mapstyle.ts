@@ -7,19 +7,56 @@ export const CITY_LABEL_MIN_ZOOM = 7;
 export const STATE_LABEL_MIN_ZOOM = 8;
 export const GRATICULE_STEP = 10;
 
-/** The night palette, matched to the tokens in global.css (MapLibre cannot read CSS variables). */
-export const MAP_COLORS = {
-  sea: '#0f1519',
-  land: '#232c33',
-  coast: '#3d4b56',
-  graticule: '#18222a',
-  boundary: '#5b6a74',
-  road: '#33404a',
-  roadCasing: '#2a353e',
-  label: '#c9d1d6',
-  labelMute: '#7f8c94',
-  halo: '#0f1519',
-} as const;
+export interface MapColors {
+  sea: string;
+  land: string;
+  coast: string;
+  graticule: string;
+  boundary: string;
+  road: string;
+  roadCasing: string;
+  label: string;
+  labelMute: string;
+  halo: string;
+  /** Route, post markers and cluster rings. */
+  route: string;
+  /** Text on a filled route-coloured marker. */
+  routeInk: string;
+}
+
+/** Map palettes per theme, matched to the tokens in global.css (MapLibre cannot read CSS variables). */
+export const MAP_THEMES: Record<'light' | 'dark', MapColors> = {
+  // palette:light:start
+  light: {
+    sea: '#d6dfdb',
+    land: '#f3eee5',
+    coast: '#b9ab94',
+    graticule: '#e7e0d3',
+    boundary: '#a89a85',
+    road: '#fbf8f3',
+    roadCasing: '#e3d9c8',
+    label: '#3d3328',
+    labelMute: '#717a73',
+    halo: '#fbf8f3',
+    route: '#b5491f',
+    routeInk: '#ffffff',
+  },
+  // palette:light:end
+  dark: {
+    sea: '#0f1519',
+    land: '#232c33',
+    coast: '#3d4b56',
+    graticule: '#18222a',
+    boundary: '#5b6a74',
+    road: '#33404a',
+    roadCasing: '#2a353e',
+    label: '#c9d1d6',
+    labelMute: '#7f8c94',
+    halo: '#0f1519',
+    route: '#ffb547',
+    routeInk: '#1a1205',
+  },
+};
 
 interface StyleLayer {
   id: string;
@@ -41,21 +78,21 @@ export function minZoomFor(layer: StyleLayer): number | undefined {
   return undefined;
 }
 
-/** Paint properties that turn a positron base-map layer into the night drawing, or undefined to leave it. */
-export function paintFor(layer: StyleLayer): Record<string, string | number> | undefined {
+/** Paint properties that turn a positron base-map layer into a quiet drawing in `c`, or undefined to leave it. */
+export function paintFor(layer: StyleLayer, c: MapColors): Record<string, string | number> | undefined {
   const { id, type } = layer;
   const source = layer['source-layer'];
-  if (type === 'background') return { 'background-color': MAP_COLORS.land };
-  if (id === 'water') return { 'fill-color': MAP_COLORS.sea };
-  if (source === 'waterway') return type === 'line' ? { 'line-color': MAP_COLORS.sea } : undefined;
-  if (type === 'fill') return { 'fill-color': MAP_COLORS.land };
-  if (type === 'line' && source === 'boundary') return { 'line-color': MAP_COLORS.boundary, 'line-opacity': 0.6 };
+  if (type === 'background') return { 'background-color': c.land };
+  if (id === 'water') return { 'fill-color': c.sea };
+  if (source === 'waterway') return type === 'line' ? { 'line-color': c.sea } : undefined;
+  if (type === 'fill') return { 'fill-color': c.land };
+  if (type === 'line' && source === 'boundary') return { 'line-color': c.boundary, 'line-opacity': 0.6 };
   if (type === 'line' && (source === 'transportation' || source === 'aeroway')) {
-    return { 'line-color': /casing/.test(id) ? MAP_COLORS.roadCasing : MAP_COLORS.road };
+    return { 'line-color': /casing/.test(id) ? c.roadCasing : c.road };
   }
   if (type === 'symbol') {
     const water = source === 'water_name' || source === 'waterway';
-    return { 'text-color': water ? MAP_COLORS.labelMute : MAP_COLORS.label, 'text-halo-color': MAP_COLORS.halo };
+    return { 'text-color': water ? c.labelMute : c.label, 'text-halo-color': c.halo };
   }
   return undefined;
 }
@@ -77,7 +114,7 @@ export function graticule(step = GRATICULE_STEP) {
 
 /**
  * A band around the North Pole, up to the edge of the Mercator tiles. Outlining the water polygons draws that
- * edge as a ring at 85°N; covering it in sea colour hides the ring (it is all sea up there).
+ * edge as a ring at 85°N; covering it in the sea colour hides the ring (it is all sea up there).
  */
 export function northCap(from = 84) {
   const edge = MAX_LATITUDE + 0.01;

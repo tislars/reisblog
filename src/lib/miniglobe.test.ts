@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { MAP_THEMES } from './mapstyle';
 import { miniGlobeSvg } from './miniglobe';
 
 const home = { lat: 52.37, lng: 4.9 };
@@ -24,9 +25,15 @@ describe('miniGlobeSvg', () => {
     expect(svg.match(/<circle cx="[^"]+" cy="[^"]+" r="3.5"/g)).toHaveLength(2);
   });
 
-  it('draws the route and land', () => {
-    expect(svg).toContain('stroke="#ffb547" stroke-width="1.6"');
-    expect(svg).toContain('fill="#232c33"');
+  it('draws the route and land in the light palette by default', () => {
+    expect(svg).toContain(`stroke="${MAP_THEMES.light.route}" stroke-width="1.6"`);
+    expect(svg).toContain(`fill="${MAP_THEMES.light.land}"`);
+  });
+
+  it('draws in the dark palette on request', () => {
+    const dark = miniGlobeSvg({ route: [home, bogota, medellin, guatape], stop: guatape, day: 7, theme: 'dark' });
+    expect(dark).toContain(`stroke="${MAP_THEMES.dark.route}" stroke-width="1.6"`);
+    expect(dark).toContain(`fill="${MAP_THEMES.dark.land}"`);
   });
 
   it('rounds coordinates to keep the file small', () => {

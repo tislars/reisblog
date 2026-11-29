@@ -1,24 +1,59 @@
 :root {
-  /* Night: a dark map and interface, with a light paper surface for reading. Mirrored for the map in src/lib/mapstyle.ts. */
+  /* Light (default). The map mirrors these in MAP_THEMES (src/lib/mapstyle.ts). */
+  /* palette:light:start */
+  --bg: #f3eee5;
+  --surface: #fbf8f3;
+  --surface-2: #e8e0d2;
+  --ink: #2a2119;
+  --mute: #6b5f51;
+  --line: #e0d6c5;
+  --accent: #b5491f;
+  --accent-ink: #ffffff;
+  --accent-hover: #973c19;
+  --accent-text: #a8441d;
+  --glass: rgb(251 248 243 / 0.88);
+  --glass-hover: rgb(251 248 243 / 0.98);
+  --lead: #3a3027;
+  --rim: #c8baa3;
+  --paper: #fbf8f3;
+  --paper-ink: #2a2119;
+  --paper-mute: #6b5f51;
+  --paper-line: #e6dccb;
+  --paper-link: #a8441d;
+  /* palette:light:end */
+  --glass-border: rgb(0 0 0 / 0.08);
+  --ctrl-icon: none;
+
+  --sans: 'Archivo', system-ui, sans-serif;
+  --serif: 'Source Serif 4', Georgia, serif;
+  --radius: 14px;
+  --tap: 44px;
+  color-scheme: light;
+}
+
+/* Night: a dark map and interface, with a light paper surface for reading. Switched with the sun/moon button. */
+:root[data-theme='dark'] {
   --bg: #0b0f12;
   --surface: #151b20;
   --surface-2: #1d252b;
   --ink: #f3f5f6;
   --mute: #97a3aa; /* 7.4:1 on --bg, 6.6:1 on --surface */
   --line: #26313a;
-  --accent: #ffb547; /* route, markers, primary buttons */
-  --accent-ink: #1a1205; /* text on --accent */
-
+  --accent: #ffb547;
+  --accent-ink: #1a1205;
+  --accent-hover: #ffc46d;
+  --accent-text: #ffb547;
+  --glass: rgb(11 15 18 / 0.8);
+  --glass-hover: rgb(29 37 43 / 0.92);
+  --glass-border: rgb(255 255 255 / 0.08);
+  --lead: #dde3e6;
+  --rim: #3d4b56;
   --paper: #f4f2ee;
   --paper-ink: #1c1c1c;
   --paper-mute: #5c5a55; /* 6.4:1 on --paper */
   --paper-line: #e0dcd3;
   --paper-link: #8a5200; /* the accent darkened to 5.6:1 on --paper */
-
-  --sans: 'Archivo', system-ui, sans-serif;
-  --serif: 'Source Serif 4', Georgia, serif;
-  --radius: 14px;
-  --tap: 44px;
+  --ctrl-icon: invert(1);
   color-scheme: dark;
 }
 
@@ -46,6 +81,7 @@
 html,
 body {
   margin: 0;
+  transition: background-color 200ms ease;
   background: var(--bg);
   color: var(--ink);
   font: 400 1rem/1.5 var(--sans);
@@ -89,10 +125,10 @@ button {
   min-height: var(--tap);
   padding: 0 1rem 0 0.875rem;
   border-radius: 999px;
-  background: rgb(11 15 18 / 0.78);
+  background: var(--glass);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgb(255 255 255 / 0.08);
+  border: 1px solid var(--glass-border);
   color: var(--ink);
   font-weight: 600;
   font-size: 0.9375rem;
@@ -100,7 +136,7 @@ button {
 }
 
 .pill:hover {
-  background: rgb(29 37 43 / 0.92);
+  background: var(--glass-hover);
 }
 
 .btn {
@@ -118,7 +154,7 @@ button {
 }
 
 .btn:hover {
-  background: #ffc46d;
+  background: var(--accent-hover);
 }
 
 @keyframes rise {
@@ -137,4 +173,40 @@ button {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* The sun/moon button: a moon in light mode (go dark), a sun in dark mode (go light). */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border-radius: 50%;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--ink);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.theme-toggle:hover {
+  background: var(--glass-hover);
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+:root[data-theme='dark'] .theme-toggle .moon,
+:root:not([data-theme='dark']) .theme-toggle .sun {
+  display: none;
+}
+
+/* Images drawn per theme (the small globes): only the one for the current theme is shown, and lazy-loaded. */
+:root[data-theme='dark'] .only-light,
+:root:not([data-theme='dark']) .only-dark {
+  display: none;
 }

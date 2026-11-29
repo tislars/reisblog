@@ -2,7 +2,8 @@ import { Map as MapLibreMap, Marker, NavigationControl, setWorkerUrl, type FillL
 // MapLibre looks for its worker next to its own module, which no longer exists once bundled.
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { distanceKm } from '../lib/geo';
-import { MAP_COLORS, globeOutlineRadius, graticule, minZoomFor, northCap, paintFor, zoomForGlobeRadius } from '../lib/mapstyle';
+import { currentTheme, type Theme } from './theme';
+import { MAP_THEMES, type MapColors, globeOutlineRadius, graticule, minZoomFor, northCap, paintFor, zoomForGlobeRadius } from '../lib/mapstyle';
 
 interface GlobePost {
   url: string;
@@ -17,7 +18,6 @@ interface GlobePost {
 interface GlobeData {
   posts: GlobePost[];
   home: { name: string; lat: number; lng: number };
-  accent: string;
 }
 
 interface View {
@@ -59,35 +59,42 @@ function writeView(map: MapLibreMap) {
   }
 }
 
+/** Hides base-map detail until zoomed in, and adds the graticule and coastline. Colours come from recolor(). */
 function restyle(map: MapLibreMap) {
   for (const layer of map.getStyle().layers) {
-    const style = layer as Parameters<typeof paintFor>[0];
-    for (const [property, value] of Object.entries(paintFor(style) ?? {})) map.setPaintProperty(layer.id, property as PaintName, value);
-    const minzoom = minZoomFor(style);
+    const minzoom = minZoomFor(layer as Parameters<typeof minZoomFor>[0]);
     if (minzoom !== undefined) map.setLayerZoomRange(layer.id, minzoom, layer.maxzoom ?? 24);
   }
 
-  // Graticule and coastline in ink above all area fills, below roads and labels. OpenFreeMap has no
+  // Graticule and coastline above all area fills, below roads and labels. OpenFreeMap has no
   // coastline layer, so outline the water polygons instead. (The land is the background, so the grid can't stop at the coast.)
   const layers = map.getStyle().layers;
   const water = layers.find((l) => l.id === 'water') as FillLayerSpecification | undefined;
   const lastFill = layers.findLastIndex((l) => l.type === 'fill' && l['source-layer'] !== 'building');
   const above = layers[lastFill + 1]?.id;
   map.addSource('graticule', { type: 'geojson', data: graticule() });
-  map.addLayer({ id: 'graticule', type: 'line', source: 'graticule', paint: { 'line-color': MAP_COLORS.graticule, 'line-width': 0.6 } }, above);
-  map.addLayer(
-    {
-      id: 'coast',
-      type: 'line',
-      source: water?.source ?? 'openmaptiles',
-      'source-layer': 'water',
-      filter: water?.filter,
-      paint: { 'line-color': MAP_COLORS.coast, 'line-width': 0.7 },
-    },
-    above,
-  );
+  map.addLayer({ id: 'graticule', type: 'line', source: 'graticule', paint: { 'line-width': 0.6 } }, above);
+  map.addLayer({ id: 'coast', type: 'line', source: water?.source ?? 'openmaptiles', 'source-layer': 'water', filter: water?.filter, paint: { 'line-width': 0.7 } }, above);
   map.addSource('north-cap', { type: 'geojson', data: northCap() });
-  map.addLayer({ id: 'north-cap', type: 'fill', source: 'north-cap', paint: { 'fill-color': MAP_COLORS.sea } }, above);
+  map.addLayer({ id: 'north-cap', type: 'fill', source: 'north-cap' }, above);
+}
+
+/** Paints the base map and the route layers in the palette of the current theme; runs again when the theme changes. */
+function recolor(map: MapLibreMap, c: MapColors) {
+  const custom: Record<string, Record<string, string>> = {
+    graticule: { 'line-color': c.graticule },
+    coast: { 'line-color': c.coast },
+    'north-cap': { 'fill-color': c.sea },
+    route: { 'line-color': c.route },
+    clusters: { 'circle-color': c.sea, 'circle-stroke-color': c.route },
+    'cluster-count': { 'text-color': c.label },
+    points: { 'circle-color': c.sea, 'circle-stroke-color': c.route },
+    focus: { 'circle-color': c.route, 'circle-stroke-color': c.sea },
+  };
+  for (const layer of map.getStyle().layers) {
+    const paint = custom[layer.id] ?? paintFor(layer as Parameters<typeof paintFor>[0], c);
+    for (const [property, value] of Object.entries(paint ?? {})) map.setPaintProperty(layer.id, property as PaintName, value);
+  }
 }
 
 /** The edge of the globe as an ink circle; MapLibre has no layer for it, so it is an element sized to match. */
@@ -108,7 +115,7 @@ function addRim(map: MapLibreMap) {
   update();
 }
 
-function addLayers(map: MapLibreMap, { posts, home, accent }: GlobeData) {
+function addLayers(map: MapLibreMap, { posts, home }: GlobeData) {
   map.addSource('route', {
     type: 'geojson',
     data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [home, ...posts].map((p) => [p.lng, p.lat]) } },
@@ -124,13 +131,13 @@ function addLayers(map: MapLibreMap, { posts, home, accent }: GlobeData) {
     },
   });
 
-  map.addLayer({ id: 'route', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': accent, 'line-width': 1.6 } });
+  map.addLayer({ id: 'route', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-width': 1.8 } });
   map.addLayer({
     id: 'clusters',
     type: 'circle',
     source: 'posts',
     filter: ['has', 'point_count'],
-    paint: { 'circle-color': MAP_COLORS.sea, 'circle-radius': 14, 'circle-stroke-color': accent, 'circle-stroke-width': 1.6 },
+    paint: { 'circle-radius': 14, 'circle-stroke-width': 1.6 },
   });
   map.addLayer({
     id: 'cluster-count',
@@ -138,14 +145,13 @@ function addLayers(map: MapLibreMap, { posts, home, accent }: GlobeData) {
     source: 'posts',
     filter: ['has', 'point_count'],
     layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['Noto Sans Regular'], 'text-size': 13 },
-    paint: { 'text-color': MAP_COLORS.label },
-  });
+      });
   map.addLayer({
     id: 'points',
     type: 'circle',
     source: 'posts',
     filter: ['!', ['has', 'point_count']],
-    paint: { 'circle-color': MAP_COLORS.sea, 'circle-radius': 5, 'circle-stroke-color': accent, 'circle-stroke-width': 1.8 },
+    paint: { 'circle-radius': 5, 'circle-stroke-width': 1.8 },
   });
   // The post under the pointer or keyboard focus in the list; unclustered so it shows at any zoom.
   map.addSource('focus', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
@@ -153,7 +159,7 @@ function addLayers(map: MapLibreMap, { posts, home, accent }: GlobeData) {
     id: 'focus',
     type: 'circle',
     source: 'focus',
-    paint: { 'circle-color': accent, 'circle-radius': 7, 'circle-stroke-color': MAP_COLORS.sea, 'circle-stroke-width': 2 },
+    paint: { 'circle-radius': 7, 'circle-stroke-width': 2 },
   });
   // Invisible, finger-sized hit area so small markers are tappable on phones.
   map.addLayer({
@@ -347,6 +353,7 @@ export function initGlobe() {
   map.on('style.load', () => {
     map.setProjection({ type: 'globe' });
     restyle(map);
+    recolor(map, MAP_THEMES[currentTheme()]);
   });
 
   map.on('load', () => {
@@ -355,6 +362,8 @@ export function initGlobe() {
     attrib?.classList.remove('maplibregl-compact-show');
     attrib?.removeAttribute('open');
     addLayers(map, data);
+    recolor(map, MAP_THEMES[currentTheme()]);
+    window.addEventListener('themechange', (e) => recolor(map, MAP_THEMES[(e as CustomEvent<Theme>).detail]));
     addRim(map);
     map.getContainer().closest('.map')?.classList.add('ready');
     bindEvents(map, list);
