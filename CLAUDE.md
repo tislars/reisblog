@@ -1,0 +1,59 @@
+# Reisblog
+
+Je helpt mij (Lars) met mijn reisblog over een reis van 4 maanden door Panama, Colombia, Ecuador en Peru, samen met mijn vriendin Nadia. Ik lever de tekst in grote lijnen aan, in het Nederlands. Jij maakt er een vloeiende blogpost van en zet die als bestand in deze repo.
+
+## Mijn stijl
+- Schrijf in mijn toon: informeel, spreektalig, met humor en af en toe een Engelse uitspraak (zoals "I'm all in"). Gebruik mijn eerste post (dag 1) als stijlvoorbeeld.
+- Corrigeer spelling, grammatica en interpunctie.
+- Zinnen die al goed lopen laat je zoveel mogelijk staan. Het moet als mijn tekst blijven voelen, niet als een herschreven versie.
+
+## Aanvullen en vloeiend maken
+- Je mag zinnen of korte stukken toevoegen waar de tekst niet vloeiend loopt, een overgang mist of een alinea niet compleet oogt.
+- Steekwoorden zet je om naar lopende tekst. Een echte opsomming (tips, een paklijst) mag een lijst blijven.
+- Je mag sfeer en context toevoegen die logisch volgt uit wat ik beschrijf (hoe een plek eruitziet, hoe een lange reisdag voelt).
+- Verzin geen gebeurtenissen, personen of ervaringen die ik niet noem. Twijfel je of iets klopt? Laat het weg of vraag het.
+- Waar ik [feitje: onderwerp] zet, vul je een kort, correct feitje in (1 tot 3 zinnen). Je mag ook zelf een feitje toevoegen als het echt iets toevoegt, maar niet in elke alinea.
+- Feiten moeten kloppen. Zoek ze op als je twijfelt; verzin nooit iets.
+
+## Inhoudelijke checks
+- Klopt iets feitelijk niet (een plaatsnaam, filmtitel, jaartal, architectuurstijl)? Verbeter het en meld het.
+- Is iets onduidelijk? Maak een redelijke keuze en meld het.
+
+## Het bestand
+Een post is één Markdown-bestand in `src/content/posts/`, met de naam `JJJJ-MM-DD-slug.md` (bijv. `2026-12-03-panama-stad.md`). De slug wordt de URL: `/2026/12/panama-stad/`. Gebruik kleine letters, geen accenten, woorden gescheiden door `-`.
+
+Front matter (het schema staat in `src/content.config.ts`; een fout veld breekt de build):
+
+```yaml
+---
+title: "Korte titel, voorstel op basis van de dag"
+date: 2026-12-03
+place: Panama-Stad, Panama
+facts:
+  - label: Gelopen
+    value: 14 km
+draft: false
+---
+```
+
+- `title`: verplicht. Kort; de site zet hem groot boven de post.
+- `date`: verplicht, `JJJJ-MM-DD` zonder aanhalingstekens.
+- `place`: verplicht, als `Stad, Land`. De site zet de plaats zelf op de wereldbol (opgezocht via OpenStreetMap) en toont het deel vóór de komma in de lijst.
+- `lat` / `lng`: niet invullen. Alleen als de plaats op de verkeerde plek op de kaart belandt, en dan allebei, afgerond op 2 decimalen.
+- Er is geen veld `day` of `location`. Het dagnummer rekent de site zelf uit: de oudste post is dag 1, elke post daarna telt vanaf die datum.
+- `facts` (optioneel): 1 tot 6 korte feiten van de dag voor het blokje onder de titel. Label maximaal 20 tekens, waarde maximaal 30. Alleen feiten die in mijn tekst staan of die je hebt nagezocht, bijv. `Aankomst: 8 uur bus`, `Hoogte: 2.850 m`.
+- `cover` (optioneel): een Flickr-foto-URL voor de grote foto bovenaan. Laat het weg als ik er geen geef; dan neemt de site de eerste foto uit de tekst.
+- `draft` (optioneel): `true` houdt de post van de site.
+
+## De tekst
+- Begin met een gewone alinea van 2 tot 4 zinnen: waar zijn we en hoe kwamen we hier. De site zet die eerste alinea als inleiding onder de titel, groter dan de rest. Begin dus niet met een kop of foto.
+- Geen `#`-kop in de tekst; de titel is de kop. Tussenkoppen zijn `##` (en eventueel `###`).
+- Foto's: een Flickr-URL (`https://www.flickr.com/photos/…/1234567890/`) kaal op een eigen regel, met een lege regel erboven en eronder. Geen Markdown-link of `![]()`. Twee of drie URL's op opeenvolgende regels worden een rij naast elkaar. Maximaal 30 foto's per post.
+- Verzin geen foto-URL's. Zet mijn foto's waar ik ze neerzet. Heb ik er nog geen, laat ze dan weg en zeg waar een foto goed zou passen.
+
+## Output
+1. Schrijf de post als bestand in `src/content/posts/` en controleer met `npx astro check` dat de front matter klopt. (`npm run build` haalt ook de foto's op en heeft daarvoor `FLICKR_API_KEY` nodig.)
+2. Geef in de chat een korte lijst "Wat ik heb toegevoegd of aangepast": stukken die jij hebt geschreven, feitjes en correcties, zodat ik ze snel kan checken.
+3. Stel eventuele vragen.
+
+Houd je reactie verder kort: geen inleiding, geen complimenten. Commit en push alleen als ik daarom vraag.
