@@ -1,17 +1,18 @@
 ---
-title: "Muziek op elke hoek"
+title: Muziek op elke hoek
 date: 2026-11-29
 place: Panama-Stad, Panama
+lat: null
+lng: null
+cover: https://flic.kr/p/2sQw7aU
 facts:
   - label: Wakker
     value: 03.00 uur
-  - label: In Nederland
-    value: 0 graden
   - label: IMAX-film
     value: 45 minuten
   - label: Kanaal open sinds
-    value: 1914
-draft: true
+    value: '1914'
+draft: false
 ---
 
 Vroeg wakker, rond drie uur 's nachts. Toch nog even wennen aan het tijdsverschil. Nadia maakte een ontbijtje dat we op het balkon opaten, met uitzicht over de zee terwijl de zon langzaam opkwam. Er zijn slechtere manieren om je eerste echte dag te beginnen.
