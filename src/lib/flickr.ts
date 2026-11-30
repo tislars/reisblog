@@ -6,9 +6,25 @@ const LARGE_MAX_EDGE = 2048;
 // Flickr API Terms of Use §1.2: no more than 30 Flickr photos per page.
 export const MAX_PHOTOS_PER_PAGE = 30;
 
-const REF = String.raw`(?:https?:\/\/(?:www\.)?flickr\.com\/photos\/[^/\s<>]+\/(\d+)[^\s<>]*|flickr:(\d+))`;
+// Flickr's short links (flic.kr/p/…) write the photo ID in this base-58 alphabet: no 0, O, I or l.
+const BASE58 = '123456789abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ';
+
+/** The photo ID behind a flic.kr/p/<code> short link. */
+export function decodeShortId(code: string): string {
+  let id = 0n;
+  for (const char of code) id = id * 58n + BigInt(BASE58.indexOf(char));
+  return id.toString();
+}
+
+// A photo page URL, a short link (the share link in the Flickr app) or flickr:ID. Groups: page ID, short code, flickr:ID.
+const ref = (capture: boolean) => {
+  const g = (pattern: string) => (capture ? `(${pattern})` : pattern);
+  return String.raw`(?:https?:\/\/(?:www\.)?flickr\.com\/photos\/[^/\s<>]+\/${g(String.raw`\d+`)}[^\s<>]*|https?:\/\/flic\.kr\/p\/${g(`[${BASE58}]+`)}\/?|flickr:${g(String.raw`\d+`)})`;
+};
+const REF = ref(true);
+const idFrom = (m: RegExpMatchArray) => m[1] ?? (m[2] ? decodeShortId(m[2]) : m[3]);
 const MAX_PHOTOS_PER_ROW = 3;
-const LINKED_REF = String.raw`\s*(?:<br\s*\/?>)?\s*(?:<a [^>]*>)?\s*${REF.replaceAll(String.raw`(\d+)`, String.raw`\d+`)}\s*(?:<\/a>)?`;
+const LINKED_REF = String.raw`\s*(?:<br\s*\/?>)?\s*(?:<a [^>]*>)?\s*${ref(false)}\s*(?:<\/a>)?`;
 // A paragraph of 1–3 refs, one per line: a single photo, or a row of photos side by side.
 const HTML_PARAGRAPH = new RegExp(String.raw`<p>((?:${LINKED_REF}){1,${MAX_PHOTOS_PER_ROW}})\s*<\/p>`, 'g');
 
@@ -40,11 +56,10 @@ export function parseFlickrRef(ref: string): string | undefined {
   const trimmed = ref.trim();
   if (/^\d+$/.test(trimmed)) return trimmed;
   const match = trimmed.match(new RegExp(`^${REF}$`));
-  return match?.[1] ?? match?.[2];
+  return match ? idFrom(match) : undefined;
 }
 
-const idsInParagraph = (inner: string) =>
-  [...inner.replace(/<[^>]*>/g, ' ').matchAll(new RegExp(REF, 'g'))].map((m) => m[1] ?? m[2]);
+const idsInParagraph = (inner: string) => [...inner.replace(/<[^>]*>/g, ' ').matchAll(new RegExp(REF, 'g'))].map(idFrom);
 
 /** IDs of Flickr refs in photo paragraphs (refs alone on their lines) of rendered post HTML. */
 export function photoIdsInHtml(html: string): string[] {

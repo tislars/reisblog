@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { describePhoto, embedFlickrPhotos, parseFlickrRef, photoIdsInHtml, pickSizes, srcset, type FlickrPhoto } from './flickr';
+import { decodeShortId, describePhoto, embedFlickrPhotos, parseFlickrRef, photoIdsInHtml, pickSizes, srcset, type FlickrPhoto } from './flickr';
 
 const photo = (id: string, title = 'Zonsondergang'): FlickrPhoto => ({
   id,
@@ -23,8 +23,23 @@ describe('parseFlickrRef', () => {
     expect(parseFlickrRef(' 42 ')).toBe('42');
   });
 
+  it('accepts short links from the Flickr app', () => {
+    expect(parseFlickrRef('https://flic.kr/p/2sQvzqL')).toBe(decodeShortId('2sQvzqL'));
+    expect(parseFlickrRef('https://flic.kr/p/2sQvzqL/')).toBe(decodeShortId('2sQvzqL'));
+  });
+
   it('rejects anything else', () => {
     expect(parseFlickrRef('https://example.com/photos/x/1')).toBeUndefined();
+    expect(parseFlickrRef('https://flic.kr/s/aHBqjCjXh6')).toBeUndefined();
+  });
+});
+
+describe('decodeShortId', () => {
+  it('reads the base-58 code of a short link as the photo ID', () => {
+    expect(decodeShortId('2')).toBe('1');
+    expect(decodeShortId('Z')).toBe('57');
+    expect(decodeShortId('21')).toBe('58');
+    expect(decodeShortId('2sQvzqL')).toBe('55682931016');
   });
 });
 
@@ -36,6 +51,10 @@ describe('photoIdsInHtml', () => {
       '<p>flickr:3</p>',
     ].join('\n');
     expect(photoIdsInHtml(html)).toEqual(['2', '3']);
+  });
+
+  it('finds short links, linked or not', () => {
+    expect(photoIdsInHtml('<p><a href="https://flic.kr/p/2">https://flic.kr/p/2</a></p>\n<p>https://flic.kr/p/21</p>')).toEqual(['1', '58']);
   });
 
   it('finds every ref in a row paragraph, including ones split by <br>', () => {

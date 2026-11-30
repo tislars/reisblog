@@ -42,13 +42,13 @@ draft: false
 - `lat` / `lng`: niet invullen. Alleen als de plaats op de verkeerde plek op de kaart belandt, en dan allebei, afgerond op 2 decimalen.
 - Er is geen veld `day` of `location`. Het dagnummer rekent de site zelf uit: de oudste post is dag 1, elke post daarna telt vanaf die datum.
 - `facts` (optioneel): 1 tot 6 korte feiten van de dag voor het blokje onder de titel. Label maximaal 20 tekens, waarde maximaal 30. Alleen feiten die in mijn tekst staan of die je hebt nagezocht, bijv. `Aankomst: 8 uur bus`, `Hoogte: 2.850 m`.
-- `cover` (optioneel): een Flickr-foto-URL voor de grote foto bovenaan. Laat het weg als ik er geen geef; dan neemt de site de eerste foto uit de tekst.
+- `cover` (optioneel): een Flickr-foto-URL voor de grote foto bovenaan. Een korte deellink uit de Flickr-app (`https://flic.kr/p/…`) werkt ook. Laat het weg als ik er geen geef; dan neemt de site de eerste foto uit de tekst.
 - `draft` (optioneel): `true` houdt de post van de site.
 
 ## De tekst
 - Begin met een gewone alinea van 2 tot 4 zinnen: waar zijn we en hoe kwamen we hier. De site zet die eerste alinea als inleiding onder de titel, groter dan de rest. Begin dus niet met een kop of foto.
 - Geen `#`-kop in de tekst; de titel is de kop. Tussenkoppen zijn `##` (en eventueel `###`).
-- Foto's: een Flickr-URL (`https://www.flickr.com/photos/…/1234567890/`) kaal op een eigen regel, met een lege regel erboven en eronder. Geen Markdown-link of `![]()`. Twee of drie URL's op opeenvolgende regels worden een rij naast elkaar. Maximaal 30 foto's per post.
+- Foto's: een Flickr-URL (`https://www.flickr.com/photos/…/1234567890/` of de korte deellink `https://flic.kr/p/…`) kaal op een eigen regel, met een lege regel erboven en eronder. Geen Markdown-link of `![]()`. Twee of drie URL's op opeenvolgende regels worden een rij naast elkaar. Maximaal 30 foto's per post.
 - Verzin geen foto-URL's. Zet mijn foto's waar ik ze neerzet. Heb ik er nog geen, laat ze dan weg en zeg waar een foto goed zou passen.
 
 ## Output
