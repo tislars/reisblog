@@ -1,19 +1,20 @@
 ---
-title: "I'm all in"
+title: I'm all in
 date: 2026-11-28
 place: Panama-Stad, Panama
+lat: null
+lng: null
+cover: https://flic.kr/p/2sQvzqL
 facts:
   - label: Vlucht
     value: KLM, rechtstreeks
   - label: Vliegtijd
     value: 10,5 uur
-  - label: Uber naar de stad
-    value: 30 minuten
   - label: Verblijf
     value: 5 nachten
   - label: Tijdsverschil
     value: 6 uur
-draft: true
+draft: false
 ---
 
 Paspoort, check... Cameraspullen, check... Betaalpas, check... Dit is een deel van het lijstje dat de afgelopen twaalf uur constant door m'n hoofd ging. Heb ik alles? Want bij een reis van vier maanden ga je toch wel twee, drie keer na of echt alles klaarligt.
