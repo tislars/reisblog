@@ -14,7 +14,7 @@ facts:
     value: 5 nachten
   - label: Tijdsverschil
     value: 6 uur
-draft: true
+draft: false
 ---
 
 Paspoort, check... Cameraspullen, check... Betaalpas, check... Dit is een deel van het lijstje dat de afgelopen twaalf uur constant door m'n hoofd ging. Heb ik alles? Want bij een reis van vier maanden ga je toch wel twee, drie keer na of echt alles klaarligt.
