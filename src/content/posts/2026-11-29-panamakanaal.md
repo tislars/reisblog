@@ -30,7 +30,7 @@ Bij het bezoekerscentrum van de Miraflores-sluizen zijn we eerst kort door het m
 
 Pas ruim drie eeuwen later kwam er echt schot in. In 1881 begonnen de Fransen, onder leiding van Ferdinand de Lesseps (dezelfde man als van het Suezkanaal), maar door ziektes, tegenslagen en geldgebrek liep dat op niets uit. In 1904 namen de Amerikanen het over, met een slimmer plan: in plaats van tegen de jungle en de rivier in te werken, maakten ze er gebruik van. Ze legden een dam in de Chagres-rivier en zetten zo een groot deel van het gebied onder water. Zo ontstond het Gatúnmeer, destijds het grootste door mensen gemaakte meer ter wereld. Met sluizen worden schepen omhoog naar het meer gebracht en aan de andere kant weer omlaag. In 1914 ging het kanaal open.
 
-Twintig minuten na de film kwam er een schip aan dat door de sluizen moest. Te oordelen naar de vele "No smoking"-borden erop vervoerde het chemicaliën, dus daar steek je liever geen sigaretje bij op. Toen we naar buiten liepen, regende het wel erg hard, maar eigenlijk was dat ook wel lekker om even af te koelen. En zodra het weer droog was, kleurde alles prachtig op. Vanaf de zijlijn zagen we het schip in twee stappen door de sluizen gaan, samen zo'n 16 meter hoogteverschil. Bijzonder staaltje techniek!
+Twintig minuten na de film kwam er een schip aan dat door de sluizen moest. Te oordelen naar de vele "No smoking"-borden erop vervoerde het chemicaliën. Toen we naar buiten liepen, regende het wel erg hard, maar eigenlijk was dat ook wel lekker om even af te koelen. En zodra het weer droog was, kleurde alles prachtig op. Vanaf de zijlijn zagen we het schip in twee stappen door de sluizen gaan, samen zo'n 16 meter hoogteverschil. Bijzonder staaltje techniek!
 
 ## Snack Shack
 
