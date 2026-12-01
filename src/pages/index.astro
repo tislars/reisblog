@@ -2,10 +2,11 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import Base from '../layouts/Base.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
-import { HOME, SITE_DESCRIPTION, SITE_TITLE, SUBSCRIBE_URL } from '../config';
+import { HOME, SITE_DESCRIPTION, SITE_TITLE, SUBSCRIBE_URL, TRIP_START, TRIP_TIME_ZONE } from '../config';
 import { getPhoto, srcset } from '../lib/flickr';
 import { formatKm, routeKm } from '../lib/geo';
 import { getPosts, placeName } from '../lib/posts';
+import { todayIn, tripDayOn } from '../lib/trip';
 
 const posts = await getPosts();
 const fmt = (date: Date, options: Intl.DateTimeFormatOptions) => date.toLocaleDateString('nl-NL', { ...options, timeZone: 'UTC' });
@@ -47,6 +48,9 @@ for (const day of days.toReversed()) {
 }
 
 const latest = days.at(-1);
+// The day of the trip today, not the day of the latest post: the page is only rebuilt on a push,
+// so a small script below counts it again in the browser.
+const tripDay = tripDayOn(todayIn(TRIP_TIME_ZONE), TRIP_START);
 const km = formatKm(routeKm([HOME, ...posts]));
 const globeData = {
   posts: days.map(({ url, title, place, placeName, day, lat, lng }) => ({ url, title, place, placeName, day, lat, lng })),
@@ -67,7 +71,9 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
           latest && (
             <p class="now">
               <span class="now-place">{latest.placeName}</span>
-              <span class="now-day">nu · dag {latest.day}</span>
+              <span class="now-day" data-trip-start={TRIP_START} data-time-zone={TRIP_TIME_ZONE} hidden={tripDay < 1}>
+                nu · dag <span data-trip-day>{tripDay}</span>
+              </span>
             </p>
           )
         }
@@ -138,6 +144,15 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
 
 <script>
   import { initGlobe } from '../scripts/globe';
+  import { todayIn, tripDayOn } from '../lib/trip';
+
+  // Count today's trip day in the browser: the built page may be days old.
+  const now = document.querySelector<HTMLElement>('[data-trip-start]');
+  if (now) {
+    const day = tripDayOn(todayIn(now.dataset.timeZone!), now.dataset.tripStart!);
+    now.querySelector('[data-trip-day]')!.textContent = String(day);
+    now.hidden = day < 1;
+  }
   initGlobe();
 </script>
 

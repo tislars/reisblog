@@ -40,7 +40,7 @@ draft: false
 - `date`: verplicht, `JJJJ-MM-DD` zonder aanhalingstekens.
 - `place`: verplicht, als `Stad, Land`. De site zet de plaats zelf op de wereldbol (opgezocht via OpenStreetMap) en toont het deel vóór de komma in de lijst.
 - `lat` / `lng`: niet invullen. Alleen als de plaats op de verkeerde plek op de kaart belandt, en dan allebei, afgerond op 2 decimalen.
-- Er is geen veld `day` of `location`. Het dagnummer rekent de site zelf uit: de oudste post is dag 1, elke post daarna telt vanaf die datum.
+- Er is geen veld `day` of `location`. Het dagnummer rekent de site zelf uit vanaf de vertrekdag, 28 november 2026 (dag 1; `TRIP_START` in `src/config.ts`).
 - `facts` (optioneel): 1 tot 6 korte feiten van de dag voor het blokje onder de titel. Label maximaal 20 tekens, waarde maximaal 30. Alleen feiten die in mijn tekst staan of die je hebt nagezocht, bijv. `Aankomst: 8 uur bus`, `Hoogte: 2.850 m`.
 - `cover` (optioneel): een Flickr-foto-URL voor de grote foto bovenaan. Een korte deellink uit de Flickr-app (`https://flic.kr/p/…`) werkt ook. Laat het weg als ik er geen geef; dan neemt de site de eerste foto uit de tekst.
 - `draft` (optioneel): `true` houdt de post van de site.

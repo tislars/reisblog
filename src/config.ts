@@ -3,6 +3,10 @@ export const SITE_TITLE = 'Reisblog';
 export const SITE_DESCRIPTION = 'Vier maanden onderweg.';
 // Route and markers on the globe; mirrors --accent in global.css.
 export const ACCENT = '#ffb547';
+// Departure day: day 1 of the trip. Post days and the homepage's "nu · dag N" count from here.
+export const TRIP_START = '2026-11-28';
+// The trip's time zone for "today" (Panama, Colombia, Ecuador and Peru are all UTC−5, without summer time).
+export const TRIP_TIME_ZONE = 'America/Panama';
 // Rough length of the trip in days, shown as 'dag 6 van ±120' on posts.
 export const TRIP_DAYS = 120;
 export const HOME = { name: 'Nederland', lat: 52.37, lng: 4.9 };
