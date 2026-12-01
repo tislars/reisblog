@@ -12,7 +12,7 @@ facts:
     value: 3 km in 2,5 uur
   - label: Gespot
     value: 5 soorten dieren
-draft: true
+draft: false
 ---
 
 Vandaag stond ik als eerste op, want ik wilde nog even Casco Viejo in duiken voordat Nadia wakker was. Om zeven uur 's ochtends is het een heel andere ervaring dan de afgelopen dagen, toen we midden op de dag of in de avond door de straten liepen. Nu was het stil: zo goed als geen toeristen, en hier en daar wat locals die op weg waren naar hun werk of bezig waren hun winkel of kraampje te openen.
