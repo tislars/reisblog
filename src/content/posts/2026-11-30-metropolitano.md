@@ -1,7 +1,9 @@
 ---
-title: "Apen, luiaards en een zoomlens"
+title: Apen, luiaards en de eerste hike
 date: 2026-11-30
 place: Panama-Stad, Panama
+lat: null
+lng: null
 cover: https://flic.kr/p/2sQwpgJ
 facts:
   - label: Ochtendwandeling
