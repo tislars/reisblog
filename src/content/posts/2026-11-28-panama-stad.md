@@ -25,11 +25,14 @@ Wat zo'n twee jaar geleden als idee op tafel kwam, is vandaag realiteit. Een rei
 
 Op Schiphol stond iedereen klaar om gedag te zeggen: mijn ouders en zus, de ouders van Nadia, haar zus Amanda met Eveline en Billie, en Marieke en Timo. Eerst hebben Nadia en ik onze bagage ingecheckt, om daarna nog even terug door de poortjes te lopen voor een laatste koffie met z'n allen. Na een uurtje was het dan echt zover: afscheid nemen en op naar de gate.
 
+https://flic.kr/p/2sQqpkX
+https://flic.kr/p/2sQvzqF
+
 Grappig om bij stil te staan: waar wij net nog koffie dronken, lag tot halverwege de negentiende eeuw het Haarlemmermeer. In 1573 werd daar zelfs een zeeslag uitgevochten. Sinds het meer is drooggelegd, ligt Schiphol zo'n drie meter onder zeeniveau. Geen slecht vertrekpunt voor een reis naar de andere kant van de oceaan.
 
 ## Tien en een half uur vliegen
 
-In het vliegtuig hebben we vooral films gekeken: *Hitman: Agent 47* en *Due Date*, heel toepasselijk een film over een reis die van begin tot eind misloopt. Daarna nog wat spelletjes op de tablet. De rechtstreekse KLM-vlucht van Amsterdam naar Panama-Stad voelde snel, en dat was hij ook: gepland stond hij op elf en een half uur, maar we deden het in tien en een half.
+In het vliegtuig hebben we vooral films gekeken: _Hitman: Agent 47_ en _Due Date._ Daarna nog wat spelletjes op de tablet. De rechtstreekse KLM-vlucht van Amsterdam naar Panama-Stad voelde snel, en dat was hij ook: gepland stond hij op elf en een half uur, maar we deden het in tien en een half.
 
 Eenmaal geland konden we het vliegtuig verlaten, maar toen een groot deel van de passagiers was uitgestapt, was de slurf ineens niet meer toegankelijk. Wij mochten nog tien minuten blijven zitten voordat we eindelijk van boord konden. Welkom in Panama.
 
@@ -37,8 +40,12 @@ Eenmaal geland konden we het vliegtuig verlaten, maar toen een groot deel van de
 
 Snel een global eSIM geregeld, daarna een Uber, en een half uur later reden we de stad in. Al van een afstand vielen de hoge gebouwen op: Panama-Stad heeft een skyline die je eerder in Miami zou verwachten dan in Midden-Amerika. Bij ons verblijf was de sfeer ineens compleet anders. Smalle straatjes, gekleurde gevels en sierlijke balkons met smeedijzeren hekjes.
 
+[https://flic.kr/p/2sQxhE4](https://flic.kr/p/2sQxhE4)
+
 We zitten in Casco Viejo, het oude centrum. Het werd gebouwd in 1673, nadat de eerste stad, Panamá Viejo, twee jaar eerder in vlammen opging tijdens een aanval van de piraat Henry Morgan. Sinds 1997 staat de wijk op de werelderfgoedlijst van UNESCO, en tegenwoordig is het dé toeristische plek van de stad.
 
 Ons eerste verblijf, Casa Fortaleza, is top. Het ligt direct aan de kust, en vanuit ons raam en balkon kijken we zo uit over de zee. Hier blijven we vijf nachten, dus dat zit wel goed.
+
+https://flic.kr/p/2sQwph5
 
 We zijn nog even twee uurtjes de deur uit geweest voor een kort rondje en wat te eten. Dat werd meteen een lokaal gerecht: rijst, bonen en vlees, met een salade erbij. Rijst en bonen kom je in Panama bij zo'n beetje elke maaltijd tegen, dus daar gaan we de komende tijd nog wel vaker van genieten. Daarna waren we behoorlijk gaar van de vlucht. Dus lekker relaxen nu, en morgen gaan we de stad eens goed bekijken.
