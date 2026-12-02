@@ -1,16 +1,18 @@
 ---
-title: "Een uur omlopen voor 199 meter"
+title: Een uur omlopen voor 199 meter
 date: 2026-12-01
 place: Panama-Stad, Panama
+lat: null
+lng: null
 cover: https://flic.kr/p/2sQGR5z
 facts:
   - label: Ancon Hill
-    value: 199 m
+    value: 199 meter hoog
   - label: Omweg
     value: 1 uur
   - label: Gespot
     value: 4 soorten dieren
-draft: true
+draft: false
 ---
 
 Ik merk dat ik nog wat ontregeld ben, door het tijdsverschil of wat dan ook. Nu ben ik sowieso geen diepe slaper, maar deze nacht was helaas weer vrij kort: vanaf half drie lag ik wakker. Maar dat mag de pret niet drukken, want vanochtend stond er weer een kleine wandeling op de planning. Tenminste, als alles goed was gegaan, was het niet meer dan twee kilometer heen en twee kilometer terug geweest.
