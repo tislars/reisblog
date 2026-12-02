@@ -130,7 +130,7 @@ describe('embedFlickrPhotos', () => {
     expect(html).toContain('<p>Hoi</p>');
     expect(html).toContain('data-pswp-width="2048"');
     expect(html).toContain('data-flickr-page="https://www.flickr.com/photos/me/7/"');
-    expect(html).toContain('<figcaption>A &quot;nice&quot; &lt;b&gt;</figcaption>');
+    expect(html).toContain('alt="A &quot;nice&quot; &lt;b&gt;"');
     expect(html).not.toContain('flickr:7');
   });
 
@@ -140,9 +140,9 @@ describe('embedFlickrPhotos', () => {
     expect(html).not.toContain('data-cropped');
   });
 
-  it('gives every figure a caption, empty when the photo has no title', async () => {
-    const html = await embedFlickrPhotos('<p>flickr:7</p>', async (id) => photo(id, ''));
-    expect(html).toContain('<figcaption></figcaption>');
+  it('shows photos without a caption, whatever their Flickr title', async () => {
+    const html = await embedFlickrPhotos('<p>flickr:7</p>', async (id) => photo(id, 'DSC09123'));
+    expect(html).not.toContain('<figcaption');
   });
 
   it('gives figures a srcset so phones download a smaller size', async () => {
@@ -202,5 +202,13 @@ describe('describePhoto', () => {
     expect(describePhoto('IMG_4021', '')).toEqual({ alt: 'Foto', caption: '' });
     expect(describePhoto('DSC-0012.jpg', 'Markt in Getsemaní')).toEqual({ alt: 'Markt in Getsemaní', caption: '' });
     expect(describePhoto('PXL_20261107_123456789', '').caption).toBe('');
+  });
+
+  it('drops other file names too, so the alt text never reads a file name', () => {
+    expect(describePhoto('20261201-DSC09123', '')).toEqual({ alt: 'Foto', caption: '' });
+    expect(describePhoto('L1000123', '').alt).toBe('Foto');
+    expect(describePhoto('_DSC1234-Edit', '').alt).toBe('Foto');
+    expect(describePhoto('luiaard.jpg', '').alt).toBe('Foto');
+    expect(describePhoto('Luiaard in de boom', '').alt).toBe('Luiaard in de boom');
   });
 });

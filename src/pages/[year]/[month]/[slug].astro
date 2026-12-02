@@ -49,7 +49,6 @@ const miniGlobe = (p: Post, theme: 'light' | 'dark') => withBase(`globe/${p.entr
             alt={cover.alt}
             fetchpriority="high"
           />
-          {cover.title && <figcaption>{cover.title}</figcaption>}
         </figure>
       )
     }
@@ -236,12 +235,6 @@ const miniGlobe = (p: Post, theme: 'light' | 'dark') => withBase(`globe/${p.entr
     border-radius: 18px;
     object-fit: cover;
     background: var(--surface-2);
-  }
-
-  .cover figcaption {
-    margin-top: 0.5rem;
-    color: var(--mute);
-    font-size: 0.8125rem;
   }
 
   .head {
@@ -445,17 +438,6 @@ const miniGlobe = (p: Post, theme: 'light' | 'dark') => withBase(`globe/${p.entr
     object-fit: cover;
   }
 
-  .body :global(figcaption) {
-    margin-top: 0.5rem;
-    color: var(--paper-mute);
-    font: 400 0.875rem/1.4 var(--sans);
-  }
-
-  /* Photos without a Flickr title get an empty caption; show nothing rather than an empty line. */
-  .body :global(figcaption:empty) {
-    display: none;
-  }
-
   .body :global(figure.photo.reveal) {
     opacity: 0;
     translate: 0 1rem;
@@ -553,7 +535,7 @@ const miniGlobe = (p: Post, theme: 'light' | 'dark') => withBase(`globe/${p.entr
       padding-inline: 1rem;
     }
 
-    /* On phones the cover opens the page, edge to edge under the back button; its caption keeps the text margin. */
+    /* On phones the cover opens the page, edge to edge under the back button. */
     .cover {
       order: 0;
       margin-top: 0;
@@ -565,10 +547,6 @@ const miniGlobe = (p: Post, theme: 'light' | 'dark') => withBase(`globe/${p.entr
       aspect-ratio: 4 / 3;
       max-height: none;
       border-radius: 0;
-    }
-
-    .cover figcaption {
-      padding-inline: 1rem;
     }
 
     .head {
@@ -624,14 +602,6 @@ const miniGlobe = (p: Post, theme: 'light' | 'dark') => withBase(`globe/${p.entr
 
     .body :global(figure.photo img) {
       border-radius: 0;
-    }
-
-    .body :global(figcaption) {
-      padding-inline: 1rem;
-    }
-
-    .body :global(.photo-row figcaption) {
-      display: none;
     }
 
     .next {

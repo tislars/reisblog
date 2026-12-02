@@ -98,12 +98,10 @@ const figureSizes = (perRow: number) =>
   `(min-width: ${PAGE_WIDTH + 80}px) ${Math.round(PAGE_WIDTH / perRow)}px, ${Math.round(100 / perRow)}vw`;
 
 function figure(photo: FlickrPhoto, perRow = 1): string {
-  // Always a caption, even without a title: the page numbers every figure (FIG. 2, FIG. 3, …) in it.
-  const caption = `<figcaption>${escapeHtml(photo.title)}</figcaption>`;
   // A lone photo spans the page but no taller than the screen (see [slug].astro); photos in a row are cropped.
   const ratio = perRow === 1 ? ` style="--ar: ${(photo.thumb.width / photo.thumb.height).toFixed(3)}"` : '';
   const cropped = perRow > 1 ? ' data-cropped="true"' : '';
-  return `<figure class="photo"${ratio}><a href="${escapeHtml(photo.large.src)}" data-pswp-width="${photo.large.width}" data-pswp-height="${photo.large.height}" data-flickr-page="${escapeHtml(photo.pageUrl)}"${cropped} target="_blank" rel="noopener"><img src="${escapeHtml(photo.thumb.src)}" srcset="${escapeHtml(srcset(photo))}" sizes="${figureSizes(perRow)}" width="${photo.thumb.width}" height="${photo.thumb.height}" alt="${escapeHtml(photo.alt)}" loading="lazy" decoding="async"></a>${caption}</figure>`;
+  return `<figure class="photo"${ratio}><a href="${escapeHtml(photo.large.src)}" data-pswp-width="${photo.large.width}" data-pswp-height="${photo.large.height}" data-flickr-page="${escapeHtml(photo.pageUrl)}"${cropped} target="_blank" rel="noopener"><img src="${escapeHtml(photo.thumb.src)}" srcset="${escapeHtml(srcset(photo))}" sizes="${figureSizes(perRow)}" width="${photo.thumb.width}" height="${photo.thumb.height}" alt="${escapeHtml(photo.alt)}" loading="lazy" decoding="async"></a></figure>`;
 }
 
 export async function embedFlickrPhotos(
@@ -134,6 +132,9 @@ async function callApi<T>(method: string, photoId: string): Promise<T> {
 const MAX_ALT_LENGTH = 150;
 // Default names from cameras and phones (IMG_4021, DSC-0012.jpg, PXL_20261107_…): not a caption.
 const CAMERA_FILE_NAME = /^(IMG|DSC[FN]?|PXL|GOPR|DJI|P\d{3}|_MG)[_-]?\d+(?:[_-]\d+)*(?:\.\w+)?$/i;
+// Any other file name: one word with a run of digits (20261201-DSC09123, L1000123, _DSC1234-Edit) or an image extension.
+const looksLikeFileName = (title: string) =>
+  CAMERA_FILE_NAME.test(title) || (/^\S+$/.test(title) && (/\d{3,}/.test(title) || /\.(jpe?g|png|heic|tiff?|dng|arw|cr[23]|nef|raf)$/i.test(title)));
 
 const plainText = (html: string) => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -142,7 +143,7 @@ const plainText = (html: string) => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g
  * so alt is the description only when short, else its first sentence, else the title.
  */
 export function describePhoto(title: string, description: string): { alt: string; caption: string } {
-  const caption = CAMERA_FILE_NAME.test(title.trim()) ? '' : title.trim();
+  const caption = looksLikeFileName(title.trim()) ? '' : title.trim();
   const text = plainText(description);
   const firstSentence = text.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? text;
   const alt = [text, firstSentence, caption].find((t) => t && t.length <= MAX_ALT_LENGTH) ?? 'Foto';
