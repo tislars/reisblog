@@ -2,7 +2,7 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import Base from '../layouts/Base.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
-import { HOME, SITE_DESCRIPTION, SITE_TITLE, SUBSCRIBE_URL, TRIP_START, TRIP_TIME_ZONE } from '../config';
+import { HOME, NOTICE, SITE_DESCRIPTION, SITE_TITLE, SUBSCRIBE_URL, TRIP_START, TRIP_TIME_ZONE } from '../config';
 import { getPhoto, srcset } from '../lib/flickr';
 import { formatKm, routeKm } from '../lib/geo';
 import { getPosts, placeName } from '../lib/posts';
@@ -51,6 +51,9 @@ const latest = days.at(-1);
 // The day of the trip today, not the day of the latest post: the page is only rebuilt on a push,
 // so a small script below counts it again in the browser.
 const tripDay = tripDayOn(todayIn(TRIP_TIME_ZONE), TRIP_START);
+// The notice goes once a post covers its period; whether today falls in it is checked again in the browser.
+const today = todayIn(TRIP_TIME_ZONE);
+const notice = NOTICE && !days.some((d) => d.isoDate >= NOTICE!.from) ? NOTICE : null;
 const km = formatKm(routeKm([HOME, ...posts]));
 const globeData = {
   posts: days.map(({ url, title, place, placeName, day, lat, lng }) => ({ url, title, place, placeName, day, lat, lng })),
@@ -80,6 +83,17 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
         <ThemeToggle />
       </div>
     </header>
+
+    {
+      notice && (
+        <p class="notice" data-from={notice.from} data-until={notice.until} data-time-zone={TRIP_TIME_ZONE} hidden={today < notice.from || today > notice.until}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M5 12l7-9 7 9z" />
+          </svg>
+          <span>{notice.text}</span>
+        </p>
+      )
+    }
 
     <div class="map">
       <div id="globe" role="region" aria-label="Wereldbol met de route en alle berichten"></div>
@@ -153,6 +167,11 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
     now.querySelector('[data-trip-day]')!.textContent = String(day);
     now.hidden = day < 1;
   }
+  const notice = document.querySelector<HTMLElement>('.notice[data-from]');
+  if (notice) {
+    const today = todayIn(notice.dataset.timeZone!);
+    notice.hidden = today < notice.dataset.from! || today > notice.dataset.until!;
+  }
   initGlobe();
 </script>
 
@@ -217,6 +236,30 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
   .now-day {
     color: var(--mute);
     font-size: 0.8125rem;
+  }
+
+  .notice {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 0 1rem 0.875rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--line);
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  .notice[hidden] {
+    display: none;
+  }
+
+  .notice svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--accent-text);
   }
 
   /* On phones the globe stays at the top while the list scrolls under it, so a tap in the list is always answered in view. */
@@ -414,7 +457,7 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
       --map-h: 0px;
       display: grid;
       grid-template-columns: 420px minmax(0, 1fr);
-      grid-template-rows: auto minmax(0, 1fr);
+      grid-template-rows: auto auto minmax(0, 1fr);
       height: 100dvh;
     }
 
@@ -435,13 +478,19 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
     .map {
       position: relative;
       grid-column: 2;
-      grid-row: 1 / 3;
+      grid-row: 1 / -1;
       height: auto;
       border: 0;
     }
 
+    .notice {
+      grid-column: 1;
+      margin: 0 1.75rem 1rem;
+    }
+
     .days {
       grid-column: 1;
+      grid-row: 3;
       overflow: auto;
       padding: 0 1.75rem 3rem;
       border-right: 1px solid var(--line);

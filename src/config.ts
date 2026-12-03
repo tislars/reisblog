@@ -7,6 +7,14 @@ export const ACCENT = '#ffb547';
 export const TRIP_START = '2026-11-28';
 // The trip's time zone for "today" (Panama, Colombia, Ecuador and Peru are all UTC−5, without summer time).
 export const TRIP_TIME_ZONE = 'America/Panama';
+// A short notice on the homepage while no new posts can come, e.g. offline at sea. Shown from `from` up to and
+// including `until` (dates in the trip's time zone), and gone as soon as there is a post dated on or after `from`.
+// Set to null to switch it off.
+export const NOTICE: { text: string; from: string; until: string } | null = {
+  text: 'Op zee langs de San Blas-eilanden, op weg naar Colombia. Rond dag 11 zijn we weer online.',
+  from: '2026-12-03',
+  until: '2026-12-08',
+};
 // Rough length of the trip in days, shown as 'dag 6 van ±120' on posts.
 export const TRIP_DAYS = 120;
 export const HOME = { name: 'Nederland', lat: 52.37, lng: 4.9 };
