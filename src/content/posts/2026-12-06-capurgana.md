@@ -32,4 +32,4 @@ In dit dorp sliepen we nog één laatste nacht met de groep van de afgelopen dag
 
 ## De enige club van het dorp
 
-Daarna gingen we naar de enige club van het dorp: een gezellig barretje met zo'n veertig vierkante meter om te dansen, en buiten stoeltjes om gezellig te zitten praten. Jaloers op elkaar hoefden Nadia en ik niet te zijn: we kregen allebei al snel aandacht van de Latijnse dames en heren. Zo gastvrij is Zuid-Amerika. Met mijn gebrekkige Spaans kwam het alleen niet verder dan handgebaren en gezellig dansen.
+Daarna gingen we naar de enige club van het dorp: een gezellig barretje met zo'n veertig vierkante meter om te dansen, en buiten stoeltjes om gezellig te zitten praten. Jaloers hoefde geen van ons tweeën te zijn, want aan aandacht geen gebrek. Binnen no time stond ik te dansen met een paar Colombiaanse dames, en Nadia was al aan het salsaen met een paar gezellige mannen. Zo gastvrij zijn ze hier. Een echt gesprek voeren zat er met mijn gebrekkige Spaans nog niet in, dus hield ik het vooral bij gezellig dansen.
