@@ -22,7 +22,7 @@ Na een uurtje varen kwamen we bij de eerste tussenstop: een klein haventje dat e
 https://www.flickr.com/photos/191583412@N04/55697030098/in/dateposted-public/
 https://www.flickr.com/photos/191583412@N04/55697030078/in/dateposted-public/
 
-Daarna voeren we naar Sapzurro, weer een klein dorpje, om te lunchen. Vanaf daar was het nog een kleine twintig minuten varen naar de laatste stop: Capurganá, en daarmee Colombia.
+Daarna voeren we naar Sapzurro om te lunchen: een klein dorpje net over de grens, en daarmee onze eerste stop in Colombia. Vanaf daar was het nog een kleine twintig minuten varen naar de laatste stop van de tour: Capurganá.
 
 ## Capurganá
 
