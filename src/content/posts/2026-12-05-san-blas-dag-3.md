@@ -9,7 +9,7 @@ facts:
   - label: Uitslapen tot
     value: 07.30 uur
   - label: Kayakrace
-    value: laatste plaats
+    value: 13e van 15
   - label: Guna-dorp
     value: ±1.200 inwoners
   - label: Douche
@@ -35,7 +35,7 @@ https://www.flickr.com/photos/191583412@N04/55698268588/in/dateposted-public/
 
 Daarna zouden we naar het tweede eiland gaan, waar we een kijkje mochten nemen in een Guna-gemeenschap. Maar eerst gingen we direct door naar het eiland waar we zouden slapen, want vanaf daar gingen we met de kayak naar de gemeenschap. En niet zomaar met de kayak, nee: in de vorm van een race. Er lagen vijftien kayaks klaar op het strand, en in koppels van twee gingen we de strijd aan.
 
-Na wat gepraat en geregel stond iedereen klaar. Het aftellen begon... Nadia en ik hadden een goede start... we gingen met flinke vaart de bochten door... en eindigden als laatste! Helaas, maar we hebben wel gelachen.
+Na wat gepraat en geregel stond iedereen klaar. Het aftellen begon... Nadia en ik hadden een goede start... we gingen met flinke vaart de bochten door... en eindigden als dertiende van de vijftien. Op twee na laatste dus! Geen podium, maar we hebben wel gelachen.
 
 ## Op bezoek bij de Guna
 
