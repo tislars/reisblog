@@ -1,0 +1,51 @@
+---
+title: "Loco Luna en een vers sapje"
+date: 2026-12-07
+place: Capurganá, Colombia
+facts:
+  - label: Verblijf
+    value: 2 nachten
+  - label: Naar het dorp
+    value: ±20 min lopen
+  - label: Huisdieren
+    value: Pepito, Luna en een kat
+  - label: Volgende reisdag
+    value: ±11 uur (boot + bus)
+draft: false
+---
+
+Na vier dagen San Blas en een avondje dansen in de enige club van het dorp was het tijd om even niks te moeten. We zijn nog twee nachten in Capurganá gebleven, en dat hebben we vooral gebruikt om samen lekker bij te komen.
+
+## Ons hutje in het groen
+
+Ons verblijf ligt zo'n twintig minuten lopen buiten het dorpje. We hebben een hutje met een ruim bed, een muggennet en een badkamer waar je vanuit de douche uitkijkt over de groene tuin en de hoge bomen. Het voelt alsof je midden in de jungle zit, maar dan met een fatsoenlijk matras.
+
+De hosts zijn een Italiaanse man en een Colombiaanse vrouw. Tijdens ons verblijf hebben we best wat gesprekken met haar gevoerd, dus Nadia en ik konden meteen een beetje aan ons Spaans werken. Daarnaast hebben ze twee honden, Pepito en Luna, en een kat. Pepito is veertien, slechtziend en een hele rustige hond. Luna daarentegen noemde ze zelf "Loco Luna": een wilde pup van twee jaar die graag achter je aan komt en speels in je handen en enkels bijt.
+
+## Mijn eerste echte bestelling in het Spaans
+
+Het verblijf was inclusief ontbijt. Dat kwam in de vorm van een soort maïspannenkoek, wat fruit en een ei. Te drinken hadden ze alleen koffie en warme chocolademelk, dus hier moest het dan toch echt gebeuren: in mijn best begrijpbare Spaans vragen of ze ook iets anders hadden, zoals een _jugo_ (sap). Ze begrepen me, en ik kreeg een heerlijk zelfgemaakt sapje, rechtstreeks uit hun eigen tuin! Na het ontbijt vroeg ik dan ook: "¿Mucha fruta aquí?" Het antwoord: ze kweken acht à negen verschillende soorten fruit in hun eigen tuin. Mission accomplished.
+
+## Plassen, boomstronken en een vogeltje
+
+In de middag zijn we lopend richting het dorpje gegaan. Er was die nacht veel regen gevallen, dus de paden waren nat en lagen vol plassen. Op sommige plekken lagen zelfs zelfgemaakte bruggetjes en paadjes klaar voor als er weer eens wateroverlast is. Nadia is een dierenvriend, dat weet denk ik iedereen wel. Zelfs tijdens het balanceren op een boomstronk is ze alweer afgeleid omdat er een vogeltje voorbijkomt.
+
+https://flickr.com/photos/191583412@N04/55700975131/in/album-72177720337175228
+https://flickr.com/photos/191583412@N04/55701158439/in/album-72177720337175228
+
+Na een minuut of twintig waren we in het dorp. Daar zagen we vooral locals, in tegenstelling tot toen we aankwamen en er nog best veel toeristen rondliepen. We zijn neergeploft bij een strandtentje, hebben een drankje gedaan en zijn daarna nog een stuk over het strand gelopen. Je wordt hier vaak aangesproken. Soms willen ze je iets verkopen, maar net zo vaak is het pure interesse en gastvrijheid: ze willen gewoon weten wie je bent.
+
+https://flickr.com/photos/191583412@N04/55699982607/in/album-72177720337175228
+https://flickr.com/photos/191583412@N04/55701371695/in/album-72177720337175228
+
+## Kaartjes voor een lange reisdag
+
+Daarna hebben we de bootkaartjes geregeld, want morgen staat er een lange reis op het programma: zo'n elf uur in totaal. Eerst varen we in twee uur naar Nicoclí, en daar pakken we een bus van negen uur naar Cartagena. Dat het zo omslachtig moet, is geen toeval. Capurganá ligt aan de rand van de Darién Gap, een ongeveer honderd kilometer breed gebied van jungle en moeras tussen Panama en Colombia. Het is de enige onderbreking in de Pan-Americana, de snelweg die verder van Alaska tot het zuiden van Argentinië loopt. Een weg hierheen is er dus simpelweg niet.
+
+Op de weg terug hebben we een paar empanada's gegeten bij een kraampje langs de straat en zijn we teruggelopen naar ons verblijf. Dat de regen van vannacht nog niet overal was weggetrokken, zag je wel aan de tuktuks: die moesten zich gewoon door het water heen worstelen.
+
+https://flickr.com/photos/191583412@N04/55701158444/in/album-72177720337175228
+
+'s Avonds zijn we bij ons verblijf gebleven en kregen we een heerlijke pasta met een stukje vlees en een salade. Daarna was het inpakken en ons klaarmaken voor morgen. Adiós, Capurganá!
+
+https://flickr.com/photos/191583412@N04/55701082158/in/album-72177720337175228
