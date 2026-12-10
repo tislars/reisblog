@@ -21,7 +21,7 @@ Na vier dagen San Blas en een avondje dansen in de enige club van het dorp was h
 
 Ons verblijf ligt zo'n twintig minuten lopen buiten het dorpje. We hebben een hutje met een ruim bed, een muggennet en een badkamer waar je vanuit de douche uitkijkt over de groene tuin en de hoge bomen. Het voelt alsof je midden in de jungle zit, maar dan met een fatsoenlijk matras.
 
-De hosts zijn een Italiaanse man en een Colombiaanse vrouw. Tijdens ons verblijf hebben we best wat gesprekken met haar gevoerd, dus Nadia en ik konden meteen een beetje aan ons Spaans werken. Daarnaast hebben ze twee honden, Pepito en Luna, en een kat. Pepito is veertien, slechtziend en een hele rustige hond. Luna daarentegen noemde ze zelf "Loco Luna": een wilde pup van twee jaar die graag achter je aan komt en speels in je handen en enkels bijt.
+De hosts zijn een Italiaanse man en een Colombiaanse vrouw. Tijdens ons verblijf hebben we best wat gesprekken met haar gevoerd, dus Nadia en ik konden meteen een beetje aan ons Spaans werken. Daarnaast hebben ze twee honden, Pepito en Luna, en een kat. Pepito is veertien, slechtziend en een hele rustige hond. Luna daarentegen noemde ze zelf "Loco Luna": een wilde pup van twee jaar die graag achter je aan komt en speels in je hand bijt.
 
 ## Lunch bij oma thuis
 
@@ -57,6 +57,6 @@ Op de weg terug hebben we een paar empanada's gegeten bij een kraampje langs de 
 
 https://flickr.com/photos/191583412@N04/55701158444/in/album-72177720337175228
 
-'s Avonds zijn we bij ons verblijf gebleven en kregen we een heerlijke pasta met een stukje vlees en een salade. Daarna was het inpakken en ons klaarmaken voor morgen. Adiós, Capurganá!
+'s Avonds zijn we bij ons verblijf gebleven en kregen we een heerlijke pasta met een stukje vlees en een salade. Daarna was het inpakken en ons klaarmaken voor morgen. Als afsluiter nog één foto: een hond die er languit bij ligt, voor het bord met "Yo ♥️ Capurgana". Daar sluiten we ons helemaal bij aan. Adiós, Capurganá!
 
 https://flickr.com/photos/191583412@N04/55701082158/in/album-72177720337175228
