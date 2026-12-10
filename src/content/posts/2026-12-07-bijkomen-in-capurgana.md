@@ -1,6 +1,7 @@
 ---
 title: "Loco Luna en een vers sapje"
 date: 2026-12-07
+endDate: 2026-12-08
 place: Capurganá, Colombia
 facts:
   - label: Verblijf
@@ -24,7 +25,7 @@ De hosts zijn een Italiaanse man en een Colombiaanse vrouw. Tijdens ons verblijf
 
 ## Lunch bij oma thuis
 
-Op de eerste dag hebben we geluncht in het dorp, bij een klein tentje dat er eigenlijk meer uitzag als iemands huis. Een tijdje zagen we niemand, dus riepen we maar eens goedendag. Er kwam een wat oudere vrouw tevoorschijn, met een handdoek om haar hoofd geslagen, alsof ze net haar haar had gewassen. We groetten haar en vroegen of we iets konden eten. Ze reageerde enthousiast en we gaven onze bestelling door: _arepa con carne_. Ze ging aan de slag, en dat nam zo'n half uurtje in beslag. Haast moet je hier niet hebben.
+Op de eerste dag hebben we geluncht in het dorp, bij een klein tentje dat er eigenlijk meer uitzag als iemands huis. Een tijdje zagen we niemand, dus riepen we maar eens goedendag. Er kwam een wat oudere vrouw tevoorschijn, met een handdoek om zich heen geslagen, alsof we haar net wakker hadden gemaakt. We groetten haar en vroegen of we iets konden eten. Ze reageerde enthousiast en we gaven onze bestelling door: _arepa con carne_. Ze ging aan de slag, en dat nam zo'n half uurtje in beslag. Haast moet je hier niet hebben.
 
 In de tussentijd kwam er een jongetje van een jaar of negen langs, dat iets naar binnen riep. De vrouw, die zijn oma had kunnen zijn, gaf hem iets mee en hij vertrok weer. Daarna probeerde hij zijn fiets aan de praat te krijgen, te beginnen met het oppompen van de voorband. We zagen hem flink moeite hebben, dus ik vroeg Nadia wat ik kon zeggen om te helpen. "¿Ayudar?" was haar antwoord. Samen met de jongen heb ik nog geprobeerd iets aan die fiets te doen, maar helaas... Die had zijn beste tijd wel gehad.
 
@@ -50,7 +51,7 @@ https://flickr.com/photos/191583412@N04/55701371695/in/album-72177720337175228
 
 ## Kaartjes voor een lange reisdag
 
-Daarna hebben we de bootkaartjes geregeld, want morgen staat er een lange reis op het programma: zo'n elf uur in totaal. Eerst varen we in twee uur naar Nicoclí, en daar pakken we een bus van negen uur naar Cartagena. Dat het zo omslachtig moet, is geen toeval. Capurganá ligt aan de rand van de Darién Gap, een ongeveer honderd kilometer breed gebied van jungle en moeras tussen Panama en Colombia. Het is de enige onderbreking in de Pan-Americana, de snelweg die verder van Alaska tot het zuiden van Argentinië loopt. Een weg hierheen is er dus simpelweg niet.
+Daarna hebben we de bootkaartjes geregeld, want morgen staat er een lange reis op het programma: zo'n elf uur in totaal. Eerst varen we in twee uur naar Necoclí, en daar pakken we een bus van negen uur naar Cartagena. Dat het zo omslachtig moet, is geen toeval. Capurganá ligt aan de rand van de Darién Gap, een ongeveer honderd kilometer breed gebied van jungle en moeras tussen Panama en Colombia. Het is de enige onderbreking in de Pan-Americana, de snelweg die verder van Alaska tot het zuiden van Argentinië loopt. Een weg hierheen is er dus simpelweg niet.
 
 Op de weg terug hebben we een paar empanada's gegeten bij een kraampje langs de straat en zijn we teruggelopen naar ons verblijf. Dat de regen van vannacht nog niet overal was weggetrokken, zag je wel aan de tuktuks: die moesten zich gewoon door het water heen worstelen.
 
