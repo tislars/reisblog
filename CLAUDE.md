@@ -57,3 +57,16 @@ draft: false
 3. Stel eventuele vragen.
 
 Houd je reactie verder kort: geen inleiding, geen complimenten. Commit en push alleen als ik daarom vraag.
+
+## Voor codewijzigingen
+- Stack: Astro (statische site), Node 24 (`.nvmrc`). Berichten zijn een content collection (`src/content.config.ts`); pagina's in `src/pages/`, logica met tests in `src/lib/*.ts` + `*.test.ts`, de wereldbol in `src/scripts/globe.ts` (MapLibre).
+- Controleren: `npm run validate` (= `astro check` + `vitest run`). Draai dat voor elke commit.
+- Deploy: een push naar `main` start `.github/workflows/deploy.yml`. Die bouwt met de secret `FLICKR_API_KEY` en publiceert naar `tislars/tislars.github.io` (https://tislars.github.io). Status: `gh api repos/tislars/reisblog/actions/runs?per_page=1`.
+- Werk op de werkbranch van de sessie en push alleen naar `main` als ik daarom vraag. Haal eerst `origin/main` binnen: ik pas berichten soms zelf aan via het CMS, en die commits moeten mee.
+- Instellingen staan in `src/config.ts`: vertrekdag (`TRIP_START`) en tijdzone, offline-melding (`NOTICE`, `null` = uit), GoatCounter, Giscus (staat uit).
+- Thema's: licht is standaard (palet "Zand"), donker via de zon/maan-knop (`data-theme="dark"`). Kleuren staan als tokens in `src/styles/global.css`; de kaart en de kleine wereldbollen gebruiken `MAP_THEMES` in `src/lib/mapstyle.ts`. Pas beide aan bij een kleurwijziging.
+- Foto's: Flickr-URL's en korte links (`flic.kr/p/…`) worden bij de build via de Flickr-API opgehaald (`src/lib/flickr.ts`). Geen bijschriften; een titel die op een bestandsnaam lijkt, wordt ook niet als alt-tekst gebruikt.
+- Plaatsen worden bij de build opgezocht via OpenStreetMap (`src/lib/geocode.ts`, met cache en nieuwe pogingen). Voor plekken zonder echte plaatsnaam (zoals de San Blas-eilanden) staan `lat`/`lng` als schatting in het bericht.
+- In de cloudomgeving zijn Flickr, OpenStreetMap en tislars.github.io meestal niet bereikbaar. Om een pagina met foto's lokaal te bouwen of te screenshotten: vervang `getPhoto` tijdelijk door een nepfoto en zet ontbrekende plaatsen tijdelijk in `data/geocode-cache.json`. Commit die tijdelijke wijzigingen nooit.
+- Het CMS staat op `/admin` (Sveltia, `public/admin/config.yml`). Houd de velden en hints daar gelijk met het schema.
+- `docs/stories/` en `docs/design/` beschrijven eerder werk en een oud ontwerp (Veldnotities); het huidige ontwerp is de code zelf.
