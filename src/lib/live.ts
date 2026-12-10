@@ -39,8 +39,8 @@ export interface Live {
 
 /**
  * The live location if it should be on the site: filled in, with a date, and not yet overtaken by a post.
- * A post dated on or after `since` covers it, so it goes by itself once that post is published;
- * a post catching up on an earlier day leaves it in place. `postDates` are YYYY-MM-DD.
+ * A post dated (or, over several days, ending) on or after `since` covers it, so it goes by itself once that post is published;
+ * a post catching up on an earlier day leaves it in place. `postDates` are each post's last date, YYYY-MM-DD.
  */
 export function activeLive(input: unknown, postDates: string[]): Live | undefined {
   const { place, since, note, lat, lng } = liveSchema.parse(input ?? {});

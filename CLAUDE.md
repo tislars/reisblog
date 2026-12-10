@@ -40,6 +40,7 @@ draft: false
 - `date`: verplicht, `JJJJ-MM-DD` zonder aanhalingstekens.
 - `place`: verplicht, als `Stad, Land`. De site zet de plaats zelf op de wereldbol (opgezocht via OpenStreetMap) en toont het deel vóór de komma in de lijst.
 - `lat` / `lng`: niet invullen. Alleen als de plaats op de verkeerde plek op de kaart belandt, en dan allebei, afgerond op 2 decimalen.
+- `endDate` (optioneel): bij een bericht over meerdere dagen de laatste dag, `JJJJ-MM-DD`. De site toont dan bijv. `Dag 10–11 · 7–8 december`. De bestandsnaam en URL volgen `date` (de eerste dag).
 - Er is geen veld `day` of `location`. Het dagnummer rekent de site zelf uit vanaf de vertrekdag, 28 november 2026 (dag 1; `TRIP_START` in `src/config.ts`).
 - `facts` (optioneel): 1 tot 6 korte feiten van de dag voor het blokje onder de titel. Label maximaal 20 tekens, waarde maximaal 30. Alleen feiten die in mijn tekst staan of die je hebt nagezocht, bijv. `Aankomst: 8 uur bus`, `Hoogte: 2.850 m`.
 - `cover` (optioneel): een Flickr-foto-URL voor de grote foto bovenaan. Een korte deellink uit de Flickr-app (`https://flic.kr/p/…`) werkt ook. Laat het weg als ik er geen geef; dan neemt de site de eerste foto uit de tekst.
@@ -64,7 +65,7 @@ Houd je reactie verder kort: geen inleiding, geen complimenten. Commit en push a
 - Deploy: een push naar `main` start `.github/workflows/deploy.yml`. Die bouwt met de secret `FLICKR_API_KEY` en publiceert naar `tislars/tislars.github.io` (https://tislars.github.io). Status: `gh api repos/tislars/reisblog/actions/runs?per_page=1`.
 - Werk op de werkbranch van de sessie en push alleen naar `main` als ik daarom vraag. Haal eerst `origin/main` binnen: ik pas berichten soms zelf aan via het CMS, en die commits moeten mee.
 - Instellingen staan in `src/config.ts`: vertrekdag (`TRIP_START`) en tijdzone, offline-melding (`NOTICE`, `null` = uit), GoatCounter, Giscus (staat uit).
-- Live-locatie: `src/data/live.json` (CMS: Instellingen → Live-locatie), met `place`, `since` en optioneel `note`, `lat`/`lng`. Leeg `place` = uit. De site toont hem (logica in `src/lib/live.ts`) tot er een bericht is met datum ≥ `since`; het veld zelf blijft staan.
+- Live-locatie: `src/data/live.json` (CMS: Instellingen → Live-locatie), met `place`, `since` en optioneel `note`, `lat`/`lng`. Leeg `place` = uit. De site toont hem (logica in `src/lib/live.ts`) tot er een bericht is met (eind)datum ≥ `since`; het veld zelf blijft staan.
 - Thema's: licht is standaard (palet "Zand"), donker via de zon/maan-knop (`data-theme="dark"`). Kleuren staan als tokens in `src/styles/global.css`; de kaart en de kleine wereldbollen gebruiken `MAP_THEMES` in `src/lib/mapstyle.ts`. Pas beide aan bij een kleurwijziging.
 - Foto's: Flickr-URL's en korte links (`flic.kr/p/…`) worden bij de build via de Flickr-API opgehaald (`src/lib/flickr.ts`). Geen bijschriften; een titel die op een bestandsnaam lijkt, wordt ook niet als alt-tekst gebruikt.
 - Plaatsen worden bij de build opgezocht via OpenStreetMap (`src/lib/geocode.ts`, met cache en nieuwe pogingen). Voor plekken zonder echte plaatsnaam (zoals de San Blas-eilanden) staan `lat`/`lng` als schatting in het bericht.

@@ -2,7 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { coordsFor, type Coords } from './geocode';
 import { parseFlickrRef, photoIdsInHtml } from './flickr';
 import { TRIP_START } from '../config';
-import { dayOfTrip } from './trip';
+import { dayLabel, dayOfTrip, formatDates } from './trip';
 
 export type PostEntry = CollectionEntry<'posts'>;
 
@@ -12,7 +12,12 @@ export interface Post extends Coords {
   year: string;
   month: string;
   url: string;
+  /** Day of the trip of the post's (first) date. */
   day: number;
+  /** `10`, or `10–11` for a post that covers several days (`endDate`). */
+  days: string;
+  /** Last date the post covers as YYYY-MM-DD: `endDate`, or `date` itself. */
+  lastIsoDate: string;
   coverId?: string;
 }
 
@@ -21,11 +26,13 @@ export const withBase = (path: string) => `${import.meta.env.BASE_URL.replace(/\
 /** The place without the country: `Medellín, Colombia` → `Medellín`. */
 export const placeName = (place: string) => place.split(',')[0].trim();
 
-export const formatDate = (date: Date) =>
-  date.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+/** `7 december 2026`, or `7–8 december 2026` with a later `end`. */
+export const formatDate = (date: Date, end?: Date | null) => formatDates(date, end, { day: 'numeric', month: 'long', year: 'numeric' });
 
 async function toPost(entry: PostEntry): Promise<Post> {
-  const { date, cover } = entry.data;
+  const { date, endDate, cover } = entry.data;
+  const start = new Date(TRIP_START);
+  const day = dayOfTrip(date, start);
   const year = String(date.getUTCFullYear());
   const month = String(date.getUTCMonth() + 1).padStart(2, '0');
   const slug = entry.id.replace(/^\d{4}-\d{2}-\d{2}-/, '');
@@ -35,7 +42,9 @@ async function toPost(entry: PostEntry): Promise<Post> {
     year,
     month,
     url: withBase(`${year}/${month}/${slug}/`),
-    day: dayOfTrip(date, new Date(TRIP_START)),
+    day,
+    days: dayLabel(day, endDate ? dayOfTrip(endDate, start) : day),
+    lastIsoDate: (endDate && endDate > date ? endDate : date).toISOString().slice(0, 10),
     coverId: (cover && parseFlickrRef(cover)) || photoIdsInHtml(entry.rendered?.html ?? '')[0],
     ...(await coordsFor(entry.data)),
   };

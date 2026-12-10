@@ -6,6 +6,7 @@ import { GISCUS, TRIP_DAYS } from '../../../config';
 import { embedFlickrPhotos, getPhoto, srcset } from '../../../lib/flickr';
 import { splitLead } from '../../../lib/html';
 import { formatDate, getPosts, placeName, withBase, type Post } from '../../../lib/posts';
+import { formatDates } from '../../../lib/trip';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -22,17 +23,17 @@ interface Props {
 }
 
 const { post, prev, next } = Astro.props;
-const { title, date, place, draft, facts } = post.entry.data;
+const { title, date, endDate, place, draft, facts } = post.entry.data;
 const { lead, rest } = splitLead(await embedFlickrPhotos(post.entry.rendered?.html ?? ''));
 const cover = post.coverId ? await getPhoto(post.coverId) : undefined;
 const giscusEnabled = Object.values(GISCUS).every(Boolean);
 const giscusTheme = new URL(withBase('giscus-paper.css'), Astro.site ?? Astro.url).href;
 const globeLink = withBase(`/?post=${encodeURIComponent(post.url)}`);
-const weekday = date.toLocaleDateString('nl-NL', { weekday: 'long', timeZone: 'UTC' });
+const longDate = formatDates(date, endDate, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 const miniGlobe = (p: Post, theme: 'light' | 'dark') => withBase(`globe/${p.entry.id}${theme === 'dark' ? '-dark' : ''}.svg`);
 ---
 
-<Base title={title} description={`Dag ${post.day} in ${place}, ${formatDate(date)}`} image={cover?.thumb.src}>
+<Base title={title} description={`Dag ${post.days} in ${place}, ${formatDate(date, endDate)}`} image={cover?.thumb.src}>
   <a href={globeLink} class="back pill"><span aria-hidden="true">←</span> Kaart<span class="sr-only">: terug naar de wereldbol</span></a>
   <div class="theme"><ThemeToggle /></div>
 
@@ -60,7 +61,7 @@ const miniGlobe = (p: Post, theme: 'light' | 'dark') => withBase(`globe/${p.entr
         <p>
           <strong>{place}</strong>
           <span>
-            Dag {post.day} van ±{TRIP_DAYS} · {weekday} <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+            Dag {post.days} van ±{TRIP_DAYS} · <time datetime={date.toISOString().slice(0, 10)}>{longDate}</time>
           </span>
         </p>
         {draft && <span class="draft">Concept</span>}
@@ -117,7 +118,7 @@ const miniGlobe = (p: Post, theme: 'light' | 'dark') => withBase(`globe/${p.entr
               <img class="only-light" src={miniGlobe(next, 'light')} width="96" height="96" alt="" loading="lazy" decoding="async" />
               <img class="only-dark" src={miniGlobe(next, 'dark')} width="96" height="96" alt="" loading="lazy" decoding="async" />
               <span>
-                <span class="next-label">Volgende · dag {next.day}</span>
+                <span class="next-label">Volgende · dag {next.days}</span>
                 <span class="next-place">{placeName(next.entry.data.place)}</span>
                 <span class="next-title">{next.entry.data.title}</span>
               </span>
@@ -127,7 +128,7 @@ const miniGlobe = (p: Post, theme: 'light' | 'dark') => withBase(`globe/${p.entr
         {
           prev && (
             <a href={prev.url} class="prev">
-              <span aria-hidden="true">←</span> Vorige: dag {prev.day}, {placeName(prev.entry.data.place)}
+              <span aria-hidden="true">←</span> Vorige: dag {prev.days}, {placeName(prev.entry.data.place)}
             </a>
           )
         }

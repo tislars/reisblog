@@ -8,7 +8,7 @@ import { formatKm, routeKm } from '../lib/geo';
 import { coordsFor } from '../lib/geocode';
 import { activeLive } from '../lib/live';
 import { getPosts, placeName } from '../lib/posts';
-import { todayIn, tripDayOn } from '../lib/trip';
+import { formatDates, todayIn, tripDayOn } from '../lib/trip';
 import liveInput from '../data/live.json';
 
 const posts = await getPosts();
@@ -16,7 +16,7 @@ const fmt = (date: Date, options: Intl.DateTimeFormatOptions) => date.toLocaleDa
 
 const days = await Promise.all(
   posts.map(async (post) => {
-    const { title, place, date } = post.entry.data;
+    const { title, place, date, endDate } = post.entry.data;
     const cover = post.coverId ? await getPhoto(post.coverId) : undefined;
     return {
       url: post.url,
@@ -25,11 +25,13 @@ const days = await Promise.all(
       place,
       placeName: placeName(place),
       day: post.day,
+      days: post.days,
       lat: post.lat,
       lng: post.lng,
       isoDate: date.toISOString().slice(0, 10),
-      shortDate: fmt(date, { day: 'numeric', month: 'short' }),
-      longDate: fmt(date, { weekday: 'long', day: 'numeric', month: 'long' }),
+      lastIsoDate: post.lastIsoDate,
+      shortDate: formatDates(date, endDate, { day: 'numeric', month: 'short' }),
+      longDate: formatDates(date, endDate, { weekday: 'long', day: 'numeric', month: 'long' }),
       month: fmt(date, { month: 'long', year: 'numeric' }),
       cover: cover && {
         thumb: cover.variants[0].src,
@@ -52,7 +54,7 @@ for (const day of days.toReversed()) {
 
 const latest = days.at(-1);
 // Where we are now, filled in by hand until a post from that day (or later) is out.
-const liveEntry = activeLive(liveInput, days.map((d) => d.isoDate));
+const liveEntry = activeLive(liveInput, days.map((d) => d.lastIsoDate));
 const live = liveEntry && {
   place: liveEntry.place,
   placeName: placeName(liveEntry.place),
@@ -68,7 +70,7 @@ const nowPlace = live?.placeName ?? latest?.placeName;
 const tripDay = tripDayOn(todayIn(TRIP_TIME_ZONE), TRIP_START);
 // The notice goes once a post covers its period; whether today falls in it is checked again in the browser.
 const today = todayIn(TRIP_TIME_ZONE);
-const notice = NOTICE && !days.some((d) => d.isoDate >= NOTICE!.from) ? NOTICE : null;
+const notice = NOTICE && !days.some((d) => d.lastIsoDate >= NOTICE!.from) ? NOTICE : null;
 const km = formatKm(routeKm([HOME, ...posts]));
 const globeData = {
   posts: days.map(({ url, title, place, placeName, day, lat, lng }) => ({ url, title, place, placeName, day, lat, lng })),
@@ -169,7 +171,7 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
                           <span class="title">{d.title}</span>
                         </span>
                         <span class="when">
-                          dag {d.day}
+                          dag {d.days}
                           <time datetime={d.isoDate}>{d.shortDate}</time>
                         </span>
                       </a>
@@ -178,7 +180,7 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
                         <div class="open-body">
                           <p class="open-date">{d.longDate}</p>
                           <a class="btn" href={d.url}>
-                            Lees dag {d.day} <span aria-hidden="true">→</span>
+                            Lees dag {d.days} <span aria-hidden="true">→</span>
                           </a>
                         </div>
                       </div>
