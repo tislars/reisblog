@@ -24,6 +24,10 @@ export const REPO_URL = 'https://github.com/tislars/reisblog';
 export const GOATCOUNTER_CODE = 'tislars';
 export const SUBSCRIBE_URL = '';
 
+// Likes under posts: the address of the Cloudflare Worker in worker/ (see worker/README.md), e.g.
+// 'https://reisblog-likes.<account>.workers.dev'. Empty = no like button.
+export const LIKES_API = '';
+
 // Comments and reactions via Giscus (GitHub Discussions). Fill in all four from https://giscus.app to enable.
 export const GISCUS = {
   repo: '', // e.g. 'tislars/tislars.github.io' (public, with Discussions on and the giscus app installed)

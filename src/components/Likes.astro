@@ -1,0 +1,211 @@
+---
+/**
+ * The like button under a post, with who liked it. Stored by the Worker in worker/; off while LIKES_API is empty.
+ * Hidden until the Worker answers, so an unreachable service shows nothing instead of a dead button.
+ */
+import { LIKES_API } from '../config';
+import { MAX_NAME } from '../lib/likes';
+
+interface Props {
+  post: string;
+}
+const { post } = Astro.props;
+---
+
+{
+  LIKES_API && (
+    <section class="likes" data-likes data-api={LIKES_API} data-post={post} aria-label="Vind ik leuk" hidden>
+      <div class="row">
+        <button type="button" class="like" data-like aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4 7.4 4c2 0 3.5 1.1 4.6 2.7C13.1 5.1 14.6 4 16.6 4c3.5 0 5.8 3.6 4.6 7.1-1.7 4.8-9.2 9.4-9.2 9.4Z" />
+          </svg>
+          Vind ik leuk
+        </button>
+        <p class="who" data-who aria-live="polite" />
+      </div>
+
+      <form class="ask" data-ask hidden>
+        <label for="like-name">Wie ben je?</label>
+        <p class="hint">Je naam komt zichtbaar onder de berichten die je leuk vindt. We onthouden hem op dit apparaat.</p>
+        <input id="like-name" name="name" type="text" maxlength={MAX_NAME} autocomplete="given-name" placeholder="Bijv. Tante Ria" />
+        <div class="actions">
+          <button type="submit" class="btn">Vind ik leuk</button>
+          <button type="button" class="link" data-anonymous>Liever zonder naam</button>
+          <button type="button" class="link" data-cancel>Annuleer</button>
+        </div>
+      </form>
+
+      <p class="me" data-me hidden>
+        <span data-me-label>Je liket als</span> <strong data-me-name /> · <button type="button" class="link" data-change>wijzig</button>
+      </p>
+      <p class="error" data-error role="alert" hidden />
+    </section>
+  )
+}
+
+<script>
+  import { initLikes } from '../scripts/likes';
+
+  document.querySelectorAll<HTMLElement>('[data-likes]').forEach(initLikes);
+</script>
+
+<style>
+  .likes {
+    display: grid;
+    grid-template-columns: minmax(0, 38rem);
+    justify-content: center;
+    gap: 0.75rem;
+    max-width: 1100px;
+    margin-inline: auto;
+    padding: 0 2.5rem 2.5rem;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--paper-line);
+  }
+
+  .like {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: var(--tap);
+    padding: 0 1.125rem 0 0.875rem;
+    border: 1px solid var(--paper-line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--paper-ink);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .like:hover {
+    border-color: var(--paper-link);
+  }
+
+  .like svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: var(--paper-link);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    transition: transform 200ms ease-out;
+  }
+
+  .like[aria-pressed='true'] {
+    border-color: var(--paper-link);
+  }
+
+  .like[aria-pressed='true'] svg {
+    fill: var(--paper-link);
+    transform: scale(1.1);
+  }
+
+  .like:active svg {
+    transform: scale(0.85);
+  }
+
+  .who {
+    margin: 0;
+    color: var(--paper-mute);
+  }
+
+  .who:empty {
+    display: none;
+  }
+
+  .ask {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    background: var(--paper-line);
+    animation: rise 200ms ease-out both;
+  }
+
+  .ask label {
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+
+  .hint {
+    margin: 0;
+    color: var(--paper-mute);
+    font-size: 0.9375rem;
+  }
+
+  .ask input {
+    min-height: var(--tap);
+    padding: 0 0.875rem;
+    border: 1px solid var(--paper-mute);
+    border-radius: 10px;
+    background: var(--paper);
+    color: var(--paper-ink);
+    font: inherit;
+    font-size: 1rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    margin-top: 0.25rem;
+  }
+
+  .actions .btn {
+    border: 0;
+    cursor: pointer;
+  }
+
+  .link {
+    min-height: var(--tap);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--paper-link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  .me {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.375rem;
+    margin: -0.5rem 0 0;
+    color: var(--paper-mute);
+    font-size: 0.9375rem;
+  }
+
+  .me strong {
+    color: var(--paper-ink);
+    font-weight: 600;
+  }
+
+  .error {
+    margin: 0;
+    color: #a8261d;
+    font-size: 0.9375rem;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media (max-width: 699.98px) {
+    .likes {
+      padding-inline: 1rem;
+    }
+  }
+</style>

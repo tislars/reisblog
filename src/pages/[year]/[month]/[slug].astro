@@ -1,6 +1,7 @@
 ---
 import 'photoswipe/style.css';
 import Base from '../../../layouts/Base.astro';
+import Likes from '../../../components/Likes.astro';
 import ThemeToggle from '../../../components/ThemeToggle.astro';
 import { GISCUS, TRIP_DAYS } from '../../../config';
 import { embedFlickrPhotos, getPhoto, srcset } from '../../../lib/flickr';
@@ -84,6 +85,8 @@ const miniGlobe = (p: Post, theme: 'light' | 'dark') => withBase(`globe/${p.entr
 
     <div class="paper">
       <article class="body" set:html={rest} />
+
+      <Likes post={post.entry.id} />
 
       {
         giscusEnabled && (

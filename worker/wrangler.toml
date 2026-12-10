@@ -1,0 +1,15 @@
+# Cloudflare Worker for the likes under posts. Deployed by .github/workflows/likes.yml; setup in worker/README.md.
+name = "reisblog-likes"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://tislars.github.io,http://localhost:4321"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "reisblog-likes"
+# Fill in after creating the database (Cloudflare dashboard → Storage & Databases → D1).
+database_id = "850d6c64-7bdd-4ade-a627-ea1e026b9dfc"
+migrations_dir = "migrations"
