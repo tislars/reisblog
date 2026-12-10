@@ -18,6 +18,8 @@ interface GlobePost {
 interface GlobeData {
   posts: GlobePost[];
   home: { name: string; lat: number; lng: number };
+  /** Where we are now, filled in by hand while there is no post from there yet. */
+  live?: { placeName: string; lat: number; lng: number };
 }
 
 interface View {
@@ -86,6 +88,7 @@ function recolor(map: MapLibreMap, c: MapColors) {
     coast: { 'line-color': c.coast },
     'north-cap': { 'fill-color': c.sea },
     route: { 'line-color': c.route },
+    'route-live': { 'line-color': c.route },
     clusters: { 'circle-color': c.sea, 'circle-stroke-color': c.route },
     'cluster-count': { 'text-color': c.label },
     points: { 'circle-color': c.sea, 'circle-stroke-color': c.route },
@@ -115,11 +118,20 @@ function addRim(map: MapLibreMap) {
   update();
 }
 
-function addLayers(map: MapLibreMap, { posts, home }: GlobeData) {
+function addLayers(map: MapLibreMap, { posts, home, live }: GlobeData) {
   map.addSource('route', {
     type: 'geojson',
     data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [home, ...posts].map((p) => [p.lng, p.lat]) } },
   });
+  // From the latest post to where we are now: dashed, as no post covers that stretch yet.
+  if (live) {
+    const from = posts.at(-1) ?? home;
+    map.addSource('route-live', {
+      type: 'geojson',
+      data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [from, live].map((p) => [p.lng, p.lat]) } },
+    });
+    map.addLayer({ id: 'route-live', type: 'line', source: 'route-live', layout: { 'line-cap': 'round' }, paint: { 'line-width': 1.8, 'line-dasharray': [1, 2.2] } });
+  }
   map.addSource('posts', {
     type: 'geojson',
     cluster: true,
@@ -302,6 +314,15 @@ function bindHover(map: MapLibreMap, data: GlobeData, list: List) {
   });
 }
 
+/** The "now" card above the list turns the globe to the live location and closes an open day. */
+function bindLive(map: MapLibreMap, { live }: GlobeData, list: List) {
+  if (!live) return;
+  document.querySelector('[data-live]')?.addEventListener('click', () => {
+    if (list.current) list.select(undefined);
+    map.flyTo({ center: lngLat(live), zoom: Math.max(map.getZoom(), POST_ZOOM), duration: 1200 }, { fromList: true });
+  });
+}
+
 function bindEvents(map: MapLibreMap, list: List) {
   map.on('click', 'points-hit', (e: MapLayerMouseEvent) => {
     list.reveal(list.byIndex(e.features![0].properties.i).url);
@@ -333,7 +354,7 @@ export function initGlobe() {
   if (!document.getElementById('globe')) return;
 
   setWorkerUrl(workerUrl);
-  const focus = requested ?? data.posts.at(-1) ?? data.home;
+  const focus = requested ?? data.live ?? data.posts.at(-1) ?? data.home;
   const saved = requested ? readView() : undefined;
 
   const map = new MapLibreMap({
@@ -368,14 +389,21 @@ export function initGlobe() {
     map.getContainer().closest('.map')?.classList.add('ready');
     bindEvents(map, list);
     bindHover(map, data, list);
-    const latest = data.posts.at(-1);
-    if (latest) {
+    // The pulsing dot marks where we are now: the live location if filled in, else the latest post.
+    const now = data.live ?? data.posts.at(-1);
+    if (now) {
       const el = document.createElement('div');
-      el.className = 'marker-latest';
+      el.className = data.live ? 'marker-latest marker-live' : 'marker-latest';
       el.setAttribute('aria-hidden', 'true');
-      new Marker({ element: el, opacityWhenCovered: 0 }).setLngLat(lngLat(latest)).addTo(map);
+      if (data.live) {
+        const label = document.createElement('span');
+        label.textContent = `nu · ${data.live.placeName}`;
+        el.append(label);
+      }
+      new Marker({ element: el, opacityWhenCovered: 0 }).setLngLat(lngLat(now)).addTo(map);
     }
     bindSelection(map, list);
+    bindLive(map, data, list);
     // An open day (back from a post) or a remembered view decides where the globe looks; otherwise fly in.
     if (list.current || saved) return;
     const { clientWidth: width, clientHeight: height } = map.getContainer();

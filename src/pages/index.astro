@@ -5,8 +5,11 @@ import ThemeToggle from '../components/ThemeToggle.astro';
 import { HOME, NOTICE, SITE_DESCRIPTION, SITE_TITLE, SUBSCRIBE_URL, TRIP_START, TRIP_TIME_ZONE } from '../config';
 import { getPhoto, srcset } from '../lib/flickr';
 import { formatKm, routeKm } from '../lib/geo';
+import { coordsFor } from '../lib/geocode';
+import { activeLive } from '../lib/live';
 import { getPosts, placeName } from '../lib/posts';
 import { todayIn, tripDayOn } from '../lib/trip';
+import liveInput from '../data/live.json';
 
 const posts = await getPosts();
 const fmt = (date: Date, options: Intl.DateTimeFormatOptions) => date.toLocaleDateString('nl-NL', { ...options, timeZone: 'UTC' });
@@ -48,6 +51,18 @@ for (const day of days.toReversed()) {
 }
 
 const latest = days.at(-1);
+// Where we are now, filled in by hand until a post from that day (or later) is out.
+const liveEntry = activeLive(liveInput, days.map((d) => d.isoDate));
+const live = liveEntry && {
+  place: liveEntry.place,
+  placeName: placeName(liveEntry.place),
+  note: liveEntry.note,
+  isoDate: liveEntry.since,
+  shortDate: fmt(new Date(liveEntry.since), { day: 'numeric', month: 'short' }),
+  day: tripDayOn(liveEntry.since, TRIP_START),
+  ...(await coordsFor(liveEntry)),
+};
+const nowPlace = live?.placeName ?? latest?.placeName;
 // The day of the trip today, not the day of the latest post: the page is only rebuilt on a push,
 // so a small script below counts it again in the browser.
 const tripDay = tripDayOn(todayIn(TRIP_TIME_ZONE), TRIP_START);
@@ -58,6 +73,7 @@ const km = formatKm(routeKm([HOME, ...posts]));
 const globeData = {
   posts: days.map(({ url, title, place, placeName, day, lat, lng }) => ({ url, title, place, placeName, day, lat, lng })),
   home: HOME,
+  live: live && { placeName: live.placeName, lat: live.lat, lng: live.lng },
 };
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 ---
@@ -71,9 +87,9 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
       </div>
       <div class="top-end">
         {
-          latest && (
+          nowPlace && (
             <p class="now">
-              <span class="now-place">{latest.placeName}</span>
+              <span class="now-place">{nowPlace}</span>
               <span class="now-day" data-trip-start={TRIP_START} data-time-zone={TRIP_TIME_ZONE} hidden={tripDay < 1}>
                 nu · dag <span data-trip-day>{tripDay}</span>
               </span>
@@ -99,10 +115,35 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
       <div id="globe" role="region" aria-label="Wereldbol met de route en alle berichten"></div>
       <p class="legend">
         <strong>{count(days.length, 'bericht', 'berichten')}</strong> · {km} km
+        {
+          live && (
+            <span class="key">
+              <span class="key-post">bericht</span>
+              <span class="key-live">nu</span>
+            </span>
+          )
+        }
       </p>
     </div>
 
     <main class="days">
+      {
+        live && (
+          <section class="live-wrap" aria-label="Waar we nu zijn">
+            <button class="live" type="button" data-live>
+              <span class="live-pin" aria-hidden="true" />
+              <span class="what">
+                <span class="place">Nu in {live.placeName}</span>
+                <span class="title">{live.note ?? 'Nog geen bericht van hier. Volgt binnenkort.'}</span>
+              </span>
+              <span class="when">
+                sinds dag {live.day}
+                <time datetime={live.isoDate}>{live.shortDate}</time>
+              </span>
+            </button>
+          </section>
+        )
+      }
       {
         days.length === 0 ? (
           <p class="empty">Nog geen berichten. Binnenkort meer.</p>
@@ -295,8 +336,106 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
     font-weight: 600;
   }
 
+  /* Key for the two kinds of dot, only shown while there is a live location. */
+  .key {
+    display: inline-flex;
+    gap: 0.625rem;
+    margin-left: 0.5rem;
+    padding-left: 0.625rem;
+    border-left: 1px solid var(--line);
+  }
+
+  .key-post,
+  .key-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .key-post::before,
+  .key-live::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .key-post::before {
+    border: 1.5px solid var(--accent);
+    background: var(--bg);
+  }
+
+  .key-live::before {
+    background: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+
   .days {
     padding: 0 1rem 3rem;
+  }
+
+  /* Where we are now: not a post yet, so no photo and a dashed edge, with the same pulsing dot as on the globe. */
+  .live-wrap {
+    padding-top: 1rem;
+  }
+
+  .live {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    gap: 0.875rem;
+    align-items: center;
+    width: calc(100% + 1rem);
+    margin-inline: -0.5rem;
+    padding: 0.5rem;
+    border: 1.5px dashed color-mix(in srgb, var(--accent) 55%, var(--line));
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .live:hover {
+    background: color-mix(in srgb, var(--accent) 11%, transparent);
+  }
+
+  .live-pin {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    background: var(--surface-2);
+  }
+
+  .live-pin::before,
+  .live-pin::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+  }
+
+  .live-pin::before {
+    z-index: 1;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+
+  .live-pin::after {
+    border: 2px solid var(--accent);
+    animation: pulse 2s ease-out infinite;
+  }
+
+  .live .place {
+    color: var(--accent-text);
+  }
+
+  .live .title {
+    white-space: normal;
   }
 
   .empty {
@@ -528,6 +667,20 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
     pointer-events: none;
   }
 
+  /* The live location: the pulsing dot with a "nu" label above it. */
+  :global(.marker-live span) {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    translate: -50% 0;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font: 700 0.75rem/1.2 var(--sans);
+    white-space: nowrap;
+  }
+
   :global(.marker-latest::after) {
     content: '';
     position: absolute;
@@ -603,7 +756,8 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global(.marker-latest::after) {
+    :global(.marker-latest::after),
+    .live-pin::after {
       animation: none;
     }
   }
