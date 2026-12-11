@@ -1,0 +1,46 @@
+name: Likes worker
+
+on:
+  push:
+    branches: [main]
+    paths: [worker/**, src/lib/likes.ts, .github/workflows/likes.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx vitest run worker src/lib/likes.test.ts
+      - name: Check setup
+        id: ready
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if grep -q 'database_id = ""' worker/wrangler.toml || [ -z "$TOKEN" ]; then
+            echo "::notice::Likes worker not set up yet (see worker/README.md); skipping deploy."
+            echo ok=false >> "$GITHUB_OUTPUT"
+          else
+            echo ok=true >> "$GITHUB_OUTPUT"
+          fi
+      - name: Migrate database and deploy
+        if: steps.ready.outputs.ok == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker
+          secrets: ADMIN_KEY
+          command: |
+            d1 migrations apply reisblog-likes --remote
+            deploy
+        env:
+          ADMIN_KEY: ${{ secrets.LIKES_ADMIN_KEY }}
