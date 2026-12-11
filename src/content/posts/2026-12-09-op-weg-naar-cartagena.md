@@ -31,13 +31,17 @@ Eerst werden we met een shuttlebus naar Montería gebracht, om daar over te stap
 
 ## Plek voorin
 
-In de grote bus zaten ook veel locals. Op een gegeven moment was de bus vol en stapte er een wat oudere vrouw in. Ik ben voor haar opgestaan en moest dus zelf staan. Na een paar minuten draaide de chauffeur zich om en gebaarde dat ik naar voren moest komen. Hij en zijn collega maakten extra plek voorin, ze riepen iets in het Spaans en eindigden met wat klonk als: "¡Bienvenido a Colombia!"
+In de grote bus zaten ook veel locals. Op een gegeven moment was de bus vol en stapte er een wat oudere vrouw in. Ik ben voor haar opgestaan en moest dus zelf staan. Na een paar minuten draaide de chauffeur zich om en gebaarde dat ik naar voren moest komen. Hij en zijn collega maakten extra plek voorin, ze riepen iets in het Spaans en eindigden met wat klonk als: "¡Bienvenido a Colombia!" Oftewel: welkom in Colombia!
 
 Ik zat nog geen half uur voorin of we kwamen bij een tolweg. Eenmaal door de slagboom werden we door de politie aan de kant gezet, en toen we stilstonden, kwamen ze de bus in. Eén agent liep mee naar buiten om de bagage te bekijken, de ander bleef binnen staan voor een praatje met de chauffeur en... met mij. Ik kon zo goed als geen woord terugzeggen, en ze begonnen een beetje te lachen. Na een paar minuten mochten we doorrijden.
 
 ## Een Spaanse playlist
 
 Toen we weer op pad waren, ging de muziek aan. Spaanse muziek is het enige wat je hier hoort. Ik ben dan ook begonnen met het opslaan van de nummers die ik leuk vind, zodat ik aan het einde van de reis een mooie Spotify-lijst overhoud. Uur na uur rijden door het Colombiaanse binnenland, met op de achtergrond het ene Spaanse nummer na het andere: er zijn slechtere manieren om een reisdag door te komen.
+
+## Een puppy aan boord
+
+Vanaf het moment dat we in de grote bus stapten tot aan het einde in Cartagena zaten er ook een vrouw en twee kinderen in de bus, met een puppy. Nadia vroeg zich op een gegeven moment al af hoe dat hondje het zo lang volhield. Niet veel later zag ik de vrouw een wat vreemde houding aannemen, en wat bleek: ze liet de pup even plassen op de vloer van de bus, tussen de stoelen. Want ja, de bus stopt nergens, los van de paar seconden dat hij stilstaat bij een halte, en die komt maar eens in het uur. Problem solved, zullen we maar zeggen.
 
 ## Burgers en breakdancers
 
