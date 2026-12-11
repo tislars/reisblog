@@ -26,7 +26,7 @@ export const SUBSCRIBE_URL = '';
 
 // Likes under posts: the address of the Cloudflare Worker in worker/ (see worker/README.md), e.g.
 // 'https://reisblog-likes.<account>.workers.dev'. Empty = no like button.
-export const LIKES_API = '';
+export const LIKES_API = 'https://reisblog-likes.larsh1991.workers.dev';
 
 // Comments and reactions via Giscus (GitHub Discussions). Fill in all four from https://giscus.app to enable.
 export const GISCUS = {
