@@ -28,7 +28,7 @@ const { post } = Astro.props;
       <form class="ask" data-ask hidden>
         <label for="like-name">Wie ben je?</label>
         <p class="hint">Je naam komt zichtbaar onder de berichten die je leuk vindt. We onthouden hem op dit apparaat.</p>
-        <input id="like-name" name="name" type="text" maxlength={MAX_NAME} autocomplete="given-name" placeholder="Bijv. Tante Ria" />
+        <input id="like-name" name="name" type="text" maxlength={MAX_NAME} autocomplete="given-name" placeholder="Je voornaam" />
         <div class="actions">
           <button type="submit" class="btn">Vind ik leuk</button>
           <button type="button" class="link" data-anonymous>Liever zonder naam</button>
