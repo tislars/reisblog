@@ -2,6 +2,7 @@
 title: "Aapjes, een luiaard en een fort"
 date: 2026-12-11
 place: Cartagena, Colombia
+cover: https://www.flickr.com/photos/191583412@N04/55703703796/
 facts:
   - label: Gespot
     value: Tití-aapjes en een luiaard
@@ -22,10 +23,11 @@ We begonnen weer met ontbijt in het hotel. Deze keer koos ik voor het traditione
 
 Helaas: geen activiteit. Geen aapje te bekennen. We zijn er een halfuurtje lekker in het park gaan zitten, en dat was op zich ook prima. Toch liet het me niet los, dus terwijl Nadia bleef zitten, liep ik nog even een rondje. En jawel: de apen waren te zien! Ik heb mooie foto's kunnen maken van de aapjes, en als bonus zat er ook nog een luiaard in de bomen. Die lag er een stuk minder druk bij dan de aapjes, maar dat hoort natuurlijk ook bij een luiaard.
 
-https://www.flickr.com/photos/191583412@N04/55702708837/
+https://www.flickr.com/photos/191583412@N04/55703109137/
+https://www.flickr.com/photos/191583412@N04/55704215443/
+https://www.flickr.com/photos/191583412@N04/55703109152/
 
-https://www.flickr.com/photos/191583412@N04/55703703946/
-https://www.flickr.com/photos/191583412@N04/55702708817/
+https://www.flickr.com/photos/191583412@N04/55704215963/
 
 ## Een straat vol kunst
 
