@@ -4,6 +4,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { distanceKm } from '../lib/geo';
 import { currentTheme, type Theme } from './theme';
 import { MAP_THEMES, type MapColors, globeOutlineRadius, graticule, minZoomFor, northCap, paintFor, zoomForGlobeRadius } from '../lib/mapstyle';
+import { type CameraView, fitView, indicesNear } from '../lib/tripview';
 
 interface GlobePost {
   url: string;
@@ -38,6 +39,10 @@ const POST_ZOOM = 6;
 // City level: closer than this the line-drawn style has little left to show.
 const MAX_ZOOM = 12;
 const VIEW_KEY = 'globe-view';
+// Room around the trip in the opening view, as a share of the map's shorter side.
+const TRIP_PADDING = 0.18;
+// Posts this close to the marker of where we are now stay out of the clusters, which would hide behind it.
+const NOW_SPOT_KM = 10;
 // About 70° of arc from the centre of view: beyond this a point sits close to or behind the globe's edge.
 const FAR_SIDE_KM = 7800;
 
@@ -118,7 +123,32 @@ function addRim(map: MapLibreMap) {
   update();
 }
 
-function addLayers(map: MapLibreMap, { posts, home, live }: GlobeData) {
+// Invisible hit areas per post source, so small markers are tappable on phones.
+const HIT_LAYERS = [
+  ['points-hit', 'posts'],
+  ['points-now-hit', 'posts-now'],
+] as const;
+
+/** Where we are now: the live location if filled in, else the latest post. */
+const nowOf = ({ posts, live }: GlobeData) => live ?? posts.at(-1);
+
+/**
+ * The opening view: all posts and the live location (not home), padded and clear of the legend. No closer than a
+ * selected post and no further out than the whole globe. Undefined before the first post.
+ */
+function tripView(container: HTMLElement, data: GlobeData): CameraView | undefined {
+  const points = [...data.posts, ...(data.live ? [data.live] : [])];
+  const { clientWidth: width, clientHeight: height } = container;
+  const pad = Math.max(40, Math.round(TRIP_PADDING * Math.min(width, height)));
+  const legend = container.closest('.map')?.querySelector('.legend')?.getBoundingClientRect();
+  const legendRoom = legend?.height ? container.getBoundingClientRect().bottom - legend.top + 8 : 0;
+  const lat = points.length ? points.reduce((sum, p) => sum + p.lat, 0) / points.length : 0;
+  const minZoom = Math.max(MIN_ZOOM, zoomForGlobeRadius(GLOBE_FIT * Math.min(width, height), lat, height));
+  return fitView(points, { width, height, padding: { top: pad, right: pad, bottom: Math.max(pad, legendRoom), left: pad }, minZoom, maxZoom: POST_ZOOM });
+}
+
+function addLayers(map: MapLibreMap, data: GlobeData) {
+  const { posts, home, live } = data;
   map.addSource('route', {
     type: 'geojson',
     data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [home, ...posts].map((p) => [p.lng, p.lat]) } },
@@ -132,16 +162,14 @@ function addLayers(map: MapLibreMap, { posts, home, live }: GlobeData) {
     });
     map.addLayer({ id: 'route-live', type: 'line', source: 'route-live', layout: { 'line-cap': 'round' }, paint: { 'line-width': 1.8, 'line-dasharray': [1, 2.2] } });
   }
-  map.addSource('posts', {
-    type: 'geojson',
-    cluster: true,
-    clusterRadius: 28,
-    clusterMaxZoom: 7,
-    data: {
-      type: 'FeatureCollection',
-      features: posts.map((p, i) => ({ type: 'Feature', properties: { i }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } })),
-    },
+  // The posts under the "now" marker get their own unclustered source: a cluster there would hide its count behind the marker.
+  const atNow = indicesNear(posts, nowOf(data), NOW_SPOT_KM);
+  const features = (keep: (i: number) => boolean): GeoJSON.FeatureCollection => ({
+    type: 'FeatureCollection',
+    features: posts.flatMap((p, i) => (keep(i) ? [{ type: 'Feature' as const, properties: { i }, geometry: { type: 'Point' as const, coordinates: [p.lng, p.lat] } }] : [])),
   });
+  map.addSource('posts', { type: 'geojson', cluster: true, clusterRadius: 28, clusterMaxZoom: 7, data: features((i) => !atNow.has(i)) });
+  map.addSource('posts-now', { type: 'geojson', data: features((i) => atNow.has(i)) });
 
   map.addLayer({ id: 'route', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-width': 1.8 } });
   map.addLayer({
@@ -173,15 +201,18 @@ function addLayers(map: MapLibreMap, { posts, home, live }: GlobeData) {
     source: 'focus',
     paint: { 'circle-radius': 7, 'circle-stroke-width': 2 },
   });
-  // Invisible, finger-sized hit area so small markers are tappable on phones.
-  map.addLayer({
-    id: 'points-hit',
-    type: 'circle',
-    source: 'posts',
-    filter: ['!', ['has', 'point_count']],
-    paint: { 'circle-radius': 20, 'circle-opacity': 0 },
-  });
+  // Invisible, finger-sized hit areas so small markers are tappable on phones; the "now" marker itself lets taps through.
+  for (const [id, source] of HIT_LAYERS) {
+    map.addLayer({
+      id,
+      type: 'circle',
+      source,
+      filter: ['!', ['has', 'point_count']],
+      paint: { 'circle-radius': 20, 'circle-opacity': 0 },
+    });
+  }
 }
+
 
 /**
  * The list of days: a tap opens a day in place (photo and a "read" button) instead of leaving the page,
@@ -324,9 +355,11 @@ function bindLive(map: MapLibreMap, { live }: GlobeData, list: List) {
 }
 
 function bindEvents(map: MapLibreMap, list: List) {
-  map.on('click', 'points-hit', (e: MapLayerMouseEvent) => {
-    list.reveal(list.byIndex(e.features![0].properties.i).url);
-  });
+  for (const [layer] of HIT_LAYERS) {
+    map.on('click', layer, (e: MapLayerMouseEvent) => {
+      list.reveal(list.byIndex(e.features![0].properties.i).url);
+    });
+  }
 
   // A cluster zooms in until its posts come apart.
   map.on('click', 'clusters', async (e: MapLayerMouseEvent) => {
@@ -335,7 +368,7 @@ function bindEvents(map: MapLibreMap, list: List) {
     map.easeTo({ center: (feature.geometry as GeoJSON.Point).coordinates as [number, number], zoom: Math.min(zoom + 0.5, MAX_ZOOM) });
   });
 
-  for (const layer of ['points-hit', 'clusters']) {
+  for (const layer of ['points-hit', 'points-now-hit', 'clusters']) {
     map.on('mouseenter', layer, () => (map.getCanvas().style.cursor = 'pointer'));
     map.on('mouseleave', layer, () => (map.getCanvas().style.cursor = ''));
   }
@@ -356,12 +389,15 @@ export function initGlobe() {
   setWorkerUrl(workerUrl);
   const focus = requested ?? data.live ?? data.posts.at(-1) ?? data.home;
   const saved = requested ? readView() : undefined;
+  // Without a day to show, open on the stretch of the trip so far, flying in from the whole globe.
+  const trip = requested ? undefined : tripView(document.getElementById('globe')!, data);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const map = new MapLibreMap({
     container: 'globe',
     style: STYLE_URL,
-    center: saved?.center ?? lngLat(focus),
-    zoom: saved?.zoom ?? MIN_ZOOM,
+    center: saved?.center ?? trip?.center ?? lngLat(focus),
+    zoom: saved?.zoom ?? (trip && still ? trip.zoom : MIN_ZOOM),
     minZoom: MIN_ZOOM,
     maxZoom: MAX_ZOOM,
     maxPitch: 0, // the rim assumes a straight-down view
@@ -369,7 +405,8 @@ export function initGlobe() {
   });
   // Tame the spin after a flick; defaults are maxSpeed 1400, deceleration 2500.
   map.dragPan.enable({ maxSpeed: 500, deceleration: 4000 });
-  map.addControl(new NavigationControl({ showCompass: false }), 'bottom-right');
+  // Zoom buttons only for a mouse: on touch screens pinching does it, and the buttons crowd the small map.
+  if (!matchMedia('(pointer: coarse)').matches) map.addControl(new NavigationControl({ showCompass: false }), 'bottom-right');
 
   map.on('style.load', () => {
     map.setProjection({ type: 'globe' });
@@ -390,7 +427,7 @@ export function initGlobe() {
     bindEvents(map, list);
     bindHover(map, data, list);
     // The pulsing dot marks where we are now: the live location if filled in, else the latest post.
-    const now = data.live ?? data.posts.at(-1);
+    const now = nowOf(data);
     if (now) {
       const el = document.createElement('div');
       el.className = data.live ? 'marker-latest marker-live' : 'marker-latest';
@@ -406,6 +443,10 @@ export function initGlobe() {
     bindLive(map, data, list);
     // An open day (back from a post) or a remembered view decides where the globe looks; otherwise fly in.
     if (list.current || saved) return;
+    if (trip) {
+      if (!still) map.flyTo({ ...trip, duration: 3000 }, { fromList: true });
+      return;
+    }
     const { clientWidth: width, clientHeight: height } = map.getContainer();
     const arrival = Math.max(MIN_ZOOM, zoomForGlobeRadius(GLOBE_FIT * Math.min(width, height), focus.lat, height));
     map.flyTo({ center: lngLat(focus), zoom: arrival, duration: 3000 }, { fromList: true });
