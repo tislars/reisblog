@@ -1,4 +1,5 @@
 ---
+import { createHash } from 'node:crypto';
 import 'photoswipe/style.css';
 import Base from '../../../layouts/Base.astro';
 import Likes from '../../../components/Likes.astro';
@@ -36,12 +37,14 @@ const giscusTheme = new URL(withBase('giscus-paper.css'), Astro.site ?? Astro.ur
 const globeLink = withBase(`/?post=${encodeURIComponent(post.url)}`);
 const longDate = formatDates(date, endDate, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 const miniGlobe = (p: Post, theme: 'light' | 'dark') => withBase(`globe/${p.entry.id}${theme === 'dark' ? '-dark' : ''}.svg`);
+// Changes when the card's content does, so WhatsApp and co. fetch the new card instead of a cached one.
+const cardVersion = createHash('sha1').update(JSON.stringify([post.coverId, title, post.days, place])).digest('hex').slice(0, 8);
 ---
 
 <Base
   title={title}
   description={`Dag ${post.days} in ${place}, ${formatDate(date, endDate)}`}
-  image={withBase(`og/${post.entry.id}.jpg`)}
+  image={withBase(`og/${post.entry.id}.jpg?v=${cardVersion}`)}
   imageAlt={`${title}: dag ${post.days} in ${place}`}
 >
   <a href={globeLink} class="back pill"><span aria-hidden="true">←</span> Kaart<span class="sr-only">: terug naar de wereldbol</span></a>
