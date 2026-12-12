@@ -34,7 +34,12 @@ const longDate = formatDates(date, endDate, { weekday: 'long', day: 'numeric', m
 const miniGlobe = (p: Post, theme: 'light' | 'dark') => withBase(`globe/${p.entry.id}${theme === 'dark' ? '-dark' : ''}.svg`);
 ---
 
-<Base title={title} description={`Dag ${post.days} in ${place}, ${formatDate(date, endDate)}`} image={cover?.thumb.src}>
+<Base
+  title={title}
+  description={`Dag ${post.days} in ${place}, ${formatDate(date, endDate)}`}
+  image={withBase(`og/${post.entry.id}.jpg`)}
+  imageAlt={`${title}: dag ${post.days} in ${place}`}
+>
   <a href={globeLink} class="back pill"><span aria-hidden="true">←</span> Kaart<span class="sr-only">: terug naar de wereldbol</span></a>
   <div class="theme"><ThemeToggle /></div>
 

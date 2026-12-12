@@ -6,11 +6,16 @@ import { withBase } from '../lib/posts';
 interface Props {
   title?: string;
   description?: string;
+  /** Share card (Open Graph image) of 1200 × 630, as a path within the site; defaults to the homepage's card. */
   image?: string;
+  /** What the share card shows, for screen readers in apps that display it. */
+  imageAlt?: string;
 }
 
-const { title, description = SITE_DESCRIPTION, image } = Astro.props;
+const { title, description = SITE_DESCRIPTION, image = withBase('og/home.jpg'), imageAlt = `${SITE_TITLE}: ${SITE_DESCRIPTION}` } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
+// Apps that fetch the card (WhatsApp, Facebook) need an absolute URL.
+const imageUrl = new URL(image, Astro.site ?? Astro.url).href;
 ---
 
 <!doctype html>
@@ -41,8 +46,14 @@ const fullTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
     <meta property="og:title" content={title ?? SITE_TITLE} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={Astro.url.href} />
-    {image && <meta property="og:image" content={image} />}
-    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <meta property="og:site_name" content={SITE_TITLE} />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     {
       GOATCOUNTER_CODE && (
         <script is:inline async data-goatcounter={`https://${GOATCOUNTER_CODE}.goatcounter.com/count`} src="https://gc.zgo.at/count.js" />
