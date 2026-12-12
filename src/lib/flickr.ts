@@ -1,4 +1,5 @@
 import { escapeHtml } from './html';
+import photoAlt from '../data/photo-alt.json';
 
 const API_URL ='https://api.flickr.com/services/rest/';
 const THUMB_MAX_EDGE = 800;
@@ -140,13 +141,14 @@ const plainText = (html: string) => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g
 
 /**
  * Alt text and caption from a Flickr title and description. Flickr descriptions can be essays,
- * so alt is the description only when short, else its first sentence, else the title.
+ * so alt is the description only when short, else its first sentence, else `fallback` (the
+ * description written for the blog in src/data/photo-alt.json), else the title.
  */
-export function describePhoto(title: string, description: string): { alt: string; caption: string } {
+export function describePhoto(title: string, description: string, fallback = ''): { alt: string; caption: string } {
   const caption = looksLikeFileName(title.trim()) ? '' : title.trim();
   const text = plainText(description);
   const firstSentence = text.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? text;
-  const alt = [text, firstSentence, caption].find((t) => t && t.length <= MAX_ALT_LENGTH) ?? 'Foto';
+  const alt = [text, firstSentence, fallback.trim(), caption].find((t) => t && t.length <= MAX_ALT_LENGTH) ?? 'Foto';
   return { alt, caption };
 }
 
@@ -155,7 +157,8 @@ async function fetchPhoto(id: string): Promise<FlickrPhoto> {
     callApi<{ photo: { title: { _content: string }; description: { _content: string }; urls: { url: { _content: string }[] } } }>('flickr.photos.getInfo', id),
     callApi<{ sizes: { size: RawSize[] } }>('flickr.photos.getSizes', id),
   ]);
-  const { alt, caption } = describePhoto(info.photo.title._content, info.photo.description._content);
+  const fallback = (photoAlt as Record<string, string>)[id] ?? '';
+  const { alt, caption } = describePhoto(info.photo.title._content, info.photo.description._content, fallback);
   return {
     id,
     title: caption,

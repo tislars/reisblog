@@ -211,4 +211,13 @@ describe('describePhoto', () => {
     expect(describePhoto('luiaard.jpg', '').alt).toBe('Foto');
     expect(describePhoto('Luiaard in de boom', '').alt).toBe('Luiaard in de boom');
   });
+
+  it("uses the blog's own description when Flickr has none", () => {
+    expect(describePhoto('IMG_4021', '', 'Een luiaard hangt in een boom')).toEqual({ alt: 'Een luiaard hangt in een boom', caption: '' });
+    expect(describePhoto('Cartagena', '', 'Een luiaard hangt in een boom').alt).toBe('Een luiaard hangt in een boom');
+  });
+
+  it("prefers a description on Flickr over the blog's own", () => {
+    expect(describePhoto('X', 'De rots vanaf het meer.', 'Een rots').alt).toBe('De rots vanaf het meer.');
+  });
 });
