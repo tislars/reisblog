@@ -1,0 +1,188 @@
+---
+/** GitHub Pages serves this as 404.html for every address that doesn't exist. */
+import Base from '../layouts/Base.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { getPosts, placeName, withBase } from '../lib/posts';
+
+const latest = (await getPosts()).at(-1);
+---
+
+<Base title="Niet gevonden" description="Deze pagina bestaat niet (meer).">
+  <div class="theme"><ThemeToggle /></div>
+
+  <main>
+    <svg class="compass" viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="60" r="52" />
+      <path class="ticks" d="M60 14v10M60 96v10M14 60h10M96 60h10" />
+      <g class="needle">
+        <path class="north" d="M60 26 69 60H51Z" />
+        <path class="south" d="M60 94 51 60h18Z" />
+      </g>
+      <circle class="pin" cx="60" cy="60" r="4" />
+    </svg>
+
+    <p class="code">404 · verdwaald</p>
+    <h1>Deze plek staat niet op de kaart</h1>
+    <p class="lead">
+      Verdwaald? Overkomt ons onderweg ook geregeld. Misschien is het bericht verhuisd, of zit er een typfoutje in de
+      link. Gebeurt de beste backpacker.
+    </p>
+
+    <nav class="ways" aria-label="Verder">
+      <a class="btn" href={withBase('/')}>
+        Terug naar de kaart
+      </a>
+      {
+        latest && (
+          <a class="latest" href={latest.url}>
+            <span class="latest-label">Nieuwste bericht · dag {latest.days}</span>
+            <span class="latest-title">
+              {placeName(latest.entry.data.place)}: {latest.entry.data.title} <span aria-hidden="true">→</span>
+            </span>
+          </a>
+        )
+      }
+    </nav>
+  </main>
+</Base>
+
+<style>
+  .theme {
+    position: fixed;
+    z-index: 10;
+    top: max(1rem, env(safe-area-inset-top));
+    right: max(1rem, env(safe-area-inset-right));
+  }
+
+  main {
+    display: grid;
+    justify-items: start;
+    align-content: center;
+    max-width: 38rem;
+    min-height: 100svh;
+    margin-inline: auto;
+    padding: 6rem 2.5rem 4rem;
+    animation: rise 300ms ease-out both;
+  }
+
+  .compass {
+    width: 88px;
+    height: 88px;
+    margin-bottom: 1.5rem;
+    fill: none;
+    stroke: var(--mute);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .compass .north {
+    fill: var(--accent);
+    stroke: none;
+  }
+
+  .compass .south {
+    fill: var(--surface-2);
+    stroke: none;
+  }
+
+  .compass .pin {
+    fill: var(--bg);
+    stroke: var(--ink);
+  }
+
+  /* Lost: the needle can't make up its mind. */
+  .needle {
+    transform-origin: 60px 60px;
+    animation: dither 4s ease-in-out infinite;
+  }
+
+  @keyframes dither {
+    0%,
+    100% {
+      rotate: -25deg;
+    }
+    30% {
+      rotate: 40deg;
+    }
+    55% {
+      rotate: 10deg;
+    }
+    75% {
+      rotate: 120deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .needle {
+      animation: none;
+      rotate: 35deg;
+    }
+  }
+
+  .code {
+    margin: 0;
+    color: var(--accent-text);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    max-width: 16ch;
+    margin: 0.75rem 0 0;
+    font-size: clamp(2.25rem, 6vw, 3.5rem);
+    font-weight: 800;
+    font-stretch: 85%;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .lead {
+    margin: 1.25rem 0 0;
+    color: var(--lead);
+    font: 400 1.1875rem/1.55 var(--serif);
+  }
+
+  .ways {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+    width: 100%;
+    margin-top: 2rem;
+  }
+
+  .latest {
+    display: grid;
+    gap: 0.125rem;
+    width: 100%;
+    padding: 1rem 1.125rem;
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--line);
+    text-decoration: none;
+  }
+
+  .latest:hover {
+    background: var(--surface-2);
+  }
+
+  .latest-label {
+    color: var(--mute);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .latest-title {
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.3;
+  }
+
+  @media (max-width: 699.98px) {
+    main {
+      padding-inline: 1rem;
+    }
+  }
+</style>
