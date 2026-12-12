@@ -7,6 +7,7 @@ import { getPhoto, srcset } from '../lib/flickr';
 import { formatKm, routeKm } from '../lib/geo';
 import { coordsFor } from '../lib/geocode';
 import { activeLive } from '../lib/live';
+import { bordersBefore } from '../lib/borders';
 import { getPosts, placeName } from '../lib/posts';
 import { formatDates, todayIn, tripDayOn } from '../lib/trip';
 import liveInput from '../data/live.json';
@@ -45,9 +46,13 @@ const days = await Promise.all(
   }),
 );
 
+// Where we crossed into another country, shown in the list just before (chronologically) the first post there.
+const borders = bordersBefore(days.map((d) => d.place), HOME.name);
+const timeline = days.map((d, i) => ({ ...d, border: borders[i] }));
+
 // Newest first, grouped by month: a trip that zigzags across borders still reads as one timeline.
-const months: { label: string; days: typeof days }[] = [];
-for (const day of days.toReversed()) {
+const months: { label: string; days: typeof timeline }[] = [];
+for (const day of timeline.toReversed()) {
   if (months.at(-1)?.label !== day.month) months.push({ label: day.month, days: [] });
   months.at(-1)!.days.push(day);
 }
@@ -158,7 +163,7 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
                   <span class="month-count">{count(month.days.length, 'bericht', 'berichten')}</span>
                 </h2>
                 <ol>
-                  {month.days.map((d) => (
+                  {month.days.map((d) => [
                     <li class="day" data-post={d.url}>
                       <a class="row" href={d.url} data-post={d.url} aria-expanded="false" aria-controls={d.id}>
                         {d.cover ? (
@@ -184,8 +189,19 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
                           </a>
                         </div>
                       </div>
-                    </li>
-                  ))}
+                    </li>,
+                    d.border && (
+                      <li class="border">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M5 21V4m0 0h11l-2 4 2 4H5" />
+                        </svg>
+                        <span class="sr-only">Grens: van {d.border.from} naar {d.border.to}</span>
+                        <span aria-hidden="true">
+                          {d.border.from} <span class="border-arrow">→</span> <strong>{d.border.to}</strong>
+                        </span>
+                      </li>
+                    ),
+                  ])}
                 </ol>
               </section>
             ))}
@@ -536,6 +552,37 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
     font-size: 0.8125rem;
     line-height: 1.35;
     white-space: nowrap;
+  }
+
+  /* Where we crossed into another country: a quiet divider between the posts, read from the bottom up. */
+  .border {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.25rem 0;
+    padding-left: calc(56px + 0.875rem);
+    color: var(--mute);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+
+  .border::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .border svg {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    color: var(--accent-text);
+  }
+
+  .border strong {
+    color: var(--ink);
+    font-weight: 600;
   }
 
   .day.is-open {
