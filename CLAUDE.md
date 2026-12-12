@@ -72,4 +72,4 @@ Houd je reactie verder kort: geen inleiding, geen complimenten. Commit en push a
 - Plaatsen worden bij de build opgezocht via OpenStreetMap (`src/lib/geocode.ts`, met cache en nieuwe pogingen). Voor plekken zonder echte plaatsnaam (zoals de San Blas-eilanden) staan `lat`/`lng` als schatting in het bericht.
 - In de cloudomgeving zijn Flickr, OpenStreetMap en tislars.github.io meestal niet bereikbaar. Om een pagina met foto's lokaal te bouwen of te screenshotten: vervang `getPhoto` tijdelijk door een nepfoto en zet ontbrekende plaatsen tijdelijk in `data/geocode-cache.json`. Commit die tijdelijke wijzigingen nooit.
 - Het CMS staat op `/admin` (Sveltia, `public/admin/config.yml`). Houd de velden en hints daar gelijk met het schema.
-- `docs/stories/` en `docs/design/` beschrijven eerder werk en een oud ontwerp (Veldnotities); het huidige ontwerp is de code zelf.
+- Het ontwerp is de code zelf. Oude stories en ontwerpschetsen (Veldnotities) staan nog in de git-geschiedenis, niet meer in de repo.

@@ -2,8 +2,6 @@
 title: Muziek op elke hoek
 date: 2026-11-29
 place: Panama-Stad, Panama
-lat: null
-lng: null
 cover: https://flic.kr/p/2sQw7aU
 facts:
   - label: Wakker

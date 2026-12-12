@@ -2,8 +2,6 @@
 title: Een uur omlopen voor 199 meter
 date: 2026-12-01
 place: Panama-Stad, Panama
-lat: null
-lng: null
 cover: https://flic.kr/p/2sQGR5z
 facts:
   - label: Ancon Hill

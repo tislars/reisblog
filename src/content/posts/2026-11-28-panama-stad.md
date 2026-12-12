@@ -2,8 +2,6 @@
 title: I'm all in
 date: 2026-11-28
 place: Panama-Stad, Panama
-lat: null
-lng: null
 cover: https://flic.kr/p/2sQvzqL
 facts:
   - label: Vlucht
