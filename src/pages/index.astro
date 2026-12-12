@@ -8,6 +8,7 @@ import { formatKm, routeKm } from '../lib/geo';
 import { coordsFor } from '../lib/geocode';
 import { activeLive } from '../lib/live';
 import { getPosts, placeName } from '../lib/posts';
+import { readingLabel, readingStats } from '../lib/reading';
 import { formatDates, todayIn, tripDayOn } from '../lib/trip';
 import liveInput from '../data/live.json';
 
@@ -33,6 +34,7 @@ const days = await Promise.all(
       shortDate: formatDates(date, endDate, { day: 'numeric', month: 'short' }),
       longDate: formatDates(date, endDate, { weekday: 'long', day: 'numeric', month: 'long' }),
       month: fmt(date, { month: 'long', year: 'numeric' }),
+      reading: readingLabel(readingStats(post.entry.rendered?.html ?? '')),
       cover: cover && {
         thumb: cover.variants[0].src,
         // The row thumbnail is 56px; up to 320px lets 2x and 3x screens pick a sharp one.
@@ -178,7 +180,10 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
                       <div class="open" id={d.id} hidden>
                         {d.cover && <img class="photo" data-src={d.cover.src} data-srcset={d.cover.srcset} sizes="(min-width: 900px) 400px, 100vw" alt={d.cover.alt} />}
                         <div class="open-body">
-                          <p class="open-date">{d.longDate}</p>
+                          <p class="open-date">
+                            {d.longDate}
+                            <span class="open-reading">{d.reading}</span>
+                          </p>
                           <a class="btn" href={d.url}>
                             Lees dag {d.days} <span aria-hidden="true">→</span>
                           </a>
@@ -580,6 +585,10 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
     color: var(--mute);
     font-size: 0.875rem;
     line-height: 1.3;
+  }
+
+  .open-reading {
+    display: block;
   }
 
   .open-date::first-letter {
