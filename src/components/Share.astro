@@ -1,0 +1,117 @@
+---
+/**
+ * The share button under a post. Opens the phone's share sheet where there is one, and otherwise copies the link.
+ * Needs no service, so unlike the like button it always shows.
+ */
+interface Props {
+  title: string;
+  /** The post's full address. */
+  url: string;
+}
+const { title, url } = Astro.props;
+---
+
+<section class="share" data-share data-title={title} data-url={url} aria-label="Delen">
+  <div class="row">
+    <button type="button" class="share-button" data-share-button>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M8 11H6.5A1.5 1.5 0 0 0 5 12.5v6A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-6a1.5 1.5 0 0 0-1.5-1.5H16" />
+      </svg>
+      Delen
+    </button>
+    <p class="status" data-share-status role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<script>
+  import { initShare } from '../scripts/share';
+
+  document.querySelectorAll<HTMLElement>('[data-share]').forEach(initShare);
+</script>
+
+<style>
+  .share {
+    display: grid;
+    grid-template-columns: minmax(0, 38rem);
+    justify-content: center;
+    max-width: 1100px;
+    margin-inline: auto;
+    padding: 0 2.5rem 2.5rem;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--paper-line);
+  }
+
+  /* Right under a visible like button (a script may sit between them): one block of reactions, with one line above it. */
+  :global(.likes:not([hidden])) ~ .share {
+    margin-top: -1.75rem;
+  }
+
+  :global(.likes:not([hidden])) ~ .share .row {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .share-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: var(--tap);
+    padding: 0 1.125rem 0 0.875rem;
+    border: 1px solid var(--paper-line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--paper-ink);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .share-button:hover {
+    border-color: var(--paper-link);
+  }
+
+  .share-button svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: var(--paper-link);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 200ms ease-out;
+  }
+
+  .share-button:active svg {
+    transform: translateY(-2px);
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin: 0;
+    color: var(--paper-mute);
+    overflow-wrap: anywhere;
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  .status.shown {
+    opacity: 1;
+  }
+
+  @media (max-width: 699.98px) {
+    .share {
+      padding-inline: 1rem;
+    }
+  }
+</style>
