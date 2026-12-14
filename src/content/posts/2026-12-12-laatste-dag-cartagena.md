@@ -2,6 +2,7 @@
 title: "De aanhouder wint"
 date: 2026-12-12
 place: Cartagena, Colombia
+cover: https://www.flickr.com/photos/191583412@N04/55705813237/
 facts:
   - label: Food tour
     value: Bijna 2 uur, privé
@@ -9,7 +10,7 @@ facts:
     value: Kristy
   - label: Straatkraampjes
     value: ±5
-  - label: Corona's
+  - label: Drankjes
     value: 2, bij de aanhouder
 draft: false
 ---
@@ -47,4 +48,4 @@ Na een kleine twee uur waren we klaar met de tour en zaten we goed vol. We eindi
 
 Het avondeten hebben we overgeslagen, maar uiteindelijk hebben we wel een lekker dessert gehaald bij een kraampje aan het plein bij ons om de hoek: een bakje met fruit, aardbeien en perzik, met een soort yoghurt, gecondenseerde melk en saus. Dat hebben we op het plein opgegeten, met uiteraard weer de leuke straatoptredens.
 
-Voor de derde avond op rij zagen we dezelfde straatverkoper, die rondloopt met drankjes. Hij herkende ons inmiddels elke avond, en hoe opdringerig de verkopers hier ook kunnen zijn, humor hebben ze wel. Geen enkele keer hadden we iets bij hem gehaald, maar toch kwam hij elke keer langs voor een praatje. Vooruit, laatste avond, dus we hebben twee heerlijke Corona'tjes bij hem gehaald, en daar kon hij zelf ook om lachen. De aanhouder wint.
+Voor de derde avond op rij zagen we dezelfde straatverkoper, die rondloopt met drankjes. Hij herkende ons inmiddels elke avond, en hoe opdringerig de verkopers hier ook kunnen zijn, humor hebben ze wel. Geen enkele keer hadden we iets bij hem gehaald, maar toch kwam hij elke keer langs voor een praatje. Vooruit, laatste avond, dus we hebben twee heerlijke drankjes bij hem gehaald, en daar kon hij zelf ook om lachen. De aanhouder wint.
