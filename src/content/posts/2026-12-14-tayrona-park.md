@@ -7,7 +7,7 @@ lat: 11.29
 lng: -73.90
 facts:
   - label: Wekker
-    value: 07:00 uur
+    value: 06:30 uur
   - label: Wandeling heen
     value: ±2,5 uur
   - label: Overnachting
@@ -22,7 +22,7 @@ cover: https://www.flickr.com/photos/191583412@N04/55711630812/
 draft: false
 ---
 
-Vandaag stond Nationaal Park Tayrona op het programma, met een overnachting in het park zelf. De wekker ging om 7 uur en we begonnen met een goed ontbijt: french toast, scrambled eggs en een sapje. Een prima bodem voor een flinke wandeling.
+Vandaag stond Nationaal Park Tayrona op het programma, met een overnachting in het park zelf. De wekker ging om half 7 en we begonnen met een goed ontbijt: french toast, scrambled eggs en een sapje. Een prima bodem voor een flinke wandeling.
 
 ## Inpakken voor één nacht
 
