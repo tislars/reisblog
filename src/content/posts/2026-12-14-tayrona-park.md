@@ -44,7 +44,7 @@ De wandeling zelf was veel rustiger dan verwacht. Nadia had gelezen dat Tayrona 
 
 https://www.flickr.com/photos/191583412@N04/55713023565/
 
-Na anderhalf uur lopen was het dan toch echt raak. In de verte zagen we al een groepje mensen staan dat naar boven keek. Eerst zagen we een klein groepje roodkleurige apen: rode brulapen. Hun naam hebben ze niet voor niks, want het gebrul van de mannetjes is tot zo'n vijf kilometer verderop te horen. Dat lukt dankzij een vergroot tongbeen in hun keel, dat werkt als een soort klankkast. Niet veel later zagen we nog een groep kleinere aapjes. Die zaten lager in de boom en waren goed te zien. De twee groepen waren er duidelijk niet blij mee dat ze elkaar moesten passeren, en vooral de kleine aapjes waren overduidelijk alert. Ik heb wat mooie foto's kunnen maken, maar het blijft oefenen: de juiste positie innemen en leren hoe de dieren zich voortbewegen.
+Na anderhalf uur lopen was het dan toch echt raak. In de verte zagen we al een groepje mensen staan dat naar boven keek. Eerst zagen we een klein groepje roodkleurige apen: rode brulapen. Hun naam hebben ze niet voor niks, want het gebrul van de mannetjes is tot zo'n vijf kilometer verderop te horen. Dat lukt dankzij een vergroot tongbeen in hun keel, dat werkt als een soort klankkast. Niet veel later zagen we nog een groep kleinere aapjes: witvoorhoofdkapucijnapen. Die zaten lager in de boom en waren goed te zien. De twee groepen waren er duidelijk niet blij mee dat ze elkaar moesten passeren, en vooral de kleine aapjes waren overduidelijk alert. Ik heb wat mooie foto's kunnen maken, maar het blijft oefenen: de juiste positie innemen en leren hoe de dieren zich voortbewegen.
 
 https://www.flickr.com/photos/191583412@N04/55712616351/
 
