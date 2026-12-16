@@ -18,8 +18,8 @@ facts:
     value: Brulapen en een kaaiman
   - label: Avondeten
     value: Pizza op de camping
-cover: https://www.flickr.com/photos/191583412@N04/55712616351/
-draft: true
+cover: https://www.flickr.com/photos/191583412@N04/55711630812/
+draft: false
 ---
 
 Vandaag stond Nationaal Park Tayrona op het programma, met een overnachting in het park zelf. De wekker ging om 7 uur en we begonnen met een goed ontbijt: french toast, scrambled eggs en een sapje. Een prima bodem voor een flinke wandeling.
