@@ -53,7 +53,7 @@ https://www.flickr.com/photos/191583412@N04/55712615946/
 
 ## Langs de kust naar Cabo San Juan
 
-Na een goede twintig minuten apen kijken liepen we verder. We hadden nog zeker een uur te gaan, en warmer werd het er ook niet minder op. Het laatste uur liepen we vooral langs de kustlijn, tussen de bomen door en hier en daar over het strand.
+Na een goede twintig minuten apen kijken liepen we verder. We hadden nog zeker een uur te gaan, en minder warm werd het er ook niet op. Het laatste uur liepen we vooral langs de kustlijn, tussen de bomen door en hier en daar over het strand.
 
 Eenmaal bij camping Cabo San Juan, waar we in de hangmat zouden slapen, zijn we eerst lekker op het strand gaan liggen. De camping ligt helemaal aan het uiteinde van de kust, met een leuk baaitje waar je wél mag zwemmen. Langs de kust waar we de laatste twee uur liepen, mag dat namelijk niet. De golven zijn daar wild en onvoorspelbaar, en er staan sterke stromingen. Zo kom je zomaar in een soort wasmachine terecht: een golf die je onder water rondslingert tot je niet meer weet wat boven en onder is.
 
