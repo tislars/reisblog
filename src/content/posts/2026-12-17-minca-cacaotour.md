@@ -79,3 +79,5 @@ Na het zwembad ging Nadia met een boek in de jacuzzi liggen. Ik koos voor een pl
 https://www.flickr.com/photos/191583412@N04/55714935480/
 
 Ik ben nu echt verdergegaan met Spaans leren. Ik ken al een aantal woorden en de standaardzinnetjes, maar het lijkt me leuk om de komende tijd wat vaker kleine gesprekjes te kunnen voeren. Dus ouderwets een kladblokje aangeschaft, en werkwoorden en zinnetjes opschrijven maar.
+
+https://www.flickr.com/photos/191583412@N04/55714558566/
