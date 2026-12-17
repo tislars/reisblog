@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "concepts": "node scripts/concepts.ts",
     "astro": "astro",
     "test": "vitest run",
     "check": "astro check",

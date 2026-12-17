@@ -1,0 +1,30 @@
+---
+import PostView from '../../../components/PostView.astro';
+import { conceptToken, placeAmong } from '../../../lib/concept';
+import { getDrafts, getPosts, type Post } from '../../../lib/posts';
+
+/**
+ * Concept preview of each draft at `/concept/<token>/` (see lib/concept.ts): not linked from anywhere, not in
+ * the sitemap (filtered in astro.config.mjs) and marked noindex. `npm run concepts` prints the addresses.
+ */
+export async function getStaticPaths() {
+  const published = (await getPosts()).filter((p) => !p.entry.data.draft);
+  return (await getDrafts()).map((post) => {
+    const { before, next } = placeAmong(published.map((p) => ({ post: p, date: p.entry.data.date })), post.entry.data.date);
+    return {
+      params: { token: conceptToken(post.slug) },
+      props: { post, prev: before.at(-1)?.post, next: next?.post },
+    };
+  });
+}
+
+interface Props {
+  post: Post;
+  prev?: Post;
+  next?: Post;
+}
+
+const { post, prev, next } = Astro.props;
+---
+
+<PostView post={post} prev={prev} next={next} concept />

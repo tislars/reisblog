@@ -10,9 +10,11 @@ interface Props {
   image?: string;
   /** What the share card shows, for screen readers in apps that display it. */
   imageAlt?: string;
+  /** Keep search engines out (concept previews); also leaves the visit out of the statistics. */
+  noindex?: boolean;
 }
 
-const { title, description = SITE_DESCRIPTION, image = withBase('og/home.jpg'), imageAlt = `${SITE_TITLE}: ${SITE_DESCRIPTION}` } = Astro.props;
+const { title, description = SITE_DESCRIPTION, image = withBase('og/home.jpg'), imageAlt = `${SITE_TITLE}: ${SITE_DESCRIPTION}`, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
 // Apps that fetch the card (WhatsApp, Facebook) need an absolute URL.
 const imageUrl = new URL(image, Astro.site ?? Astro.url).href;
@@ -32,6 +34,7 @@ const imageUrl = new URL(image, Astro.site ?? Astro.url).href;
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#f3eee5" />
     <script is:inline>
       // Before the first paint, so a remembered dark choice doesn't flash light. Light is the default.
@@ -55,7 +58,7 @@ const imageUrl = new URL(image, Astro.site ?? Astro.url).href;
     <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     {
-      GOATCOUNTER_CODE && (
+      GOATCOUNTER_CODE && !noindex && (
         <script is:inline async data-goatcounter={`https://${GOATCOUNTER_CODE}.goatcounter.com/count`} src="https://gc.zgo.at/count.js" />
       )
     }
