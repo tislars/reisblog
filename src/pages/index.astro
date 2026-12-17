@@ -2,16 +2,18 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import Base from '../layouts/Base.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
-import { HOME, NOTICE, SITE_DESCRIPTION, SITE_TITLE, SUBSCRIBE_URL, TRIP_START, TRIP_TIME_ZONE } from '../config';
+import { HOME, SITE_DESCRIPTION, SITE_TITLE, SUBSCRIBE_URL, TRIP_START, TRIP_TIME_ZONE } from '../config';
 import { getPhoto, srcset } from '../lib/flickr';
 import { formatKm, routeKm } from '../lib/geo';
 import { coordsFor } from '../lib/geocode';
 import { activeLive } from '../lib/live';
+import { activeNotice, noticeShowsOn } from '../lib/notice';
 import { bordersBefore } from '../lib/borders';
 import { getPosts, placeName } from '../lib/posts';
 import { readingLabel, readingStats } from '../lib/reading';
 import { formatDates, todayIn, tripDayOn } from '../lib/trip';
 import liveInput from '../data/live.json';
+import noticeInput from '../data/notice.json';
 
 const posts = await getPosts();
 const fmt = (date: Date, options: Intl.DateTimeFormatOptions) => date.toLocaleDateString('nl-NL', { ...options, timeZone: 'UTC' });
@@ -77,7 +79,7 @@ const nowPlace = live?.placeName ?? latest?.placeName;
 const tripDay = tripDayOn(todayIn(TRIP_TIME_ZONE), TRIP_START);
 // The notice goes once a post covers its period; whether today falls in it is checked again in the browser.
 const today = todayIn(TRIP_TIME_ZONE);
-const notice = NOTICE && !days.some((d) => d.lastIsoDate >= NOTICE!.from) ? NOTICE : null;
+const notice = activeNotice(noticeInput, days.map((d) => d.lastIsoDate));
 const km = formatKm(routeKm([HOME, ...posts]));
 const globeData = {
   posts: days.map(({ url, title, place, placeName, day, lat, lng }) => ({ url, title, place, placeName, day, lat, lng })),
@@ -111,7 +113,7 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
 
     {
       notice && (
-        <p class="notice" data-from={notice.from} data-until={notice.until} data-time-zone={TRIP_TIME_ZONE} hidden={today < notice.from || today > notice.until}>
+        <p class="notice" data-from={notice.from} data-until={notice.until} data-time-zone={TRIP_TIME_ZONE} hidden={!noticeShowsOn(notice, today)}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M5 12l7-9 7 9z" />
           </svg>
@@ -229,6 +231,7 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
   import { initGlobe } from '../scripts/globe';
   import { initNewDots } from '../scripts/newposts';
   import { todayIn, tripDayOn } from '../lib/trip';
+  import { noticeShowsOn } from '../lib/notice';
 
   // Count today's trip day in the browser: the built page may be days old.
   const now = document.querySelector<HTMLElement>('[data-trip-start]');
@@ -240,7 +243,7 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
   const notice = document.querySelector<HTMLElement>('.notice[data-from]');
   if (notice) {
     const today = todayIn(notice.dataset.timeZone!);
-    notice.hidden = today < notice.dataset.from! || today > notice.dataset.until!;
+    notice.hidden = !noticeShowsOn({ from: notice.dataset.from!, until: notice.dataset.until! }, today);
   }
   initGlobe();
   initNewDots();
