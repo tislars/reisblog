@@ -389,15 +389,18 @@ export function initGlobe() {
   setWorkerUrl(workerUrl);
   const focus = requested ?? data.live ?? data.posts.at(-1) ?? data.home;
   const saved = requested ? readView() : undefined;
-  // Without a day to show, open on the stretch of the trip so far, flying in from the whole globe.
-  const trip = requested ? undefined : tripView(document.getElementById('globe')!, data);
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Without a day to show, open on the stretch of the trip so far. No fly-in from the whole globe: on a phone that
+  // loaded ~4 MB of low-zoom tiles nobody looks at.
+  const container = document.getElementById('globe')!;
+  const trip = requested ? undefined : tripView(container, data);
+  const { clientWidth: width, clientHeight: height } = container;
+  const arrival = Math.max(MIN_ZOOM, zoomForGlobeRadius(GLOBE_FIT * Math.min(width, height), focus.lat, height));
 
   const map = new MapLibreMap({
     container: 'globe',
     style: STYLE_URL,
     center: saved?.center ?? trip?.center ?? lngLat(focus),
-    zoom: saved?.zoom ?? (trip && still ? trip.zoom : MIN_ZOOM),
+    zoom: saved?.zoom ?? trip?.zoom ?? arrival,
     minZoom: MIN_ZOOM,
     maxZoom: MAX_ZOOM,
     maxPitch: 0, // the rim assumes a straight-down view
@@ -441,14 +444,5 @@ export function initGlobe() {
     }
     bindSelection(map, list);
     bindLive(map, data, list);
-    // An open day (back from a post) or a remembered view decides where the globe looks; otherwise fly in.
-    if (list.current || saved) return;
-    if (trip) {
-      if (!still) map.flyTo({ ...trip, duration: 3000 }, { fromList: true });
-      return;
-    }
-    const { clientWidth: width, clientHeight: height } = map.getContainer();
-    const arrival = Math.max(MIN_ZOOM, zoomForGlobeRadius(GLOBE_FIT * Math.min(width, height), focus.lat, height));
-    map.flyTo({ center: lngLat(focus), zoom: arrival, duration: 3000 }, { fromList: true });
   });
 }
