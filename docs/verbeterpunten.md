@@ -32,7 +32,7 @@
 
 Opgelost: canonical-link, inleiding als beschrijving bij delen en in zoekmachines, schermlezerlabel van de Kaart-knop. Nog open:
 
-20. ★ **Homepage lichter op mobiel** (S, jouw keuze). De homepage laadt ~5 MB, waarvan ~3,9 MB door de inzoom-animatie van de wereldbol (start op zoom 1). Direct op het reisgebied starten, of de animatie pas dichterbij laten beginnen, scheelt het meeste.
+20. ✅ ★ **Homepage lichter op mobiel** (S, jouw keuze). De homepage laadt ~5 MB, waarvan ~3,9 MB door de inzoom-animatie van de wereldbol (start op zoom 1). Direct op het reisgebied starten, of de animatie pas dichterbij laten beginnen, scheelt het meeste.
 21. **Lettertypen zelf hosten** (M). Nu via Google Fonts: ~209 KB per pagina en IP-adressen naar Google (AVG). Kan via @fontsource, dat al voor de deelkaarten gebruikt wordt.
 22. **Alt-tekst cover dag 12** (S). Foto `55702136179` heeft nog alt "Foto"; Flickr was tijdens het werk tijdelijk niet bereikbaar.
 23. **Kleine toegankelijkheid en SEO** (S). Kaart-knop en legenda binnen een landmark, `lastmod` in de sitemap.
