@@ -12,6 +12,7 @@ import Share from './Share.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import { GISCUS, SUBSCRIBE_URL, TRIP_DAYS, TRIP_START } from '../config';
 import { embedFlickrPhotos, getPhoto, srcset } from '../lib/flickr';
+import { clipText, htmlToText } from '../lib/feed';
 import { splitLead } from '../lib/html';
 import { readingLabel, readingStats } from '../lib/reading';
 import { formatDate, placeName, withBase, type Post } from '../lib/posts';
@@ -32,6 +33,8 @@ const { post, prev, next, concept = false, live } = Astro.props;
 const { title, date, endDate, place, draft, facts } = post.entry.data;
 const html = post.entry.rendered?.html ?? '';
 const { lead, rest } = splitLead(await embedFlickrPhotos(html));
+// Search results and link previews show the intro; without one, the day and place.
+const leadText = lead ? clipText(htmlToText(lead)) : '';
 const reading = readingLabel(readingStats(html));
 const cover = post.coverId ? await getPhoto(post.coverId) : undefined;
 const giscusEnabled = Object.values(GISCUS).every(Boolean);
@@ -53,7 +56,7 @@ const cardVersion = createHash('sha1').update(JSON.stringify([post.coverId, titl
 
 <Base
   title={concept ? `Concept: ${title}` : title}
-  description={`Dag ${post.days} in ${place}, ${formatDate(date, endDate)}`}
+  description={leadText || `Dag ${post.days} in ${place}, ${formatDate(date, endDate)}`}
   image={concept ? undefined : withBase(`og/${post.entry.id}.jpg?v=${cardVersion}`)}
   imageAlt={concept ? undefined : `${title}: dag ${post.days} in ${place}`}
   noindex={concept}
@@ -65,7 +68,7 @@ const cardVersion = createHash('sha1').update(JSON.stringify([post.coverId, titl
       </p>
     )
   }
-  <a href={globeLink} class="back pill"><span aria-hidden="true">←</span> Kaart<span class="sr-only">: terug naar de wereldbol</span></a>
+  <a href={globeLink} class="back pill" aria-label="Kaart: terug naar de wereldbol"><span aria-hidden="true">←</span> Kaart</a>
   <div class="theme"><ThemeToggle /></div>
 
   <main>

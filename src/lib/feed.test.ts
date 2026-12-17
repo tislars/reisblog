@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { absolutizeUrls, countryOf, feedTeaserHtml, htmlToText, imageType, mediaContentXml } from './feed';
+import { absolutizeUrls, clipText, countryOf, feedTeaserHtml, htmlToText, imageType, mediaContentXml } from './feed';
 
 describe('htmlToText', () => {
   it('strips tags, decodes entities and collapses whitespace', () => {
@@ -62,5 +62,17 @@ describe('imageType', () => {
     expect(imageType('https://a.b/x.PNG')).toBe('image/png');
     expect(imageType('https://a.b/x.jpg?zz=1')).toBe('image/jpeg');
     expect(imageType('https://a.b/x')).toBe('image/jpeg');
+  });
+});
+
+describe('clipText', () => {
+  it('leaves short text alone', () => {
+    expect(clipText('Kort en goed.', 155)).toBe('Kort en goed.');
+  });
+  it('cuts at a word boundary and adds an ellipsis', () => {
+    expect(clipText('Een lange zin, met heel veel woorden erin', 20)).toBe('Een lange zin, met…');
+  });
+  it('stays within the limit', () => {
+    expect(clipText('woord '.repeat(60), 155).length).toBeLessThanOrEqual(155);
   });
 });

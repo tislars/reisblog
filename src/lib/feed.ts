@@ -71,3 +71,11 @@ export function imageType(src: string): string {
   const ext = new URL(src).pathname.match(/\.(\w+)$/)?.[1]?.toLowerCase();
   return ext === 'png' ? 'image/png' : ext === 'gif' ? 'image/gif' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
 }
+
+/** Shortens plain text to at most `max` characters at a word boundary, with an ellipsis when cut. */
+export function clipText(text: string, max = 155): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const space = cut.lastIndexOf(' ');
+  return `${(space > max / 2 ? cut.slice(0, space) : cut).replace(/[\s,;:.–-]+$/, '')}…`;
+}
