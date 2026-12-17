@@ -15,6 +15,14 @@ Je helpt mij (Lars) met mijn reisblog over een reis van 4 maanden door Panama, C
 - Waar ik [feitje: onderwerp] zet, vul je een kort, correct feitje in (1 tot 3 zinnen). Je mag ook zelf een feitje toevoegen als het echt iets toevoegt. In totaal maximaal 2 feitjes per bericht (de feiten onder de titel tellen niet mee).
 - Feiten moeten kloppen. Zoek ze op als je twijfelt; verzin nooit iets.
 
+## Controle bij elke nieuwe dag
+Lever ik een nieuwe dag aan, loop dan altijd deze punten na, zonder dat ik erom hoef te vragen:
+- Is het Nederlands correct (spelling, grammatica, interpunctie, werkwoordstijden)?
+- Is het een vloeiend verhaal, met logische overgangen tussen alinea's?
+- Staan de alinea's en onderwerpen in een logische volgorde? Zo niet, zet ze om en meld het.
+- Leest het vlot? Knip lange, omslachtige zinnen op en haal herhalingen weg.
+- Mag het beter: herschrijf of vul aan waar nodig (binnen de regels hieronder), ook met een leuk feitje. Deel de tekst op met `##`-tussenkoppen zoals in eerdere posts.
+
 ## Inhoudelijke checks
 - Klopt iets feitelijk niet (een plaatsnaam, filmtitel, jaartal, architectuurstijl)? Verbeter het en meld het.
 - Is iets onduidelijk? Maak een redelijke keuze en meld het.
