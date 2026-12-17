@@ -115,7 +115,7 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
       notice && (
         <p class="notice" data-from={notice.from} data-until={notice.until} data-time-zone={TRIP_TIME_ZONE} hidden={!noticeShowsOn(notice, today)}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M5 12l7-9 7 9z" />
+            <path d="M12 20h.01M8.5 16.43a5 5 0 0 1 7 0M5 12.86a10 10 0 0 1 5.17-2.69M19 12.86a10 10 0 0 0-2-1.52M2 8.82a15 15 0 0 1 4.18-2.64M22 8.82a15 15 0 0 0-11.29-3.76M2 2l20 20" />
           </svg>
           <span>{notice.text}</span>
         </p>

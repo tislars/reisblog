@@ -2,5 +2,21 @@
   "amsterdam, nederland": {
     "lat": 52.37,
     "lng": 4.89
+  },
+  "panama-stad, panama": {
+    "lat": 8.97,
+    "lng": -79.53
+  },
+  "capurganá, colombia": {
+    "lat": 8.64,
+    "lng": -77.35
+  },
+  "cartagena, colombia": {
+    "lat": 10.43,
+    "lng": -75.54
+  },
+  "minca, colombia": {
+    "lat": 11.14,
+    "lng": -74.12
   }
 }
