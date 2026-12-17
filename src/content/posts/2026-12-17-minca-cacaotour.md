@@ -58,9 +58,10 @@ De wetenschappelijke naam van de cacaoboom zegt eigenlijk al genoeg: *Theobroma 
 
 Na de uitleg gingen we naar binnen om verschillende soorten cacao te proeven. Maar eerst moest er nog cacaopasta worden gemaakt. Hij koos mij uit de groep om de bonen fijn te malen, waarna hij er chocolade en chocolademelk van maakte. Tot slot kregen we nog een gezichtsmasker van cacao. Ik zei nog dat hij maar een klein beetje moest doen. Dat had ik niet moeten zeggen, want nu kreeg ik van de hele groep de dikste laag smurrie op mijn gezicht.
 
-Terug naar het centrum besloten we te lopen: een klein uurtje naar beneden. Warm was het wel, maar het voelde goed om even de benen te strekken. Onderweg kwamen we nog een verlaten auto en motor tegen, die daar duidelijk al een tijdje staan.
+Terug naar het centrum besloten we te lopen: een klein uurtje naar beneden. Warm was het wel, maar het voelde goed om even de benen te strekken. Onderweg kwamen we nog een verlaten auto en motor tegen, die daar duidelijk al een tijdje staan. Ook kwamen we langs een gigantische bamboeplant, zeker tien keer zo hoog als ik. Nadia maakte er een foto van, met mij ervoor voor de schaal.
 
 https://www.flickr.com/photos/191583412@N04/55714520906/
+https://www.flickr.com/photos/191583412@N04/55714597026/
 
 ## Leguaan, jacuzzi en Spaanse les
 
@@ -68,11 +69,13 @@ Terug in het centrum van Minca hebben we heerlijk geluncht.
 
 https://www.flickr.com/photos/191583412@N04/55714715639/
 
-Na de lunch spotte ik vanaf ons balkon nog een wit-oranje leguaan.
+Na de lunch spotte Nadia vanaf ons balkon nog een wit-oranje leguaan, en ik pakte snel de camera om foto's te maken.
 
 https://www.flickr.com/photos/191583412@N04/55714935475/
 
-Toen zijn we bij het zwembad van ons verblijf gaan liggen. Ook vanuit het zwembad kijk je uit over de jungle. Heerlijk om tot rust te komen na een ochtend vol activiteiten.
+Toen zijn we bij het zwembad van ons verblijf gaan liggen. Ook vanuit het zwembad kijk je uit over de jungle. Heerlijk om tot rust te komen na een ochtend vol activiteiten. Ik zag al snel een mooie plek om foto's van elkaar te maken. Echt influencer style, met de jungle op de achtergrond.
+
+https://www.flickr.com/photos/191583412@N04/55714721428/
 
 Na het zwembad ging Nadia met een boek in de jacuzzi liggen. Ik koos voor een plekje bij de bar, om Spaans te leren en foto's te bewerken.
 
