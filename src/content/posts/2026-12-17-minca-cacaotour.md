@@ -77,7 +77,6 @@ Toen zijn we bij het zwembad van ons verblijf gaan liggen. Ook vanuit het zwemba
 Na het zwembad ging Nadia met een boek in de jacuzzi liggen. Ik koos voor een plekje bij de bar, om Spaans te leren en foto's te bewerken.
 
 https://www.flickr.com/photos/191583412@N04/55714935480/
+https://www.flickr.com/photos/191583412@N04/55714558566/
 
 Ik ben nu echt verdergegaan met Spaans leren. Ik ken al een aantal woorden en de standaardzinnetjes, maar het lijkt me leuk om de komende tijd wat vaker kleine gesprekjes te kunnen voeren. Dus ouderwets een kladblokje aangeschaft, en werkwoorden en zinnetjes opschrijven maar.
-
-https://www.flickr.com/photos/191583412@N04/55714558566/
