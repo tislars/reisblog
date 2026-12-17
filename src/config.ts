@@ -10,6 +10,8 @@ export const TRIP_TIME_ZONE = 'America/Panama';
 // The offline notice on the homepage lives in src/data/notice.json (CMS: Instellingen → Offline-melding).
 // Rough length of the trip in days, shown as 'dag 6 van ±120' on posts.
 export const TRIP_DAYS = 120;
+// The countries of the trip in travel order, shown as 'land 2 van 4' on the homepage. A place in another country shows nothing.
+export const TRIP_COUNTRIES = ['Panama', 'Colombia', 'Ecuador', 'Peru'];
 export const HOME = { name: 'Nederland', lat: 52.37, lng: 4.9 };
 export const REPO_URL = 'https://github.com/tislars/reisblog';
 

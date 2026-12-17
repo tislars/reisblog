@@ -10,12 +10,13 @@ import Base from '../layouts/Base.astro';
 import Likes from './Likes.astro';
 import Share from './Share.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import { GISCUS, TRIP_DAYS } from '../config';
+import { GISCUS, SUBSCRIBE_URL, TRIP_DAYS, TRIP_START } from '../config';
 import { embedFlickrPhotos, getPhoto, srcset } from '../lib/flickr';
 import { splitLead } from '../lib/html';
 import { readingLabel, readingStats } from '../lib/reading';
 import { formatDate, placeName, withBase, type Post } from '../lib/posts';
-import { formatDates } from '../lib/trip';
+import type { Live } from '../lib/live';
+import { formatDates, tripDayOn } from '../lib/trip';
 
 interface Props {
   post: Post;
@@ -23,9 +24,11 @@ interface Props {
   next?: Post;
   /** Concept preview of a draft: `post.url` is its concept address, its small globes are next to it. */
   concept?: boolean;
+  /** Where we are now, shown at the end of the newest post. */
+  live?: Live;
 }
 
-const { post, prev, next, concept = false } = Astro.props;
+const { post, prev, next, concept = false, live } = Astro.props;
 const { title, date, endDate, place, draft, facts } = post.entry.data;
 const html = post.entry.rendered?.html ?? '';
 const { lead, rest } = splitLead(await embedFlickrPhotos(html));
@@ -36,6 +39,10 @@ const giscusTheme = new URL(withBase('giscus-paper.css'), Astro.site ?? Astro.ur
 // A concept is not in the list, so back goes to the plain homepage.
 const globeLink = concept ? withBase('/') : withBase(`/?post=${encodeURIComponent(post.url)}`);
 const longDate = formatDates(date, endDate, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+// The newest post ends with a note that there is nothing newer yet. The site is static, so "newest" is decided at build
+// time, which is fine: every new post triggers a new build.
+const caughtUp = !next && !draft;
+const liveNow = caughtUp && live ? { placeName: placeName(live.place), day: tripDayOn(live.since, TRIP_START), note: live.note } : undefined;
 const miniGlobe = (p: Post, theme: 'light' | 'dark') =>
   concept && p === post
     ? `${post.url}globe${theme === 'dark' ? '-dark' : ''}.svg`
@@ -146,6 +153,28 @@ const cardVersion = createHash('sha1').update(JSON.stringify([post.coverId, titl
       }
 
       <nav class="pager" aria-label="Andere berichten">
+        {
+          caughtUp && (
+            <div class="caught-up">
+              <p class="caught-up-label">Je bent helemaal bij!</p>
+              <p class="caught-up-text">Het volgende bericht komt eraan.</p>
+              {liveNow && (
+                <p class="caught-up-live">
+                  <span class="caught-up-pin" aria-hidden="true" />
+                  <span>
+                    Inmiddels zijn we in <strong>{liveNow.placeName}</strong> <span class="caught-up-since">· sinds dag {liveNow.day}</span>
+                    {liveNow.note && <span class="caught-up-note">{liveNow.note}</span>}
+                  </span>
+                </p>
+              )}
+              {SUBSCRIBE_URL && (
+                <a class="caught-up-mail" href={SUBSCRIBE_URL}>
+                  Volg per mail
+                </a>
+              )}
+            </div>
+          )
+        }
         {
           next && (
             <a href={next.url} class="next">
@@ -564,6 +593,79 @@ const cardVersion = createHash('sha1').update(JSON.stringify([post.coverId, titl
     font-size: 0.9375rem;
   }
 
+  /* End of the newest post: nothing newer yet. Same card as the link to the next post. */
+  .caught-up {
+    display: grid;
+    gap: 0.25rem;
+    justify-items: start;
+    margin-bottom: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 18px;
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  .caught-up p {
+    margin: 0;
+  }
+
+  .caught-up-label {
+    color: var(--accent-text);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .caught-up-text {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .caught-up .caught-up-live {
+    display: flex;
+    align-items: baseline;
+    gap: 0.625rem;
+    margin-top: 0.5rem;
+    color: var(--mute);
+    font-size: 0.9375rem;
+  }
+
+  .caught-up-live strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .caught-up-pin {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+    transform: translateY(-1px);
+  }
+
+  .caught-up-note {
+    display: block;
+  }
+
+  .caught-up-mail {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    margin-top: 0.75rem;
+    padding-inline: 1.25rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .caught-up-mail:hover {
+    background: var(--accent-hover);
+  }
+
   .prev {
     display: flex;
     align-items: center;
@@ -651,6 +753,10 @@ const cardVersion = createHash('sha1').update(JSON.stringify([post.coverId, titl
 
     .body :global(figure.photo img) {
       border-radius: 0;
+    }
+
+    .caught-up {
+      padding: 1rem 1.125rem;
     }
 
     .next {

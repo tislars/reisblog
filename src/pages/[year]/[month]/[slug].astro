@@ -1,12 +1,16 @@
 ---
 import PostView from '../../../components/PostView.astro';
+import { activeLive, type Live } from '../../../lib/live';
 import { getPosts, type Post } from '../../../lib/posts';
+import liveInput from '../../../data/live.json';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
+  // Where we are now, for the end of the newest post (same rules as on the homepage).
+  const live = activeLive(liveInput, posts.map((p) => p.lastIsoDate));
   return posts.map((post, i) => ({
     params: { year: post.year, month: post.month, slug: post.slug },
-    props: { post, prev: posts[i - 1], next: posts[i + 1] },
+    props: { post, prev: posts[i - 1], next: posts[i + 1], live },
   }));
 }
 
@@ -14,12 +18,13 @@ interface Props {
   post: Post;
   prev?: Post;
   next?: Post;
+  live?: Live;
 }
 
-const { post, prev, next } = Astro.props;
+const { post, prev, next, live } = Astro.props;
 ---
 
-<PostView post={post} prev={prev} next={next} />
+<PostView post={post} prev={prev} next={next} live={live} />
 
 <script>
   // Only here, not on a concept: reading a published post takes away its "nieuw" dot in the list.
