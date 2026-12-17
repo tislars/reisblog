@@ -1,0 +1,14 @@
+diff --git a/.github/workflows/deploy.yml b/.github/workflows/deploy.yml
+index 81d0456..104f6e8 100644
+--- a/.github/workflows/deploy.yml
++++ b/.github/workflows/deploy.yml
+@@ -32,6 +32,9 @@ jobs:
+       - run: npm ci
+       - run: npm run validate
+       - run: npm run build
++      # Where each draft can be read before it goes public (also on the run's summary page).
++      - name: Concept-URL's
++        run: npm run --silent concepts | tee -a "$GITHUB_STEP_SUMMARY"
+       - uses: peaceiris/actions-gh-pages@v4
+         with:
+           deploy_key: ${{ secrets.PAGES_DEPLOY_KEY }}
