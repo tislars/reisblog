@@ -2,12 +2,13 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import Base from '../layouts/Base.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
-import { HOME, NOTICE, SITE_DESCRIPTION, SITE_TITLE, SUBSCRIBE_URL, TRIP_START, TRIP_TIME_ZONE } from '../config';
+import { HOME, NOTICE, SITE_DESCRIPTION, SITE_TITLE, SUBSCRIBE_URL, TRIP_COUNTRIES, TRIP_START, TRIP_TIME_ZONE } from '../config';
 import { getPhoto, srcset } from '../lib/flickr';
 import { formatKm, routeKm } from '../lib/geo';
 import { coordsFor } from '../lib/geocode';
 import { activeLive } from '../lib/live';
 import { bordersBefore } from '../lib/borders';
+import { countryProgress } from '../lib/countries';
 import { getPosts, placeName } from '../lib/posts';
 import { readingLabel, readingStats } from '../lib/reading';
 import { formatDates, todayIn, tripDayOn } from '../lib/trip';
@@ -72,6 +73,8 @@ const live = liveEntry && {
   ...(await coordsFor(liveEntry)),
 };
 const nowPlace = live?.placeName ?? latest?.placeName;
+// 'land 2 van 4' next to the day; nothing for a country outside TRIP_COUNTRIES.
+const nowCountry = countryProgress(live?.place ?? latest?.place, TRIP_COUNTRIES);
 // The day of the trip today, not the day of the latest post: the page is only rebuilt on a push,
 // so a small script below counts it again in the browser.
 const tripDay = tripDayOn(todayIn(TRIP_TIME_ZONE), TRIP_START);
@@ -99,8 +102,15 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
           nowPlace && (
             <p class="now">
               <span class="now-place">{nowPlace}</span>
-              <span class="now-day" data-trip-start={TRIP_START} data-time-zone={TRIP_TIME_ZONE} hidden={tripDay < 1}>
-                nu · dag <span data-trip-day>{tripDay}</span>
+              <span class="now-day">
+                <span data-trip-start={TRIP_START} data-time-zone={TRIP_TIME_ZONE} hidden={tripDay < 1}>
+                  nu · dag <span data-trip-day>{tripDay}</span>
+                </span>
+                {nowCountry && (
+                  <span class="now-country" title={TRIP_COUNTRIES.join(' → ')}>
+                    land {nowCountry.index} van {nowCountry.total}
+                  </span>
+                )}
               </span>
             </p>
           )
@@ -307,6 +317,11 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
   .now-day {
     color: var(--mute);
     font-size: 0.8125rem;
+  }
+
+  /* On its own line: next to the day it wraps awkwardly on phones. */
+  .now-country {
+    display: block;
   }
 
   .notice {
