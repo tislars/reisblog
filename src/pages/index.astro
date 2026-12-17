@@ -3,13 +3,14 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import Base from '../layouts/Base.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import { HOME, NOTICE, SITE_DESCRIPTION, SITE_TITLE, SUBSCRIBE_URL, TRIP_START, TRIP_TIME_ZONE } from '../config';
-import { getPhoto, srcset } from '../lib/flickr';
+import { getPhoto, photoIdsInHtml, srcset } from '../lib/flickr';
 import { formatKm, routeKm } from '../lib/geo';
 import { coordsFor } from '../lib/geocode';
 import { activeLive } from '../lib/live';
 import { bordersBefore } from '../lib/borders';
 import { getPosts, placeName } from '../lib/posts';
 import { readingLabel, readingStats } from '../lib/reading';
+import { formatCount, tripStats, unit } from '../lib/stats';
 import { formatDates, todayIn, tripDayOn } from '../lib/trip';
 import liveInput from '../data/live.json';
 
@@ -85,6 +86,23 @@ const globeData = {
   live: live && { placeName: live.placeName, lat: live.lat, lng: live.lng },
 };
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+// The trip in numbers, under the list. Days on the road is counted again in the browser, like "nu · dag N".
+const stats = tripStats(
+  posts.map((p) => ({
+    place: p.entry.data.place,
+    lat: p.lat,
+    lng: p.lng,
+    photoIds: [...(p.coverId ? [p.coverId] : []), ...photoIdsInHtml(p.entry.rendered?.html ?? '')],
+  })),
+  HOME,
+);
+const daysOnTheRoad = Math.max(0, tripDay);
+const figures = [
+  { value: formatCount(stats.km), label: 'km' },
+  { value: formatCount(stats.countries), label: unit(stats.countries, 'land', 'landen') },
+  { value: formatCount(stats.posts), label: unit(stats.posts, 'bericht', 'berichten') },
+  { value: formatCount(stats.photos), label: unit(stats.photos, 'foto', "foto's") },
+];
 ---
 
 <Base>
@@ -218,6 +236,25 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
           </nav>
         )
       }
+      {
+        days.length > 0 && (
+          <section class="stats" aria-labelledby="stats-title">
+            <h2 id="stats-title">De reis in cijfers</h2>
+            <dl>
+              <div data-days-start={TRIP_START} data-time-zone={TRIP_TIME_ZONE}>
+                <dt data-days-label>{unit(daysOnTheRoad, 'dag', 'dagen')} onderweg</dt>
+                <dd data-days-value>{formatCount(daysOnTheRoad)}</dd>
+              </div>
+              {figures.map((f) => (
+                <div>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )
+      }
       {SUBSCRIBE_URL && <a class="subscribe" href={SUBSCRIBE_URL}>Volg per mail</a>}
     </main>
   </div>
@@ -236,6 +273,12 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
     const day = tripDayOn(todayIn(now.dataset.timeZone!), now.dataset.tripStart!);
     now.querySelector('[data-trip-day]')!.textContent = String(day);
     now.hidden = day < 1;
+  }
+  const onTheRoad = document.querySelector<HTMLElement>('[data-days-start]');
+  if (onTheRoad) {
+    const days = Math.max(0, tripDayOn(todayIn(onTheRoad.dataset.timeZone!), onTheRoad.dataset.daysStart!));
+    onTheRoad.querySelector('[data-days-value]')!.textContent = days.toLocaleString('nl-NL');
+    onTheRoad.querySelector('[data-days-label]')!.textContent = `${days === 1 ? 'dag' : 'dagen'} onderweg`;
   }
   const notice = document.querySelector<HTMLElement>('.notice[data-from]');
   if (notice) {
@@ -662,6 +705,48 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
 
   .open-date::first-letter {
     text-transform: uppercase;
+  }
+
+  /* The trip in numbers: a quiet row under the list, numbers first and the word under it. */
+  .stats {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .stats h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .stats dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(3.75rem, 1fr));
+    gap: 0.75rem 0.5rem;
+    margin: 0;
+  }
+
+  .stats dl div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+
+  .stats dd {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-stretch: 112%;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+
+  .stats dt {
+    color: var(--mute);
+    font-size: 0.8125rem;
+    line-height: 1.3;
   }
 
   .subscribe {
