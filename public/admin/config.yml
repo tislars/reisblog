@@ -54,7 +54,7 @@ collections:
         fields:
           - { label: Label, name: label, widget: string, hint: "Bijv. 'Aankomst' of 'Temperatuur'. Maximaal 20 tekens.", maxlength: 20 }
           - { label: Waarde, name: value, widget: string, hint: "Bijv. '8 uur bus' of '±25°'. Maximaal 30 tekens.", maxlength: 30 }
-      - { label: Concept, name: draft, widget: boolean, default: false, hint: Concepten staan niet op de site. }
+      - { label: Concept, name: draft, widget: boolean, default: false, hint: "Concepten staan niet in de lijst, op de kaart of in RSS, maar wel op een verborgen voorbeeldadres: tislars.github.io/concept/<code>/. De code verandert niet zolang de slug (de naam na de datum) gelijk blijft. Het adres staat na elke deploy in GitHub (Actions → Deploy → samenvatting), of vraag het Claude." }
       - label: Tekst
         name: body
         widget: markdown

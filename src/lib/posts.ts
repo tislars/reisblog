@@ -3,6 +3,7 @@ import { coordsFor, type Coords } from './geocode';
 import { parseFlickrRef, photoIdsInHtml } from './flickr';
 import { TRIP_START } from '../config';
 import { dayLabel, dayOfTrip, formatDates } from './trip';
+import { conceptPath, slugOf } from './concept';
 
 export type PostEntry = CollectionEntry<'posts'>;
 
@@ -35,7 +36,7 @@ async function toPost(entry: PostEntry): Promise<Post> {
   const day = dayOfTrip(date, start);
   const year = String(date.getUTCFullYear());
   const month = String(date.getUTCMonth() + 1).padStart(2, '0');
-  const slug = entry.id.replace(/^\d{4}-\d{2}-\d{2}-/, '');
+  const slug = slugOf(entry.id);
   return {
     entry,
     slug,
@@ -55,4 +56,14 @@ export async function getPosts(): Promise<Post[]> {
   const entries = await getCollection('posts', ({ data }) => import.meta.env.DEV || !data.draft);
   entries.sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
   return Promise.all(entries.map((entry) => toPost(entry)));
+}
+
+/**
+ * Drafts, each at its concept address (`url` is `/concept/<token>/`, see lib/concept.ts), oldest first.
+ * Only for the concept pages: nothing else on the site may show or count them.
+ */
+export async function getDrafts(): Promise<Post[]> {
+  const entries = await getCollection('posts', ({ data }) => data.draft);
+  entries.sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
+  return Promise.all(entries.map(async (entry) => ({ ...(await toPost(entry)), url: withBase(conceptPath(slugOf(entry.id))) })));
 }

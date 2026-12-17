@@ -5,5 +5,6 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://tislars.github.io',
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  // Concept previews (pages/concept/) stay out of the sitemap.
+  integrations: [sitemap({ filter: (page) => !page.includes('/concept/') })],
 });
