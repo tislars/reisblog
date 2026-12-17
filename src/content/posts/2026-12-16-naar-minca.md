@@ -58,4 +58,16 @@ Gelukkig kwam er net iemand aanlopen die vroeg waar we naartoe moesten. Wat blee
 
 ## Welkom in Minca
 
-Bij aankomst waren we meteen positief verrast. Een gezellige plek met veel gasten en een levendige sfeer. We zijn nog even het zwembad in gedoken en hebben zelfs in de verwarmde jacuzzi gezeten. De komende dagen gaan we Minca ontdekken, en met een birdwatchingtour, watervallen en een cacaotour belooft dat wat te worden!
+Bij aankomst waren we meteen positief verrast. Een gezellige plek met veel gasten en een levendige sfeer. We zijn nog even het zwembad in gedoken en hebben zelfs in de verwarmde jacuzzi gezeten.
+
+## De shortcut to village
+
+'s Avonds gingen we het dorp in voor het avondeten. Het was al vrij donker, dus we vroegen bij de receptie eerst naar de juiste route richting het centrum. We hadden geen zin om weer tot onze knieën door het water te lopen. Wat bleek: vanaf de ingang van het verblijf loop je in tien minuutjes naar het dorp, zolang je maar goed op de bordjes 'shortcut to village' let. Het is wat op-en-neergeloop, en uiteindelijk passeerden we een brug. Toen viel het kwartje: hier waren we 's middags ook al langsgelopen, terwijl we als een kip zonder kop de navigatie op de telefoon volgden. Je moet het maar weten.
+
+## Fluitjes en een piramide van hoeden
+
+We hadden al bedacht dat we Mexicaans wilden eten. Er zit een lekker tentje in het dorp, dus daar waren onze pijlen op gericht. Eenmaal in het centrum besloten we eerst nog even een klein souvenirwinkeltje binnen te lopen. Grote fout. De eigenaar, een man die onder invloed leek van een blowtje of iets soortgelijks, had een grote liefde voor inheemse mythologie en alles wat daarbij hoort. Hij kwam meteen onze kant op en begon uitgebreid te vertellen over een plank vol houtgesneden fluitjes in de vorm van dieren. Elk dier moest hij afgaan, mét een verhaal en wat vreemde bewegingen erbij.
+
+Na vijf minuten, die voelden als vijftien, probeerde ik voorzichtig af te kappen. Ik wil ook niet onbeleefd zijn, maar we konden het eerlijk gezegd niet meer zo goed volgen. Bovendien kwamen we voor de hele winkel, niet alleen voor die ene plank met fluitjes. Gelukkig waren er nog andere toeristen in de zaak, en een van de kinderen gooide een kastje met een piramide van hoeden omver. Het perfecte moment om richting de Mexicaan te vertrekken.
+
+Nadia had zin in wat meer groente en bestelde een vega burrito. Ik nam een heerlijke quesadilla met garnalen, kaas en groente. En niet te vergeten: een paar flinke theelepels pikante saus eroverheen. De komende dagen gaan we Minca verder ontdekken, en met een birdwatchingtour, watervallen en een cacaotour belooft dat wat te worden!
