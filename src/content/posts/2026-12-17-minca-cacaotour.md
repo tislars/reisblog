@@ -13,6 +13,8 @@ facts:
     value: Toekan, eekhoorns, leguanen
   - label: Uitkijkpunt
     value: ±1.000 m, zicht op Santa Marta
+  - label: Karaoke
+    value: 3 nummers
 cover: https://www.flickr.com/photos/191583412@N04/55714935475/
 draft: false
 ---
@@ -83,3 +85,13 @@ https://www.flickr.com/photos/191583412@N04/55714935480/
 https://www.flickr.com/photos/191583412@N04/55714558566/
 
 Ik ben nu echt verdergegaan met Spaans leren. Ik ken al een aantal woorden en de standaardzinnetjes, maar het lijkt me leuk om de komende tijd wat vaker kleine gesprekjes te kunnen voeren. Dus ouderwets een kladblokje aangeschaft, en werkwoorden en zinnetjes opschrijven maar.
+
+## Karaoke in de jungle
+
+'s Avonds hebben we gegeten bij ons verblijf. Het is een gezellige plek waar veel mensen samenkomen om te eten, wat te drinken of een spelletje te spelen. Ook deze avond zat het er weer vol. Nadia had een pasta met garnalen en ik een stukje kip met aardappeltjes en groentes.
+
+Na het eten bleven we nog even gezellig zitten, en al vrij snel begon de karaoke. Eerst pakte een van de werknemers zelf de microfoon. Daarna ging hij rond om te vragen of er nog iemand een nummer wilde doen. Veel animo was er niet, dus ik offerde mezelf op met mijn vaste go-to karaokenummer: I Want It That Way van de Backstreet Boys. Het ijs was gebroken, want daarna volgden er nog genoeg anderen met een nummer.
+
+https://www.flickr.com/photos/191583412@N04/55713780067/
+
+Ik heb er niet één, niet twee, maar wel drie lekkere meezingers uitgegooid. Vanaf nu dus niet meer alleen de Backstreet Boys: ook Marvin Gaye en The Killers kan ik voortaan... redelijk oké meezingen!
