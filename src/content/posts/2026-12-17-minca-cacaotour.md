@@ -90,7 +90,7 @@ Ik ben nu echt verdergegaan met Spaans leren. Ik ken al een aantal woorden en de
 
 's Avonds hebben we gegeten bij ons verblijf. Het is een gezellige plek waar veel mensen samenkomen om te eten, wat te drinken of een spelletje te spelen. Ook deze avond zat het er weer vol. Nadia had een pasta met garnalen en ik een stukje kip met aardappeltjes en groentes.
 
-Na het eten bleven we nog even gezellig zitten, en al vrij snel begon de karaoke. Eerst pakte een van de werknemers zelf de microfoon. Daarna ging hij rond om te vragen of er nog iemand een nummer wilde doen. Veel animo was er niet, dus ik offerde mezelf op met mijn vaste go-to karaokenummer: I Want It That Way van de Backstreet Boys. Het ijs was gebroken, want daarna volgden er nog genoeg anderen met een nummer.
+Na het eten bleven we nog even gezellig zitten, en al vrij snel begon de karaoke. Eerst pakte een van de werknemers zelf de microfoon. Daarna ging hij rond om te vragen of er nog iemand een nummer wilde doen. Veel animo was er niet, dus ik offerde mezelf op met mijn vaste go-to karaokenummer: I Want It That Way van de Backstreet Boys. Uiteindelijk durfden er nog genoeg anderen een nummer aan.
 
 https://www.flickr.com/photos/191583412@N04/55713780067/
 
