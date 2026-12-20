@@ -8,7 +8,7 @@ facts:
   - label: Gids
     value: Tony, uit Venezuela
   - label: Duur
-    value: "±3,5 uur (gepland: 2)"
+    value: ±3,5 uur
   - label: Gespot
     value: Toekans en veel meer
   - label: Diner
@@ -76,7 +76,7 @@ https://www.flickr.com/photos/191583412@N04/55716400456/
 
 ## Koffie en grote dromen
 
-Op weg naar een van de laatste stops, een afgelegen koffietentje een flink stuk hoger dan het dorp, gingen de gesprekken met Tony veel verder dan alleen vogels. Het kreeg zelfs een filosofisch tintje, en hier en daar een politiek randje. Tony weet het allemaal goed te verwoorden, en in veel van zijn standpunten konden wij ons ook vinden. De tour zou eigenlijk maar twee uurtjes duren, maar we merkten al snel dat hij er zelf ook veel lol in had, en we deden het echt in een rustig tempo.
+Op weg naar een van de laatste stops, een afgelegen koffietentje een flink stuk hoger dan het dorp, gingen de gesprekken met Tony veel verder dan alleen vogels. Het kreeg zelfs een filosofisch tintje, en hier en daar een politiek randje. Tony weet het allemaal goed te verwoorden, en in veel van zijn standpunten konden wij ons ook vinden. We merkten al snel dat hij er zelf ook veel lol in had, en we deden het echt in een rustig tempo.
 
 Bij het koffietentje bestelden we een ijskoffie, want zoals jullie in eerdere posts al hebben kunnen lezen, ben ik inmiddels om. Tony deed gezellig mee met een koffie. Ook dit tentje lag, net als een groot deel van de wandeling, tegen de flank van de heuvel. Daardoor keken we uit over een groene omgeving vol bomen. Omdat je net iets hoger staat dan de boomtoppen, heb je goed overzicht over waar de vogels zitten en een betere kans om ze te spotten. Later op de tour zagen we ook nog een andere toekan: een zwavelborsttoekan, ook wel regenboogtoekan genoemd, met een groen-oranje snavel, gele kop en hals, verder pikzwarte veren en een vleugje rood onder de staart.
 
