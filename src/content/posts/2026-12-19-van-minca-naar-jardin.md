@@ -14,6 +14,7 @@ facts:
     value: ±3 uur naar Jardín
   - label: Verblijf
     value: Glamping, 5 nachten
+cover: https://www.flickr.com/photos/191583412@N04/55722750348/
 draft: false
 ---
 
