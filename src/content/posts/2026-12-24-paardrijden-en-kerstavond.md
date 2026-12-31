@@ -1,5 +1,5 @@
 ---
-title: "Kerstavond met Copito"
+title: "Van Copito tot kerstavond"
 date: 2026-12-24
 place: Jardín, Colombia
 facts:
@@ -13,7 +13,7 @@ cover: https://www.flickr.com/photos/191583412@N04/55734919567/
 draft: false
 ---
 
-Kerstavond, en voor mij een primeur: vandaag ga ik voor het eerst paardrijden. De plek waar we met de paarden vertrekken, ligt ongeveer een halfuur lopen van ons verblijf. Net als de wandeling naar de bijenfarm gisteren is dat geen straf in deze omgeving.
+Vandaag een primeur voor mij: aan het eind van de ochtend ga ik voor het eerst paardrijden, en 's avonds is het kerstavond. De plek waar we met de paarden vertrekken, ligt ongeveer een halfuur lopen van ons verblijf. Net als de wandeling naar de bijenfarm gisteren is dat geen straf in deze omgeving.
 
 ## Mijn eerste keer op een paard
 
