@@ -9,6 +9,7 @@ facts:
     value: 300.000 tot 400.000
   - label: Honing geproefd
     value: 8 soorten + likeur
+cover: https://www.flickr.com/photos/191583412@N04/55734945792/
 draft: true
 ---
 
@@ -32,6 +33,9 @@ Het was ongeveer een halfuur lopen naar de farm. Met al die steile hellingen en 
 
 Bij de farm werden we verwelkomd door een stuk of vijf honden. De meeste zullen er wel bij horen, maar in een omgeving als deze weet je het nooit helemaal zeker. Ze waren in ieder geval vriendelijk, en daar kan Nadia altijd wel van genieten.
 
+https://www.flickr.com/photos/191583412@N04/55734919552/
+https://www.flickr.com/photos/191583412@N04/55734919557/
+
 Hoewel het hoogseizoen is, is het in Jardín qua toerisme nog vrij rustig. We waren dan ook de enigen, dus het voelde als een privétour. Eerst gingen we op de foto in een bijenpak. Dat is blijkbaar hun ding, maar het zijn wel goede foto's geworden.
 
 ## Op bezoek bij een bijenfamilie
@@ -44,14 +48,21 @@ De gids had een apparaatje bij zich waarmee hij rook maakte. Dat houdt de bijen 
 
 De gids opende de kast, zodat we een kijkje aan de binnenkant konden nemen. Hij haalde er zelfs een raam uit, met daarin de honingraat, dat wij ook even mochten vasthouden.
 
+https://www.flickr.com/photos/191583412@N04/55734945792/
+
 ## Bijen zonder angel
 
 Daarna gingen we nog langs andere soorten bijen. Die waren er in allerlei soorten, allemaal zonder angel, dus hier konden we gewoon zonder pak tussendoor lopen. Deze bijen worden gered uit bomen: op de foto zie je een stuk boomstam dat is afgezaagd, zodat het nest intact blijft.
+
+https://www.flickr.com/photos/191583412@N04/55735881231/
+https://www.flickr.com/photos/191583412@N04/55736033843/
 
 Interessant is dat deze bijen bij de ingang van hun nest een soort beschermend tuitje bouwen. Dat tuitje is zo gevormd dat andere insecten, zoals mieren, niet naar binnen kunnen. Elke avond eten ze een deel ervan op, zodat de ingang 's nachts extra goed is afgesloten, en de volgende ochtend bouwen ze hem weer een stukje op om de ingang te openen.
 
 ## Acht soorten honing
 
 De rondleiding eindigde in een ruimte vol potten met allerlei soorten honing. Daar namen we plaats om maar liefst acht soorten te proeven, plus een honinglikeur. Die had ik vele malen zoeter verwacht. Het was een aparte smaak, en ik zou hem niet direct aan honing koppelen.
+
+https://www.flickr.com/photos/191583412@N04/55736033833/
 
 's Avonds gingen we eten bij een goed aangeschreven restaurant met authentieke Colombiaanse gerechten. Tot verrassing van Nadia kreeg zij een soep, terwijl op de kaart toch echt iets anders stond. Wel was hij erg lekker. Ik nam een specialiteit van het huis, die veel weg had van een lasagne.

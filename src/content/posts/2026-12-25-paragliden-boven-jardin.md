@@ -11,6 +11,7 @@ facts:
     value: 15 à 20 minuten
   - label: Kerstdiner
     value: 16 gasten
+cover: https://www.flickr.com/photos/191583412@N04/55736051303/
 draft: true
 ---
 
@@ -26,15 +27,21 @@ We begonnen de ochtend met een lekker eitje en wat fruit, en maakten ons daarna 
 
 Vanuit het dorp gingen we met een 4x4 de heuvels in. De rit duurde nog geen halfuur, maar we stegen snel en flink. We kwamen uit bij een afgelegen grasveld, en we wisten het meteen: dit is de plek waar we vanaf gaan rennen. Omdat we met z'n tweeën waren, zouden we niet terugvliegen naar de startplek, maar landen op een klein grasveld aan de rand van het dorp.
 
+https://www.flickr.com/photos/191583412@N04/55736317610/
+
 We hadden allebei nog nooit geparaglided, en dit is een prachtige plek om het voor het eerst te doen. De heuvel waar we begonnen was ongeveer 150 meter hoog, en met behulp van thermiek konden we nog verder stijgen, tot ruim 200 meter.
 
 Thermiek ontstaat doordat de zon de grond ongelijk opwarmt: boven warme plekken, zoals kale grond of een zonnige helling, stijgt de lucht op in een soort onzichtbare zuilen. Een paraglider draait rondjes in zo'n zuil en wordt zo mee omhoog genomen. Waait de wind tegen een helling op, dan krijg je ook nog extra lift, en daarom blijven paragliders vaak langs de flank van een heuvel hangen om hoogte te winnen.
 
 Het starten ging wat zwaar. De bedoeling is dat je begint te lopen en dan steeds sneller gaat rennen. Tijdens mijn start kwam er echter even een flinke windstoot van voren, waardoor we een paar meter terug werden geduwd. Gelukkig zakte die snel weer af.
 
+https://www.flickr.com/photos/191583412@N04/55736051298/
+
 ## Zweven boven Jardín
 
 Zodra je los bent van de grond, is het eigenlijk erg rustgevend. Je voelt weinig tot geen wind, en alles zweeft heel rustig. We bleven iets minder dan tien minuten langs de flank van de heuvel cirkelen om verder te stijgen. Zodra we genoeg hoogte hadden, zetten we koers naar het dorp, ongeveer 700 meter van ons vandaan. We hadden dus een prachtig uitzicht over Jardín, en vlogen er zelfs een stuk overheen. Iets wat in Nederland al snel niet mag.
+
+https://www.flickr.com/photos/191583412@N04/55736051303/
 
 Na vijftien à twintig minuten zweven begonnen we aan de landing. Daarbij botste ik ineens tegen iets kleins in de lucht: een vogeltje kwam zo tegen mijn keel aan. Het was een harde tik, maar het viel gelukkig mee, en ik hoop dan ook dat de vogel ongedeerd is. Veel tijd om erbij stil te staan had ik niet, want nog geen twintig seconden later zweefden we nog maar zo'n vijf meter boven de grond. Benen omhoog en klaarmaken voor de landing! Bij mij was het een iets hardere klap dan bij Nadia, want zij maakte een mooie, zachte en lange sliding over het gras.
 
