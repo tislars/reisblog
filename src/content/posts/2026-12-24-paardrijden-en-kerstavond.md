@@ -9,8 +9,8 @@ facts:
     value: ±80 m hoog
   - label: Peper bij het eten
     value: 580.000 scoville
-cover: https://www.flickr.com/photos/191583412@N04/55734936697/
-draft: true
+cover: https://www.flickr.com/photos/191583412@N04/55734919567/
+draft: false
 ---
 
 Kerstavond, en voor mij een primeur: vandaag ga ik voor het eerst paardrijden. De plek waar we met de paarden vertrekken, ligt ongeveer een halfuur lopen van ons verblijf. Net als de wandeling naar de bijenfarm gisteren is dat geen straf in deze omgeving.

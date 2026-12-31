@@ -9,8 +9,8 @@ facts:
     value: 300.000 tot 400.000
   - label: Honing geproefd
     value: 8 soorten + likeur
-cover: https://www.flickr.com/photos/191583412@N04/55734945792/
-draft: true
+cover: https://www.flickr.com/photos/191583412@N04/55734919552/
+draft: false
 ---
 
 Vandaag besloten we naar de bijenfarm te gaan. Vanuit ons verblijf en in Jardín is er zoveel te doen dat we blij zijn met onze keuze om hier vijf nachten te blijven. En een bijenfarm is nu eenmaal zo'n ervaring die je niet snel ergens anders doet.

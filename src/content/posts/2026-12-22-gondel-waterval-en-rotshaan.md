@@ -12,7 +12,7 @@ facts:
   - label: Tuktuk naar het dorp
     value: Ruim 20 minuten
 cover: https://www.flickr.com/photos/191583412@N04/55722511102/
-draft: true
+draft: false
 ---
 
 Na het ontbijt bij de glamping namen we de tuktuk naar Jardín. Wat een leuk, authentiek dorpje: gekleurde gebouwen, overal tuktuks en hier en daar zelfs een paard dat gewoon door de straat loopt. Vandaag stond er een wandeling naar een waterval op het programma, en aan het eind van de middag een bezoek aan een heel bijzondere vogel.

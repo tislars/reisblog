@@ -12,7 +12,7 @@ facts:
   - label: Kerstdiner
     value: 16 gasten
 cover: https://www.flickr.com/photos/191583412@N04/55736051303/
-draft: true
+draft: false
 ---
 
 Eerste kerstdag, en die begon met een korte nacht. Door de gezelligheid van gisteravond waren we iets minder fit dan de afgelopen weken, maar we gingen toch weer lekker aan de dag beginnen. Want vandaag staat er iets bijzonders op het programma: om 10 uur gaan Nadia en ik paragliden.
