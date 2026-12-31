@@ -34,7 +34,11 @@ El Niño is een opwarming van het zeewater in het midden en oosten van de Grote 
 
 Door de warmte kozen we er dus voor om met de gondel al een flink stuk omhoog te gaan, zodat we dat niet te voet hoefden te doen. In het bakje passen ongeveer zes man, plus een hond, want die stapte toevallig ook bij ons in. Heb je al een beetje hoogtevrees of schrik je van krakende geluiden en gepiep? Ga er dan zeker niet in, want dit gondelbaantje klinkt niet bepaald betrouwbaar. Toch wordt het elke dag door allerlei mensen gebruikt om op en neer te gaan.
 
-Eenmaal boven heb ik nog even een foto gemaakt van het bakje dat weer naar beneden ging. In de tussentijd werd Nadia aangesproken door een Colombiaanse vrouw die hier ook met haar familie op vakantie was. Wat begon als een basisgesprek dat prima te volgen was, veranderde al snel in een geratel van moeilijk te volgen zinnen. Wat ons opvalt: veel locals houden er nu eenmaal niet echt rekening mee of je wel of geen Spaans spreekt, zelfs niet als je aangeeft dat je het niet echt beheerst. Ze vinden het gewoon leuk om met je in gesprek te gaan en proberen er toch het een en ander uit te halen.
+Eenmaal boven heb ik nog even een foto gemaakt van het bakje dat weer naar beneden ging.
+
+https://www.flickr.com/photos/191583412@N04/55723480866/
+
+In de tussentijd werd Nadia aangesproken door een Colombiaanse vrouw die hier ook met haar familie op vakantie was. Wat begon als een basisgesprek dat prima te volgen was, veranderde al snel in een geratel van moeilijk te volgen zinnen. Wat ons opvalt: veel locals houden er nu eenmaal niet echt rekening mee of je wel of geen Spaans spreekt, zelfs niet als je aangeeft dat je het niet echt beheerst. Ze vinden het gewoon leuk om met je in gesprek te gaan en proberen er toch het een en ander uit te halen.
 
 ## De Cascada del Amor
 
